@@ -1,0 +1,1395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>MPC — Mapa de Progresso Competitivo</title>
+  <meta name="theme-color" content="#0ea5a4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { teal: '#0ea5a4', cyan: '#0284c7', dark: '#0f172a', soft: '#f4f7fa' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(6, 182, 212, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(16, 185, 129, 0.08), transparent);
+      color: #f1f5f9;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Scrollbar refinada dark */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #26334d; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4f73; }
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-6deg); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 var(--node-glow, rgba(14,165,164,0.5)); }
+      70% { box-shadow: 0 0 0 14px rgba(14,165,164,0); }
+      100% { box-shadow: 0 0 0 0 rgba(14,165,164,0); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -32; }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08) rotate(3deg); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes growUp {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes toastSlide {
+      0% { opacity: 0; transform: translate(-50%, 24px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
+    }
+
+    .anim-pop { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-flame { animation: flameFlicker 1.8s ease-in-out infinite; transform-origin: center bottom; }
+    .anim-bar { animation: growUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: bottom; }
+    .anim-dash { stroke-dasharray: 8 8; animation: dashMove 1.4s linear infinite; }
+    .node-pulse { animation: pulseRing 2s infinite; }
+
+    .float-a { animation: floatSlow 6s ease-in-out infinite; }
+    .float-b { animation: floatReverse 7.5s ease-in-out infinite; }
+    .float-c { animation: floatSlow 8.5s ease-in-out infinite 1s; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      z-index: 9999;
+      pointer-events: none;
+      box-shadow: 0 0 10px currentColor;
+      animation: confettiFall 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* Fundos Temáticos Dark das Trilhas */
+    .theme-grid-math {
+      background-image: linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .theme-notebook {
+      background-image: linear-gradient(rgba(6,182,212,0.08) 1px, transparent 1px);
+      background-size: 100% 30px;
+    }
+    /* Dialog glassmorphic dark */
+    dialog {
+      padding: 0;
+      border: 1px solid #26334d;
+      border-radius: 24px;
+      width: min(500px, 94vw);
+      max-height: 92vh;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
+      background: #131c2e;
+      color: #f1f5f9;
+      overflow-y: auto;
+    }
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .theme-notebook {
+      background-image: linear-gradient(rgba(6,182,212,0.12) 1px, transparent 1px);
+      background-size: 100% 28px;
+    }
+
+    /* Respeito a movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .confetti-piece { display: none; }
+    }
+
+    /* Dialog moderno */
+    dialog {
+      padding: 0;
+      border: 0;
+      border-radius: 24px;
+      width: min(500px, 94vw);
+      max-height: 92vh;
+      box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.35);
+      background: #ffffff;
+      overflow-y: auto;
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Botão 3D tátil */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+
+    /* Nós da Trilha */
+    .trail-node {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .trail-node:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+    .trail-node:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Ocultar setas do input number */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Barra Lateral Desktop / Barra Inferior Mobile -->
+  <aside class="fixed bottom-0 inset-x-0 md:inset-y-0 md:left-0 md:right-auto md:w-64 bg-[#0d1526]/95 backdrop-blur-md border-t md:border-t-0 md:border-r border-[#26334d] z-40 flex md:flex-col px-2 md:px-4 py-1.5 md:py-6 shadow-2xl md:shadow-none">
+    <!-- Logo -->
+    <div class="hidden md:flex items-center gap-3 px-2 mb-8">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-slate-950 shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-6 4 4 8-8"/>
+          <path d="M17 7h4v4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-black text-lg tracking-tight text-slate-100 leading-none">MPC</div>
+        <div class="text-[10px] font-bold tracking-widest text-cyan-400 uppercase mt-1">Progresso Competitivo</div>
+      </div>
+    </div>
+
+    <!-- Navegação -->
+    <nav id="nav" class="flex md:flex-col w-full justify-around md:justify-start gap-1 md:gap-1.5" aria-label="Módulos"></nav>
+
+    <!-- Dica local no rodapé da sidebar -->
+    <div class="hidden md:block mt-auto pt-4">
+      <div class="p-3.5 rounded-2xl bg-[#131c2e] border border-[#26334d]">
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Salvo localmente
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+          Seus dados ficam seguros neste navegador (<code class="text-cyan-400 font-semibold">mpc:v1</code>). Exporte backups em Ajustes.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 md:ml-64 pb-24 md:pb-12 min-h-screen flex flex-col">
+    <!-- Topbar Gamificada -->
+    <header class="sticky top-0 z-30 bg-[#0b1120]/85 backdrop-blur-md border-b border-[#26334d] px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Logo Mobile -->
+          <div class="md:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>
+            </svg>
+          </div>
+          <div>
+            <p class="hidden sm:block text-[10px] font-bold tracking-widest uppercase text-slate-500">Mapa de Progresso Competitivo</p>
+            <h1 id="page-title" class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight leading-tight">Painel</h1>
+          </div>
+        </div>
+
+        <!-- Badges de Gamificação no Header -->
+        <div id="topbar-gamification" class="flex items-center gap-2 sm:gap-3"></div>
+      </div>
+    </header>
+
+    <!-- View Dinâmica -->
+    <div id="view" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1"></div>
+  </main>
+
+  <!-- Modal Global -->
+  <dialog id="dlg"></dialog>
+
+  <script>
+    // =========================================================================
+    // 1. CATÁLOGO DE MATÉRIAS E TÓPICOS
+    // =========================================================================
+    const CATALOGO = [
+      // Matemática
+      ["Matemática", "1.1", "Sistema de Numeração Decimal", "Fundamentos da Matemática", "Alta", "Fácil"],
+      ["Matemática", "1.2", "Operações Fundamentais", "Fundamentos da Matemática", "Alta", "Fácil"],
+      ["Matemática", "1.3", "Frações e Decimais", "Fundamentos da Matemática", "Alta", "Fácil"],
+      ["Matemática", "1.4", "MMC e MDC", "Fundamentos da Matemática", "Alta", "Fácil"],
+      ["Matemática", "2.1", "Razão e Proporção", "Razão, Proporção e Regra de Três", "Alta", "Fácil"],
+      ["Matemática", "2.2", "Regra de Três Simples e Composta", "Razão, Proporção e Regra de Três", "Alta", "Fácil"],
+      ["Matemática", "3.1", "Conceito e Cálculo de Porcentagem", "Porcentagem e Financeira", "Alta", "Fácil"],
+      ["Matemática", "3.2", "Aumentos e Descontos Sucessivos", "Porcentagem e Financeira", "Alta", "Médio"],
+      ["Matemática", "4.1", "Função do Primeiro Grau", "Funções", "Alta", "Médio"],
+      ["Matemática", "4.2", "Função do Segundo Grau", "Funções", "Alta", "Médio"],
+      ["Matemática", "5.1", "Geometria Plana: Áreas", "Geometria", "Alta", "Médio"],
+      ["Matemática", "5.2", "Geometria Espacial: Prismas e Cilindros", "Geometria", "Alta", "Difícil"],
+      // Física
+      ["Física", "1.1", "Tipos e Conservação de Energia", "Energia e suas Transformações", "Alta", "Fácil"],
+      ["Física", "1.2", "Fontes e Matrizes Energéticas", "Energia e suas Transformações", "Alta", "Fácil"],
+      ["Física", "2.1", "Termometria e Calorimetria", "Termologia", "Alta", "Médio"],
+      ["Física", "2.2", "Dilatação Térmica", "Termologia", "Média", "Médio"],
+      ["Física", "3.1", "Movimento Uniforme (MU)", "Cinemática", "Alta", "Médio"],
+      ["Física", "3.2", "Movimento Uniformemente Variado (MUV)", "Cinemática", "Alta", "Médio"],
+      ["Física", "4.1", "Leis de Newton", "Dinâmica", "Alta", "Médio"],
+      ["Física", "4.2", "Primeira Lei de Ohm e Circuitos", "Eletrodinâmica", "Alta", "Difícil"],
+      // Química
+      ["Química", "1.1", "Estados Físicos e Transformações", "Propriedades da Matéria", "Média", "Fácil"],
+      ["Química", "1.2", "Separação de Misturas", "Propriedades da Matéria", "Alta", "Fácil"],
+      ["Química", "2.1", "Modelos Atômicos e Estrutura", "Atomística", "Média", "Fácil"],
+      ["Química", "2.2", "Tabela Periódica e Propriedades", "Atomística", "Média", "Médio"],
+      ["Química", "3.1", "Ligações Químicas e Polaridade", "Ligações e Reações", "Alta", "Médio"],
+      ["Química", "3.2", "Estequiometria e Mol", "Ligações e Reações", "Alta", "Difícil"],
+      ["Química", "4.1", "Funções Orgânicas Oxigenadas", "Química Orgânica", "Alta", "Médio"],
+      // Biologia
+      ["Biologia", "1.1", "Água, Sais e Biomoléculas", "Citologia", "Alta", "Fácil"],
+      ["Biologia", "1.2", "Membrana Plasmática e Organelas", "Citologia", "Alta", "Médio"],
+      ["Biologia", "2.1", "Respiração Celular e Fotossíntese", "Metabolismo Energético", "Alta", "Médio"],
+      ["Biologia", "3.1", "DNA, RNA e Síntese Proteica", "Genética e Molecular", "Alta", "Médio"],
+      ["Biologia", "3.2", "Primeira Lei de Mendel", "Genética e Molecular", "Alta", "Médio"],
+      ["Biologia", "4.1", "Cadeias Alimentares e Ciclos", "Ecologia", "Alta", "Fácil"],
+      ["Biologia", "4.2", "Biomas Brasileiros", "Ecologia", "Alta", "Fácil"],
+      // Linguagens
+      ["Linguagens", "1.1", "Funções da Linguagem", "Comunicação e Texto", "Alta", "Fácil"],
+      ["Linguagens", "1.2", "Variação Linguística", "Comunicação e Texto", "Alta", "Fácil"],
+      ["Linguagens", "2.1", "Coesão e Coerência Textual", "Interpretação e Gêneros", "Alta", "Médio"],
+      ["Linguagens", "2.2", "Figuras de Linguagem", "Interpretação e Gêneros", "Alta", "Fácil"],
+      ["Linguagens", "3.1", "Realismo e Machado de Assis", "Literatura Brasileira", "Média", "Médio"],
+      ["Linguagens", "3.2", "Semana de Arte Moderna (1922)", "Literatura Brasileira", "Alta", "Médio"],
+      // História
+      ["História", "1.1", "Grécia e Roma Antiga", "História Geral", "Média", "Médio"],
+      ["História", "1.2", "Feudalismo e Idade Média", "História Geral", "Média", "Médio"],
+      ["História", "1.3", "Revolução Francesa e Iluminismo", "História Geral", "Alta", "Médio"],
+      ["História", "2.1", "Brasil Colônia e Economia Açucareira", "História do Brasil", "Alta", "Médio"],
+      ["História", "2.2", "Segundo Reinado e Abolição", "História do Brasil", "Alta", "Médio"],
+      ["História", "2.3", "Era Vargas e Trabalhismo", "História do Brasil", "Alta", "Médio"],
+      // Geografia
+      ["Geografia", "1.1", "Globalização e Blocos Econômicos", "Geografia Humana", "Alta", "Fácil"],
+      ["Geografia", "1.2", "Urbanização Brasileira", "Geografia Humana", "Alta", "Fácil"],
+      ["Geografia", "2.1", "Cartografia, Escalas e Fusos", "Geografia Física", "Alta", "Médio"],
+      ["Geografia", "2.2", "Clima e Domínios Morfoclimáticos", "Geografia Física", "Alta", "Médio"],
+      // Filosofia
+      ["Filosofia", "1.1", "Sócrates, Platão e Aristóteles", "Filosofia Antiga", "Alta", "Médio"],
+      ["Filosofia", "1.2", "Contratualistas (Hobbes, Locke, Rousseau)", "Filosofia Moderna", "Alta", "Médio"],
+      ["Filosofia", "1.3", "Ética Kantiana e Utilitarismo", "Filosofia Moderna", "Média", "Difícil"],
+      // Sociologia
+      ["Sociologia", "1.1", "Durkheim, Weber e Marx", "Clássicos da Sociologia", "Alta", "Médio"],
+      ["Sociologia", "1.2", "Cultura e Indústria Cultural", "Cultura e Sociedade", "Alta", "Fácil"],
+      ["Sociologia", "1.3", "Cidadania e Movimentos Sociais", "Cultura e Sociedade", "Alta", "Fácil"],
+      // Redação (aulas)
+      ["Redação (aulas)", "1.1", "As 5 Competências do ENEM", "Estrutura Dissertativa", "Alta", "Fácil"],
+      ["Redação (aulas)", "1.2", "Introdução e Tese Perfeita", "Estrutura Dissertativa", "Alta", "Médio"],
+      ["Redação (aulas)", "1.3", "Desenvolvimento e Repertório", "Estrutura Dissertativa", "Alta", "Médio"],
+      ["Redação (aulas)", "1.4", "Proposta de Intervenção Completa", "Estrutura Dissertativa", "Alta", "Médio"],
+    ];
+
+    // =========================================================================
+    // 2. ÍCONES SVG PROFISSIONAIS E TEMAS DAS MATÉRIAS
+    // =========================================================================
+    const NAV_ICONS = {
+      Painel: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>`,
+      Trilhas: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>`,
+      Lista: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+      Revisões: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+      Questões: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+      Redação: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+      Simulados: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+      Ajustes: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+    };
+
+    const TEMAS = {
+      'Matemática': {
+        cor: '#38bdf8', bg: 'from-[#0b172a] to-[#0f1f38]', bgClass: 'theme-grid-math',
+        symbols: ['π', '∑', '∫', '√', '∞', 'Δ', '%', '≠', 'x²', 'θ'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg>`
+      },
+      'Física': {
+        cor: '#f43f5e', bg: 'from-[#1a0f18] to-[#23121e]', bgClass: '',
+        symbols: ['F=ma', 'λ', 'Ω', 'E=mc²', 'ΔS', 'v₀', 'Hz', 'W'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z" opacity="0.25"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/></svg>`
+      },
+      'Química': {
+        cor: '#a78bfa', bg: 'from-[#161229] to-[#1e1738]', bgClass: '',
+        symbols: ['H₂O', 'CO₂', 'mol', 'pH', 'O₂', 'NaCl', 'CH₄', '∆H'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M6.8 15l-2.3 4a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L17.2 15A8 8 0 0 0 14 9H10a8 8 0 0 0-3.2 6z"/><path d="M6.5 16h11"/></svg>`
+      },
+      'Biologia': {
+        cor: '#10b981', bg: 'from-[#0b1f1a] to-[#0f2b24]', bgClass: '',
+        symbols: ['DNA', 'ATP', 'O₂', 'RNA', 'CO₂', 'Aa', 'BB', 'µm'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M17 6l-2.5-2.5"/><path d="M14 8l-1-1"/><path d="M7 18l2.5 2.5"/><path d="M3.5 14.5l.5.5"/><path d="M20 9l.5.5"/><path d="M6.5 12.5l1 1"/><path d="M16.5 10.5l1 1"/><path d="M10 16l1.5 1.5"/></svg>`
+      },
+      'História': {
+        cor: '#f59e0b', bg: 'from-[#1f170b] to-[#291e0d]', bgClass: '',
+        symbols: ['1789', '1822', '1930', 'a.C.', 'd.C.', 'XIX', 'XX'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+      },
+      'Geografia': {
+        cor: '#f472b6', bg: 'from-[#1f101d] to-[#291426]', bgClass: '',
+        symbols: ['N', 'S', 'L', 'O', 'GMT', 'GPS', '23°S', 'IDH'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+      },
+      'Sociologia': {
+        cor: '#fb923c', bg: 'from-[#1f140d] to-[#291a10]', bgClass: '',
+        symbols: ['Polis', 'Ética', 'Cultura', 'Estado', 'Social', 'Cidadania'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+      },
+      'Filosofia': {
+        cor: '#818cf8', bg: 'from-[#11152b] to-[#171c38]', bgClass: '',
+        symbols: ['φ', 'ψ', 'λόγος', 'ἔθος', 'α', 'ω', 'Cogito'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+      },
+      'Linguagens': {
+        cor: '#fbbf24', bg: 'from-[#1c170a] to-[#261f0e]', bgClass: '',
+        symbols: ['“ ”', 'Aa', '§', '?!', '…', 'Verbo', 'Poema'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+      },
+      'Redação (aulas)': {
+        cor: '#22d3ee', bg: 'from-[#0b1c24] to-[#0e2630]', bgClass: 'theme-notebook',
+        symbols: ['1000', 'C1', 'C2', 'C3', 'C4', 'C5', 'Tese', '★'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`
+      }
+    };
+
+    const getTema = m => TEMAS[m] || TEMAS['Matemática'];
+    const cor = m => getTema(m).cor;
+    const AREAS = ['Linguagens', 'Humanas', 'Natureza', 'Matemática'];
+    const CC = ['#0ea5e9', '#8b5cf6', '#10b981', '#f97316', '#ec4899'];
+
+    // =========================================================================
+    // 3. ESTADO E PERSISTÊNCIA (100% compatível com mpc:v1)
+    // =========================================================================
+    const KEY = 'mpc:v1';
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const iso = d => d.toLocaleDateString('sv');
+    const hoje = () => iso(new Date());
+    const add = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); };
+    const br = s => s ? s.split('-').reverse().join('/') : '—';
+
+    const criarDadosDemo = () => {
+      const h = hoje();
+      const top = CATALOGO.map((a, i) => ({
+        id: i + 1, m: a[0], ref: a[1], n: a[2], k: a[3], i: a[4], d: a[5],
+        c: i === 0 ? add(h, -10) : i === 1 ? add(h, -4) : i === 2 ? add(h, -1) : i === 12 ? add(h, -3) : i === 27 ? add(h, -2) : '',
+        r: i === 0 ? [add(h, -9), add(h, -7), add(h, -3), add(h, -1), h] : i === 1 ? [add(h, -2)] : [],
+        nota: ''
+      }));
+      return {
+        top,
+        q: [
+          { id: 1, d: add(h, -3), f: 20, a: 18, obs: 'Ótima base' },
+          { id: 2, d: add(h, -2), f: 15, a: 12, obs: '' },
+          { id: 3, d: add(h, -1), f: 25, a: 21, obs: 'Frações' },
+          { id: 13, d: h, f: 18, a: 16, obs: 'Energia cinética' },
+          { id: 28, d: h, f: 12, a: 7, obs: 'Revisar enzimas' }
+        ],
+        red: [
+          { tema: 'Desafios da educação digital no Brasil', d: add(h, -14), c1: 160, c2: 160, c3: 140, c4: 160, c5: 160, fortes: 'Boa tese', fracos: 'Conectar repertório', obs: '' },
+          { tema: 'Saúde mental dos jovens na era hiperconectada', d: add(h, -4), c1: 160, c2: 200, c3: 160, c4: 160, c5: 200, fortes: 'Proposta completa', fracos: 'Evitar repetições', obs: 'Quase 900!' }
+        ],
+        sim: [
+          { nome: 'Simulado Diagnóstico', inst: 'MPC', d: add(h, -20), n: 180, a0: 31, a1: 28, a2: 24, a3: 26, obs: '' },
+          { nome: 'Simulado Evolução', inst: 'MPC', d: add(h, -5), n: 180, a0: 35, a1: 33, a2: 29, a3: 32, obs: 'Subiu bem!' }
+        ]
+      };
+    };
+
+    let S;
+    try {
+      const saved = localStorage.getItem(KEY);
+      S = saved ? JSON.parse(saved) : criarDadosDemo();
+      if (!saved) localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {
+      S = criarDadosDemo();
+    }
+
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); }
+      catch (e) { showToast('Erro ao salvar. Exporte um backup.', '#ef4444'); }
+    };
+
+    // =========================================================================
+    // 4. LÓGICA DE REVISÃO, XP E CONQUISTAS
+    // =========================================================================
+    const GAP = i => [1, 2, 4, 7, 14, 17][i] ?? 45;
+    function prox(t) {
+      if (!t.c) return '';
+      let d = add(t.c, 1);
+      for (let i = 1; i <= t.r.length; i++) {
+        d = add(d, GAP(i));
+        if (t.r[i - 1] >= d) d = add(t.r[i - 1], GAP(i));
+      }
+      return d;
+    }
+    const prio = t => t.i === 'Alta' || (t.i === 'Média' && t.d === 'Difícil') ? 'Alta' : t.i === 'Média' || t.d === 'Difícil' ? 'Média' : 'Baixa';
+    const status = t => !t.c ? 'Não iniciado' : t.r.length >= 5 ? 'Concluído' : 'Em andamento';
+    const achar = id => S.top.find(t => t.id == id);
+    const uniq = a => [...new Set(a)];
+    const mats = () => uniq(S.top.map(t => t.m));
+    const soma = a => a.reduce((s, x) => [s[0] + +x.f, s[1] + +x.a], [0, 0]);
+    const pct = (a, f) => f ? Math.round(a / f * 100) + '%' : '—';
+    const fila = () => S.top.filter(t => t.c).sort((a, b) => prox(a).localeCompare(prox(b)));
+
+    function calcJogo() {
+      const dias = new Set([...S.top.flatMap(t => [t.c, ...t.r]), ...S.q.map(x => x.d)].filter(Boolean));
+      let d = hoje(), n = 0;
+      if (!dias.has(d)) d = add(d, -1);
+      while (dias.has(d)) { n++; d = add(d, -1); }
+      const [qf, qa] = soma(S.q);
+      const xp = S.top.reduce((s, t) => s + (t.c ? 50 : 0) + t.r.length * 30, 0) + qa * 2;
+      const nivel = 1 + Math.floor(xp / 500);
+      const resto = xp % 500;
+      const concluidos = S.top.filter(t => status(t) === 'Concluído').length;
+      const iniciados = S.top.filter(t => t.c).length;
+
+      const medalhas = [
+        { nome: 'Primeiro Passo', desc: 'Iniciou 1 tópico', ok: iniciados >= 1, cor: '#0ea5e9' },
+        { nome: 'Em Ritmo', desc: '3 dias seguidos', ok: n >= 3, cor: '#f97316' },
+        { nome: 'Mestre 50Q', desc: 'Fez 50+ questões', ok: qf >= 50, cor: '#10b981' },
+        { nome: 'Tópico Ouro', desc: 'Concluiu 1 ciclo R5', ok: concluidos >= 1, cor: '#eab308' },
+        { nome: 'Redação Top', desc: 'Nota 800+ na redação', ok: S.red.some(r => [1,2,3,4,5].reduce((a,i)=>a+ +r['c'+i],0) >= 800), cor: '#ec4899' }
+      ];
+      return { xp, n, nivel, resto, qf, qa, medalhas, iniciados, concluidos };
+    }
+
+    // =========================================================================
+    // 5. FEEDBACK VISUAL (CONFETE E TOAST)
+    // =========================================================================
+    function festa() {
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = CC[i % CC.length];
+        el.style.color = CC[i % CC.length];
+        el.style.animationDelay = (Math.random() * 0.3) + 's';
+        document.body.append(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function showToast(msg, bg = '#0ea5a4') {
+      const t = document.createElement('div');
+      t.className = 'xp-toast px-5 py-3 rounded-2xl text-white font-bold text-sm shadow-xl flex items-center gap-2';
+      t.style.background = bg;
+      t.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> ${esc(msg)}`;
+      document.body.append(t);
+      setTimeout(() => t.remove(), 2700);
+    }
+
+    // Componente Anel Circular SVG
+    function anelSVG(p, color, label, sub = '', size = 76, stroke = 7) {
+      const r = (size - stroke) / 2;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (Math.min(100, Math.max(0, p)) / 100) * circ;
+      return `
+        <div class="relative inline-flex items-center justify-center shrink-0" style="width:${size}px;height:${size}px">
+          <svg class="-rotate-90" width="${size}" height="${size}">
+            <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#1e293b" stroke-width="${stroke}"/>
+            <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}"
+              stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round"
+              style="transition: stroke-dashoffset 0.5s cubic-bezier(0.16,1,0.3,1), stroke 0.3s ease"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
+            <span class="font-extrabold text-slate-100" style="font-size:${Math.round(size*0.24)}px">${label}</span>
+            ${sub ? `<span class="text-[10px] font-semibold text-slate-400 mt-0.5">${sub}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. PÁGINAS DO APLICATIVO
+    // =========================================================================
+    let F = {}, lim = 60, pag = 'Painel', MAT = '', CUR = 0;
+
+    function renderTopbarGamification() {
+      const g = calcJogo();
+      const xpPct = Math.round((g.resto / 500) * 100);
+      $('#topbar-gamification').innerHTML = `
+        <!-- Nível & XP -->
+        <div class="flex items-center gap-2.5 bg-[#131c2e] border border-[#26334d] rounded-2xl px-3 py-1.5 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950 flex items-center justify-center font-black text-sm shadow-sm">
+            ${g.nivel}
+          </div>
+          <div class="hidden sm:block w-24">
+            <div class="flex justify-between text-[10px] font-bold text-slate-300">
+              <span>Nível ${g.nivel}</span>
+              <span class="text-cyan-400">${g.xp} XP</span>
+            </div>
+            <div class="h-1.5 bg-[#0b1120] rounded-full overflow-hidden mt-1">
+              <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-500" style="width:${xpPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ofensiva (Chama) -->
+        <div class="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-3 py-1.5 shadow-sm" title="Dias seguidos estudando">
+          <svg class="w-5 h-5 text-amber-400 anim-flame" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c.5 3.5-1.5 5.5-1.5 8.5 0 1.4.8 2.5 2 2.5 1.5 0 2.5-1.4 2.5-3.2 0-1-.3-2-.8-2.8C16.8 8.8 18 11.4 18 14a6 6 0 1 1-12 0c0-4.2 3.2-7.2 6-12z"/>
+          </svg>
+          <span class="text-sm font-extrabold text-amber-400">${g.n}</span>
+          <span class="hidden sm:inline text-[11px] font-semibold text-amber-300/80">dias</span>
+        </div>
+
+        <!-- Botão Rápido -->
+        <button onclick="openPainelModal({})" class="btn-3d bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="hidden sm:inline">Registrar</span>
+        </button>
+      `;
+    }
+
+    const P = {
+      Painel() {
+        const g = calcJogo();
+        const f = fila();
+        const hj = f.filter(t => prox(t) <= hoje());
+        const proximoPendente = S.top.find(t => !t.c) || hj[0] || S.top[0];
+        const erros = g.qf - g.qa;
+        const pctAcerto = g.qf ? Math.round((g.qa / g.qf) * 100) : 0;
+        const pctErro = g.qf ? 100 - pctAcerto : 0;
+
+        // Donut SVG grande
+        const r = 56, circ = 2 * Math.PI * r;
+        const acertoDash = g.qf ? (pctAcerto / 100) * circ : 0;
+        const erroDash = g.qf ? (pctErro / 100) * circ : 0;
+
+        return `
+          <!-- Banner Hero -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#131c2e] via-[#15243b] to-[#0f2936] border border-[#26334d] p-6 sm:p-8 text-white shadow-xl mb-6 anim-pop">
+            <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute right-10 bottom-0 w-32 h-32 rounded-full border border-cyan-400/15 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-center gap-5">
+                <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 items-center justify-center shrink-0">
+                  <svg class="w-8 h-8 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-bold tracking-wider uppercase mb-2">
+                    ${hj.length ? `${hj.length} revisão(ões) pendente(s)` : 'Cronograma em dia'}
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-slate-50">
+                    ${esc(proximoPendente.m)}
+                  </h2>
+                  <p class="text-slate-400 text-sm mt-1">
+                    Próximo foco: <strong class="text-slate-200">${esc(proximoPendente.n)}</strong>
+                  </p>
+                </div>
+              </div>
+              <button onclick="openVerModal(${proximoPendente.id})" class="btn-3d bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Continuar estudando
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Principal: Missões + Donut de Questões -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+            <!-- Missões de Hoje -->
+            <div class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-lg flex flex-col">
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </div>
+                  <h3 class="font-extrabold text-lg text-slate-100">Missões de Hoje</h3>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">${g.resto}/500 XP</span>
+              </div>
+
+              <div class="space-y-3 flex-1">
+                ${hj.slice(0, 3).map(t => {
+                  const atrasado = prox(t) < hoje();
+                  return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#182235] border border-[#26334d] hover:border-cyan-500/40 transition">
+                      <div class="min-w-0">
+                        <div class="font-bold text-sm text-slate-100 truncate">${esc(t.n)}</div>
+                        <div class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                          <span class="w-2 h-2 rounded-full" style="background:${cor(t.m)}"></span>
+                          ${esc(t.m)} · R${t.r.length+1} ·
+                          <span class="${atrasado ? 'text-rose-400 font-bold' : 'text-emerald-400 font-semibold'}">${atrasado ? 'Atrasada' : 'Hoje'}</span>
+                        </div>
+                      </div>
+                      <button onclick="openPainelModal({id:${t.id}, rev:true})" class="btn-3d shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:bg-emerald-400">
+                        Concluir
+                      </button>
+                    </div>
+                  `;
+                }).join('') || `
+                  <div class="text-center py-8 text-slate-400">
+                    <p class="font-semibold text-sm text-slate-300">Nenhuma revisão vencendo hoje.</p>
+                    <p class="text-xs mt-1">Avance em uma trilha para ganhar +50 XP!</p>
+                  </div>
+                `}
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-[#26334d] flex items-center justify-between">
+                <button onclick="openPainelModal({})" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+                  + Adicionar questões
+                </button>
+                <button onclick="go('Revisões')" class="text-xs font-bold text-slate-400 hover:text-slate-200">
+                  Ver todas as revisões →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Questões Feitas (Donut SVG) -->
+            <div class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-lg flex flex-col">
+              <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <h3 class="font-extrabold text-lg text-slate-100">Questões Feitas</h3>
+              </div>
+
+              <div class="flex-1 flex flex-col sm:flex-row items-center justify-around gap-6 py-2">
+                <!-- Gráfico Donut -->
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                  <svg class="-rotate-90 w-36 h-36" viewBox="0 0 140 140">
+                    <circle cx="70" cy="70" r="${r}" fill="none" stroke="#1e293b" stroke-width="14"/>
+                    ${g.qf ? `
+                      <circle cx="70" cy="70" r="${r}" fill="none" stroke="#10b981" stroke-width="14"
+                        stroke-dasharray="${acertoDash} ${circ}" stroke-linecap="round"/>
+                      <circle cx="70" cy="70" r="${r}" fill="none" stroke="#f43f5e" stroke-width="14"
+                        stroke-dasharray="${erroDash} ${circ}" stroke-dashoffset="-${acertoDash}" stroke-linecap="round"/>
+                    ` : ''}
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl font-black text-slate-100 leading-none">${g.qf}</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase mt-1">respondidas</span>
+                  </div>
+                </div>
+
+                <!-- Legenda -->
+                <div class="space-y-4 w-full sm:w-auto">
+                  <div class="flex items-center justify-between gap-6">
+                    <div>
+                      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Acertos
+                      </div>
+                      <div class="text-2xl font-black text-slate-100">${g.qa}</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-extrabold text-sm">${pctAcerto}%</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-6">
+                    <div>
+                      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Erros
+                      </div>
+                      <div class="text-2xl font-black text-slate-100">${erros}</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 font-extrabold text-sm">${pctErro}%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medalhas / Conquistas -->
+          <div class="mb-6">
+            <h3 class="font-extrabold text-lg text-slate-100 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Conquistas
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              ${g.medalhas.map(m => `
+                <div class="p-3.5 rounded-2xl border transition flex items-center gap-3 ${m.ok ? 'bg-[#131c2e] border-amber-500/40 shadow-md' : 'bg-[#0f172a]/70 border-[#1e293b] opacity-50 grayscale'}">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-950 shrink-0" style="background:${m.ok ? m.cor : '#334155'}">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-slate-100 truncate">${m.nome}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${m.desc}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Grid Suas Trilhas -->
+          <div>
+            <h3 class="font-extrabold text-lg text-slate-100 mb-3">Suas Trilhas</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              ${mats().map((m, i) => {
+                const l = S.top.filter(t => t.m === m);
+                const n = l.filter(t => t.c).length;
+                const v = l.filter(t => t.c && prox(t) <= hoje()).length;
+                const p = l.length ? Math.round((n / l.length) * 100) : 0;
+                const tInfo = getTema(m);
+                return `
+                  <button onclick="abrirTrilha('${esc(m)}')" class="btn-3d group bg-[#131c2e] rounded-3xl p-4 border border-[#26334d] shadow-md hover:border-slate-500 flex flex-col items-center text-center relative overflow-hidden">
+                    <div class="absolute inset-x-0 top-0 h-1" style="background:${tInfo.cor}"></div>
+                    ${v ? `<span class="absolute top-3 right-3 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center shadow-sm">${v}</span>` : ''}
+                    <div class="mt-2 mb-3">
+                      ${anelSVG(p, tInfo.cor, p + '%', '', 68, 6)}
+                    </div>
+                    <div class="font-extrabold text-sm text-slate-100 leading-snug">${esc(m.replace(' (aulas)', ''))}</div>
+                    <div class="text-[11px] font-semibold text-slate-400 mt-0.5">${n}/${l.length} tópicos</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      Trilhas() {
+        if (!MAT) MAT = mats()[0];
+        const l = S.top.filter(t => t.m === MAT);
+        const cs = uniq(l.map(t => t.k));
+        if (CUR >= cs.length) CUR = 0;
+        const fase = l.filter(t => t.k === cs[CUR]);
+        const aqui = fase.find(t => !t.c);
+        const tInfo = getTema(MAT);
+
+        const offsets = [0, 68, 92, 68, 0, -68, -92, -68];
+        const nodeGapY = 124;
+        const svgH = Math.max(240, fase.length * nodeGapY + 60);
+
+        let pathD = '';
+        fase.forEach((_, i) => {
+          const x = 180 + offsets[i % 8];
+          const y = 54 + i * nodeGapY;
+          if (i === 0) pathD += `M ${x} ${y}`;
+          else {
+            const px = 180 + offsets[(i - 1) % 8];
+            const py = 54 + (i - 1) * nodeGapY;
+            const cy = (py + y) / 2;
+            pathD += ` C ${px} ${cy}, ${x} ${cy}, ${x} ${y}`;
+          }
+        });
+
+        const particles = tInfo.symbols.map((sym, i) => {
+          const left = (i * 17 + 8) % 92;
+          const top = (i * 23 + 6) % 88;
+          const cls = i % 3 === 0 ? 'float-a' : i % 3 === 1 ? 'float-b' : 'float-c';
+          const size = i % 2 === 0 ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl';
+          return `<span class="absolute font-black select-none pointer-events-none opacity-[0.12] ${cls} ${size}" style="left:${left}%;top:${top}%;color:${tInfo.cor}">${sym}</span>`;
+        }).join('');
+
+        return `
+          <!-- Seletor de Matérias (Chips) -->
+          <div class="flex gap-2 overflow-x-auto pb-3 mb-4">
+            ${mats().map(m => {
+              const info = getTema(m);
+              const active = m === MAT;
+              return `
+                <button onclick="abrirTrilha('${esc(m)}')"
+                  class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold border transition ${active ? 'text-slate-950 shadow-md scale-[1.02]' : 'bg-[#131c2e] text-slate-300 border-[#26334d] hover:bg-[#182235]'}"
+                  style="${active ? `background:${info.cor};border-color:${info.cor}` : ''}">
+                  <span class="w-4 h-4 flex items-center justify-center">${info.icon}</span>
+                  ${esc(m.replace(' (aulas)', ''))}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Cabeçalho da Fase -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <select id="fase-select" class="bg-[#131c2e] border border-[#26334d] rounded-2xl px-4 py-2.5 text-sm font-bold text-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 flex-1 min-w-[220px]">
+              ${cs.map((c, i) => `<option value="${i}" ${i === CUR ? 'selected' : ''}>Fase ${i + 1}: ${esc(c)}</option>`).join('')}
+            </select>
+            <button onclick="F={m:'${esc(MAT)}'};go('Lista')" class="bg-[#131c2e] border border-[#26334d] hover:bg-[#182235] text-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm">
+              Ver em Lista
+            </button>
+          </div>
+
+          <!-- Canvas da Trilha Temática Animada -->
+          <div class="relative rounded-3xl border border-[#26334d] shadow-xl overflow-hidden bg-gradient-to-b ${tInfo.bg} ${tInfo.bgClass} py-8 px-4 min-h-[460px]">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">${particles}</div>
+
+            <!-- Faixa de Progresso da Fase -->
+            <div class="relative z-10 max-w-md mx-auto mb-6 rounded-2xl p-4 text-slate-950 shadow-lg flex items-center justify-between" style="background:${tInfo.cor}">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest opacity-80">${esc(MAT)}</div>
+                <div class="font-black text-base leading-tight mt-0.5">${esc(cs[CUR])}</div>
+              </div>
+              <div class="bg-slate-950/20 px-3 py-1 rounded-xl font-black text-sm">
+                ${fase.filter(t => t.c).length}/${fase.length}
+              </div>
+            </div>
+
+            <!-- Mapa de Nós + Curva SVG -->
+            <div class="relative z-10 mx-auto" style="width:360px;max-width:100%;height:${svgH}px">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 ${svgH}" preserveAspectRatio="xMidYMin meet">
+                <path d="${pathD}" fill="none" stroke="${tInfo.cor}" stroke-opacity="0.2" stroke-width="10" stroke-linecap="round"/>
+                <path d="${pathD}" fill="none" stroke="${tInfo.cor}" stroke-width="4" stroke-linecap="round" class="anim-dash"/>
+              </svg>
+
+              ${fase.map((t, i) => {
+                const s = status(t);
+                const due = t.c && prox(t) <= hoje();
+                const isAqui = t === aqui;
+                const xOffset = offsets[i % 8];
+                const y = 16 + i * nodeGapY;
+
+                let bg = '#182235', textCol = '#cbd5e1', border = 'border-b-4 border-[#0b1120] ring-1 ring-[#334155]', extra = '';
+                let inner = `<span class="font-black text-lg">${i + 1}</span>`;
+
+                if (s === 'Concluído') {
+                  bg = '#f59e0b'; textCol = '#0b1120'; border = 'border-b-4 border-amber-700';
+                  inner = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+                } else if (due) {
+                  bg = '#f43f5e'; textCol = '#ffffff'; border = 'border-b-4 border-rose-800';
+                  extra = 'node-pulse';
+                  inner = `<span class="font-black text-sm">R${t.r.length + 1}!</span>`;
+                } else if (t.c) {
+                  bg = tInfo.cor; textCol = '#0b1120'; border = 'border-b-4 border-black/30';
+                  inner = `<span class="font-black text-sm">R${t.r.length + 1}</span>`;
+                } else if (isAqui) {
+                  extra = 'node-pulse';
+                }
+
+                return `
+                  <div class="absolute left-1/2 flex flex-col items-center w-36" style="top:${y}px;transform:translateX(calc(-50% + ${xOffset}px));--node-glow:${due ? 'rgba(244,63,94,0.5)' : tInfo.cor + '80'}">
+                    ${isAqui ? `<span class="mb-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider text-slate-950 shadow-sm" style="background:${tInfo.cor}">Próximo</span>` : ''}
+                    <button onclick="openVerModal(${t.id})"
+                      class="trail-node w-16 h-16 rounded-full flex items-center justify-center shadow-lg ${border} ${extra}"
+                      style="background:${bg};color:${textCol}">
+                      ${inner}
+                    </button>
+                    <span class="mt-2 px-2.5 py-1 rounded-xl bg-[#0d1526]/90 backdrop-blur-sm border border-[#26334d] shadow-md text-[11px] font-bold text-slate-200 text-center leading-tight max-w-[140px]">
+                      ${esc(t.n)}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Troféu Final -->
+            <div class="relative z-10 flex flex-col items-center mt-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+              </div>
+              <span class="text-xs font-extrabold text-slate-400 mt-2">Fim da Fase</span>
+            </div>
+          </div>
+        `;
+      },
+
+      Lista() {
+        const l = S.top.filter(t =>
+          (!F.m || t.m === F.m) &&
+          (!F.s || status(t) === F.s) &&
+          (!F.b || (t.n + ' ' + t.k).toLowerCase().includes(F.b.toLowerCase()))
+        );
+        return `
+          <div class="bg-[#131c2e] rounded-3xl p-4 sm:p-5 border border-[#26334d] shadow-md mb-5 flex flex-wrap gap-3">
+            <input id="search-input" type="search" placeholder="Buscar tópico ou frente..." value="${esc(F.b)}"
+              class="flex-1 min-w-[200px] bg-[#0b1120] border border-[#26334d] rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            <select onchange="F.m=this.value;draw()" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200">
+              <option value="">Todas as matérias</option>
+              ${mats().map(m => `<option ${F.m === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+            <select onchange="F.s=this.value;draw()" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200">
+              <option value="">Todos os status</option>
+              ${['Não iniciado', 'Em andamento', 'Concluído'].map(s => `<option ${F.s === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button onclick="openTopicoModal()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl">+ Tópico</button>
+          </div>
+
+          <div class="bg-[#131c2e] rounded-3xl border border-[#26334d] shadow-md overflow-hidden">
+            <div class="px-5 py-3 bg-[#0f172a] border-b border-[#26334d] text-xs font-bold text-slate-400">
+              ${l.length} tópicos encontrados
+            </div>
+            <div class="divide-y divide-[#1e293b]">
+              ${l.slice(0, lim).map(t => {
+                const st = status(t);
+                const badge = st === 'Concluído' ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : st === 'Em andamento' ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30' : 'bg-slate-800 text-slate-400';
+                return `
+                  <button onclick="openVerModal(${t.id})" class="w-full text-left px-5 py-3.5 hover:bg-[#182235] flex items-center justify-between gap-4 transition">
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-slate-100 truncate">${esc(t.ref)} ${esc(t.n)}</div>
+                      <div class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                        <span class="w-2 h-2 rounded-full" style="background:${cor(t.m)}"></span>
+                        ${esc(t.m)} · ${esc(t.k)}
+                      </div>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${badge}">${st}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      Revisões() {
+        const f = fila().filter(t => !F.m || t.m === F.m);
+        const h = hoje();
+        const grupo = (titulo, lista, corCls) => `
+          <div class="bg-[#131c2e] rounded-3xl p-5 border border-[#26334d] shadow-md mb-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-extrabold text-base ${corCls}">${titulo}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#182235] text-slate-300 text-xs font-black border border-[#26334d]">${lista.length}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${lista.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#182235] border border-[#26334d]">
+                  <div>
+                    <div class="font-bold text-sm text-slate-100">${esc(t.n)}</div>
+                    <div class="text-xs text-slate-400">${esc(t.m)} · R${t.r.length+1} · ${br(prox(t))}</div>
+                  </div>
+                  <button onclick="openPainelModal({id:${t.id}, rev:true})" class="btn-3d px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Concluir</button>
+                </div>
+              `).join('') || '<p class="text-xs text-slate-500">Nenhum item aqui.</p>'}
+            </div>
+          </div>
+        `;
+        return `
+          <div class="flex gap-2 mb-4">
+            <select onchange="F.m=this.value;draw()" class="bg-[#131c2e] border border-[#26334d] rounded-xl px-4 py-2 text-sm font-semibold text-slate-200 shadow-sm">
+              <option value="">Todas as matérias</option>
+              ${mats().map(m => `<option ${F.m === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+          </div>
+          ${grupo('Atrasadas', f.filter(t => prox(t) < h), 'text-rose-400')}
+          ${grupo('Hoje', f.filter(t => prox(t) === h), 'text-emerald-400')}
+          ${grupo('Próximas', f.filter(t => prox(t) > h), 'text-cyan-400')}
+        `;
+      },
+
+      Questões() {
+        const l = S.q.map((x, i) => ({ ...x, i, t: achar(x.id) })).filter(x => x.t).sort((a, b) => b.d.localeCompare(a.d));
+        const [f, a] = soma(l);
+        return `
+          <div class="flex justify-between items-center mb-5">
+            <div class="text-sm text-slate-400 font-medium">Total acumulado: <strong class="text-slate-100">${a}/${f} (${pct(a, f)})</strong></div>
+            <button onclick="openPainelModal({})" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">+ Adicionar questões</button>
+          </div>
+          <div class="bg-[#131c2e] rounded-3xl border border-[#26334d] shadow-md divide-y divide-[#1e293b]">
+            ${l.map(x => {
+              const p = x.f ? Math.round((x.a / x.f) * 100) : 0;
+              const col = p >= 70 ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' : p >= 50 ? 'text-amber-400 bg-amber-500/15 border-amber-500/30' : 'text-rose-400 bg-rose-500/15 border-rose-500/30';
+              return `
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-slate-100 truncate">${esc(x.t.n)}</div>
+                    <div class="text-xs text-slate-400 mt-0.5">${br(x.d)} · ${esc(x.t.m)} ${x.obs ? '· ' + esc(x.obs) : ''}</div>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${col}">${x.a}/${x.f} (${p}%)</span>
+                    <button onclick="delReg('q', ${x.i})" class="text-slate-500 hover:text-rose-400 p-1" title="Excluir">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="p-8 text-center text-slate-500 text-sm">Nenhuma questão registrada ainda.</div>'}
+          </div>
+        `;
+      },
+
+      Redação() {
+        const l = [...S.red].sort((a, b) => a.d.localeCompare(b.d));
+        const tot = r => [1, 2, 3, 4, 5].reduce((s, i) => s + +r['c' + i], 0);
+        const u = l.at(-1);
+        return `
+          <div class="rounded-3xl bg-gradient-to-r from-[#131c2e] to-[#0f2936] border border-[#26334d] p-6 text-white shadow-lg mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-5">
+              ${anelSVG(u ? tot(u) / 10 : 0, '#22d3ee', u ? tot(u) : '—', 'última', 82, 8)}
+              <div>
+                <h2 class="text-2xl font-black text-slate-100">Meta: 900 pontos</h2>
+                <p class="text-cyan-300 text-sm mt-0.5">${u ? (tot(u) >= 900 ? 'Meta alcançada!' : `Faltam ${900 - tot(u)} pontos`) : 'Registre sua primeira redação'}</p>
+              </div>
+            </div>
+            <button onclick="openRedModal()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold px-5 py-3 rounded-2xl shadow-sm">+ Nova Redação</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+            ${CC.map((c, i) => `
+              <div class="bg-[#131c2e] rounded-2xl p-4 border border-[#26334d] shadow-md flex flex-col items-center">
+                ${anelSVG(u ? u['c' + (i + 1)] / 2 : 0, c, u ? u['c' + (i + 1)] : '—', '', 62, 6)}
+                <span class="text-xs font-extrabold text-slate-300 mt-2">Comp. ${i + 1}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      Simulados() {
+        const l = [...S.sim].sort((a, b) => a.d.localeCompare(b.d));
+        const u = l.at(-1);
+        return `
+          <div class="flex justify-end mb-4">
+            <button onclick="openSimModal()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">+ Novo Simulado</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            ${AREAS.map((n, i) => {
+              const v = u ? +u['a' + i] : 0;
+              return `
+                <div class="bg-[#131c2e] rounded-3xl p-5 border border-[#26334d] shadow-md flex flex-col items-center">
+                  ${anelSVG((v / 45) * 100, CC[i], u ? v : '—', 'de 45', 80, 7)}
+                  <h4 class="font-extrabold text-slate-100 mt-3">${n}</h4>
+                  <div class="flex items-end gap-1.5 h-16 mt-3">
+                    ${l.slice(-6).map(s => `<div class="w-4 rounded-t-md anim-bar" style="height:${(+s['a'+i]/45)*60}px;background:${CC[i]}" title="${s['a'+i]} acertos"></div>`).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      Ajustes() {
+        return `
+          <div class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-md max-w-xl">
+            <h3 class="font-extrabold text-lg text-slate-100 mb-2">Backup de Dados</h3>
+            <p class="text-sm text-slate-400 mb-5">Todos os dados ficam armazenados no seu navegador sob a chave <code class="bg-[#0b1120] border border-[#26334d] px-1.5 py-0.5 rounded text-cyan-400">mpc:v1</code>.</p>
+            <div class="flex flex-wrap gap-3">
+              <button onclick="exportBackup()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl">Exportar JSON</button>
+              <label class="btn-3d bg-[#182235] hover:bg-[#1f2c44] border border-[#26334d] text-slate-200 font-bold px-5 py-2.5 rounded-xl cursor-pointer">
+                Importar JSON
+                <input type="file" accept=".json" class="hidden" onchange="importBackup(this)">
+              </label>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    // =========================================================================
+    // 7. MODAIS INTERATIVOS (FOCO EM UX DE PROGRESSO E QUESTÕES)
+    // =========================================================================
+    const dlg = $('#dlg');
+
+    function openVerModal(id) {
+      const t = achar(id);
+      const [f, a] = soma(S.q.filter(x => x.id === id));
+      const tInfo = getTema(t.m);
+      const st = status(t);
+      dlg.innerHTML = `
+        <div class="p-6">
+          <div class="rounded-2xl p-4 text-slate-950 mb-5 flex items-start justify-between gap-3" style="background:${tInfo.cor}">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest opacity-80 flex items-center gap-1.5">
+                <span class="w-4 h-4">${tInfo.icon}</span> ${esc(t.m)} · ${esc(t.k)}
+              </div>
+              <h3 class="font-black text-xl leading-tight mt-1">${esc(t.n)}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-950/20 text-[11px] font-black shrink-0">${t.c ? '+30 XP' : '+50 XP'}</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Status</div><div class="font-extrabold text-xs text-slate-200 mt-0.5">${st}</div></div>
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Próxima</div><div class="font-extrabold text-xs text-slate-200 mt-0.5">${br(prox(t))}</div></div>
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Questões</div><div class="font-extrabold text-xs text-slate-200 mt-0.5">${f}</div></div>
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Acerto</div><div class="font-extrabold text-xs text-emerald-400 mt-0.5">${pct(a, f)}</div></div>
+          </div>
+
+          ${t.c ? `
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#182235] text-slate-300 text-[11px] font-bold">Início ${br(t.c)}</span>
+              ${t.r.map((d, i) => `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold">R${i+1} ${br(d)}</span>`).join('')}
+            </div>
+            <button onclick="openPainelModal({id:${t.id}, rev:true})" class="btn-3d w-full py-3.5 rounded-2xl text-slate-950 font-black text-base shadow-md mb-2.5" style="background:${tInfo.cor}">
+              Concluir R${t.r.length + 1} (+30 XP)
+            </button>
+          ` : `
+            <label class="block mb-3">
+              <span class="text-xs font-bold text-slate-400">Data do 1º contato</span>
+              <input id="c1-date" type="date" max="${hoje()}" value="${hoje()}" class="w-full mt-1 bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-100">
+            </label>
+            <button onclick="iniciarCiclo(${t.id})" class="btn-3d w-full py-3.5 rounded-2xl text-slate-950 font-black text-base shadow-md mb-2.5" style="background:${tInfo.cor}">
+              Iniciar Ciclo (+50 XP)
+            </button>
+          `}
+
+          <button onclick="openPainelModal({id:${t.id}})" class="btn-3d w-full py-3 rounded-2xl bg-[#182235] hover:bg-[#1f2c44] border border-[#26334d] text-slate-100 font-bold text-sm mb-3">
+            + Registrar Questões (+2 XP/acerto)
+          </button>
+
+          <div class="flex justify-end">
+            <button onclick="dlg.close()" class="text-xs font-bold text-slate-400 hover:text-slate-200 px-3 py-1">Fechar</button>
+          </div>
+        </div>
+      `;
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function iniciarCiclo(id) {
+      const t = achar(id);
+      t.c = $('#c1-date').value || hoje();
+      save(); dlg.close(); draw(); festa(); showToast('+50 XP! Ciclo iniciado!', cor(t.m));
+    }
+
+    function openPainelModal({ id = null, rev = false }) {
+      const t0 = id ? achar(id) : null;
+      let m = t0 ? t0.m : MAT || mats()[0];
+      const tInfo = getTema(m);
+      const ops = () => S.top.filter(t => t.m === m).map(t => `<option value="${t.id}" ${t0 && t.id === t0.id ? 'selected' : ''}>${esc(t.ref + ' ' + t.n)}</option>`).join('');
+
+      dlg.innerHTML = `
+        <form id="painel-form" class="p-6" novalidate>
+          <div id="p-head" class="rounded-2xl p-4 text-slate-950 mb-5 flex items-center justify-between" style="background:${tInfo.cor}">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest opacity-80">${rev ? 'Concluir Revisão' : 'Registrar Questões'}</div>
+              <h3 class="font-black text-lg leading-tight mt-0.5">${t0 ? esc(t0.n) : 'Escolha o tópico'}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-950/20 text-xs font-black">${rev ? '+30 XP' : '+2 XP/acerto'}</span>
+          </div>
+
+          ${t0 ? '' : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+              <select id="pm" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-sm font-semibold text-slate-100">
+                ${mats().map(n => `<option ${n === m ? 'selected' : ''}>${esc(n)}</option>`).join('')}
+              </select>
+              <select id="pt" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-sm font-semibold text-slate-100">${ops()}</select>
+            </div>
+          `}
+
+          <!-- Chips rápidos -->
+          <div class="flex gap-1.5 mb-4">
+            ${[5, 10, 15, 20, 30, 45].map(n => `<button type="button" data-qchip="${n}" class="flex-1 py-2 rounded-xl bg-[#182235] hover:bg-cyan-500/20 hover:text-cyan-300 border border-[#26334d] font-extrabold text-xs text-slate-300 transition">${n}</button>`).join('')}
+          </div>
+
+          <!-- Contadores táteis -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3 text-center">
+              <span class="text-[11px] font-bold text-sky-400 uppercase">Feitas</span>
+              <div class="flex items-center justify-between mt-1.5">
+                <button type="button" data-step="f:-1" class="w-9 h-9 rounded-xl bg-sky-500 text-slate-950 font-black text-xl active:scale-95">−</button>
+                <input id="pf" type="number" min="0" value="0" class="w-14 text-center text-3xl font-black text-slate-100 bg-transparent focus:outline-none">
+                <button type="button" data-step="f:1" class="w-9 h-9 rounded-xl bg-sky-500 text-slate-950 font-black text-xl active:scale-95">+</button>
+              </div>
+            </div>
+            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 text-center">
+              <span class="text-[11px] font-bold text-emerald-400 uppercase">Acertos</span>
+              <div class="flex items-center justify-between mt-1.5">
+                <button type="button" data-step="a:-1" class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl active:scale-95">−</button>
+                <input id="pa" type="number" min="0" value="0" class="w-14 text-center text-3xl font-black text-slate-100 bg-transparent focus:outline-none">
+                <button type="button" data-step="a:1" class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl active:scale-95">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medidor ao vivo -->
+          <div id="live-gauge" class="bg-[#0b1120] rounded-2xl p-4 flex items-center justify-center gap-6 mb-4 border border-[#26334d]"></div>
+
+          <div class="grid grid-cols-2 gap-2.5 mb-5">
+            <input id="pd" type="date" max="${hoje()}" value="${hoje()}" ${rev ? 'disabled' : ''} class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-xs font-semibold text-slate-100">
+            <input id="po" type="text" placeholder="Observação (opcional)" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-xs font-medium text-slate-100 placeholder-slate-500">
+          </div>
+
+          <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-base shadow-md">
+            ${rev ? 'Concluir Revisão e Salvar' : 'Salvar Questões'}
+          </button>
+          <button type="button" onclick="dlg.close()" class="w-full py-2.5 mt-1 text-xs font-bold text-slate-400 hover:text-slate-200">Cancelar</button>
+        </form>
+      `;
+
+      const F_ = $('#pf'), A_ = $('#pa');
+      const num = el => Math.max(0, Math.floor(+el.value || 0));
+      const updateGauge = () => {
+        const f = num(F_), a = num(A_);
+        const p = f ? Math.round((Math.min(a, f) / f) * 100) : 0;
+        const c = p >= 70 ? '#10b981' : p >= 50 ? '#f59e0b' : '#f43f5e';
+        if (a > f) {
+          $('#live-gauge').innerHTML = `<span class="text-xs font-bold text-rose-400">Os acertos não podem passar do total de feitas.</span>`;
+        } else {
+          $('#live-gauge').innerHTML = `
+            ${anelSVG(p, c, f ? p + '%' : '—', 'acerto', 70, 7)}
+            <div class="space-y-1 text-sm font-extrabold">
+              <div class="text-emerald-400">${a} certas</div>
+              <div class="text-rose-400">${f - a} erradas</div>
+            </div>
+          `;
+        }
+      };
+
+      $('#painel-form').onclick = e => {
+        const q = e.target.dataset.qchip;
+        const s = e.target.dataset.step;
+        if (q) { F_.value = q; updateGauge(); }
+        if (s) {
+          const [k, v] = s.split(':');
+          const el = k === 'f' ? F_ : A_;
+          el.value = Math.max(0, num(el) + +v);
+          updateGauge();
+        }
+      };
+      $('#painel-form').oninput = updateGauge;
+      if (!t0) $('#pm').onchange = e => {
+        m = e.target.value;
+        $('#pt').innerHTML = ops();
+        $('#p-head').style.background = cor(m);
+      };
+      $('#painel-form').onsubmit = e => {
+        e.preventDefault();
+        const f = num(F_), a = num(A_);
+        if (a > f) return showToast('Acertos maiores que feitas!', '#ef4444');
+        if (!rev && !f) return showToast('Informe quantas questões fez.', '#f59e0b');
+        const targetId = t0 ? t0.id : +$('#pt').value;
+        let xpGain = a * 2;
+        if (rev) { t0.r.push(hoje()); xpGain += 30; }
+        if (f) S.q.push({ id: targetId, d: $('#pd').value || hoje(), f, a, obs: $('#po').value });
+        save(); dlg.close(); draw(); festa();
+        showToast(`+${xpGain} XP! Progresso salvo!`, '#10b981');
+      };
+
+      updateGauge();
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function openRedModal() {
+      dlg.innerHTML = `
+        <form id="red-form" class="p-6 space-y-3">
+          <h3 class="font-black text-xl text-slate-900 mb-2">Nova Redação</h3>
+          <input name="tema" required placeholder="Tema da redação" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <input name="d" type="date" max="${hoje()}" value="${hoje()}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <div class="grid grid-cols-5 gap-2">
+            ${[1,2,3,4,5].map(n => `
+              <label class="text-center">
+                <span class="text-[10px] font-bold text-slate-500">C${n}</span>
+                <select name="c${n}" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold">
+                  ${[0,40,80,120,160,200].map(v => `<option value="${v}" ${v===160?'selected':''}>${v}</option>`).join('')}
+                </select>
+              </label>
+            `).join('')}
+          </div>
+          <button class="btn-3d w-full py-3 rounded-2xl bg-cyan-600 text-white font-extrabold">Salvar Redação</button>
+        </form>
+      `;
+      $('#red-form').onsubmit = e => {
+        e.preventDefault();
+        S.red.push(Object.fromEntries(new FormData(e.target)));
+        save(); dlg.close(); draw(); festa(); showToast('Redação salva!', '#06b6d4');
+      };
+      dlg.showModal();
+    }
+
+    function openSimModal() {
+      dlg.innerHTML = `
+        <form id="sim-form" class="p-6 space-y-3">
+          <h3 class="font-black text-xl text-slate-900 mb-2">Novo Simulado</h3>
+          <input name="nome" required placeholder="Nome do simulado" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <input name="d" type="date" max="${hoje()}" value="${hoje()}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <div class="grid grid-cols-2 gap-2.5">
+            ${AREAS.map((a, i) => `
+              <label><span class="text-xs font-bold text-slate-600">${a} (máx 45)</span>
+                <input name="a${i}" type="number" min="0" max="45" value="0" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
+              </label>
+            `).join('')}
+          </div>
+          <button class="btn-3d w-full py-3 rounded-2xl bg-teal-600 text-white font-extrabold">Salvar Simulado</button>
+        </form>
+      `;
+      $('#sim-form').onsubmit = e => {
+        e.preventDefault();
+        S.sim.push({ ...Object.fromEntries(new FormData(e.target)), inst: 'MPC', n: 180, obs: '' });
+        save(); dlg.close(); draw(); festa(); showToast('Simulado registrado!', '#0ea5a4');
+      };
+      dlg.showModal();
+    }
+
+    function openTopicoModal() {
+      dlg.innerHTML = `
+        <form id="top-form" class="p-6 space-y-3">
+          <h3 class="font-black text-xl text-slate-900 mb-2">Novo Tópico</h3>
+          <select name="m" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold">${mats().map(m => `<option>${esc(m)}</option>`).join('')}</select>
+          <input name="n" required placeholder="Nome do assunto" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <input name="k" required placeholder="Frente / Módulo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <button class="btn-3d w-full py-3 rounded-2xl bg-teal-600 text-white font-extrabold">Criar Tópico</button>
+        </form>
+      `;
+      $('#top-form').onsubmit = e => {
+        e.preventDefault();
+        const x = Object.fromEntries(new FormData(e.target));
+        S.top.push({ id: Math.max(...S.top.map(t => t.id)) + 1, ref: 'Extra', i: 'Média', d: 'Médio', c: '', r: [], nota: '', ...x });
+        save(); dlg.close(); draw(); showToast('Tópico criado!', '#0ea5a4');
+      };
+      dlg.showModal();
+    }
+
+    // Helpers Globais
+    function go(p) { pag = p; draw(); scrollTo(0, 0); }
+    function abrirTrilha(m) { MAT = m; CUR = 0; go('Trilhas'); }
+    function delReg(k, i) { S[k].splice(i, 1); save(); draw(); showToast('Registro excluído.', '#64748b'); }
+    function exportBackup() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+      a.download = `mpc-backup-${hoje()}.json`;
+      a.click();
+    }
+    async function importBackup(input) {
+      try {
+        const data = JSON.parse(await input.files[0].text());
+        if (!Array.isArray(data.top)) throw 0;
+        S = data; save(); draw(); showToast('Backup restaurado!', '#10b981');
+      } catch { showToast('Arquivo inválido.', '#ef4444'); }
+    }
+
+    // Renderização Principal
+    function draw() {
+      $('#nav').innerHTML = Object.keys(P).map(n => {
+        const active = n === pag;
+        return `
+          <button onclick="go('${n}')"
+            class="flex flex-col md:flex-row items-center md:gap-3 px-2 md:px-4 py-2 md:py-2.5 rounded-xl font-bold text-[10px] md:text-sm transition ${active ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'text-slate-400 hover:bg-[#131c2e] hover:text-slate-100 border border-transparent'}">
+            <span class="${active ? 'text-cyan-400' : 'text-slate-500'}">${NAV_ICONS[n]}</span>
+            <span>${n}</span>
+          </button>
+        `;
+      }).join('');
+      $('#page-title').textContent = pag;
+      renderTopbarGamification();
+      $('#view').innerHTML = P[pag]();
+
+      const fs = $('#fase-select');
+      if (fs) fs.onchange = e => { CUR = +e.target.value; draw(); };
+      const si = $('#search-input');
+      if (si) si.oninput = e => { F.b = e.target.value; draw(); $('#search-input').focus(); };
+    }
+
+    // Inicializa
+    draw();
+  </script>
+</body>
+</html>
