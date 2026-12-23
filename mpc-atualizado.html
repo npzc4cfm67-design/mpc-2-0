@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>MPC — Mapa de Progresso Competitivo</title>
+  <link rel="icon" href="data:image/png;base64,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">
+  <link rel="apple-touch-icon" href="data:image/png;base64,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">
+  <meta name="apple-mobile-web-app-title" content="MPC">
+  <meta name="theme-color" content="#0ea5a4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: { teal: '#0ea5a4', cyan: '#0284c7', dark: '#0f172a', soft: '#f4f7fa' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #0b1120;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(6, 182, 212, 0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 100% 100%, rgba(16, 185, 129, 0.08), transparent);
+      color: #f1f5f9;
+      margin: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Scrollbar refinada dark */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1120; }
+    ::-webkit-scrollbar-thumb { background: #26334d; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4f73; }
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(12px) rotate(-6deg); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 var(--node-glow, rgba(14,165,164,0.5)); }
+      70% { box-shadow: 0 0 0 14px rgba(14,165,164,0); }
+      100% { box-shadow: 0 0 0 0 rgba(14,165,164,0); }
+    }
+    @keyframes dashMove {
+      to { stroke-dashoffset: -32; }
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); }
+      50% { transform: scale(1.08) rotate(3deg); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes growUp {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+    }
+    @keyframes toastSlide {
+      0% { opacity: 0; transform: translate(-50%, 24px) scale(0.9); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -18px) scale(0.95); }
+    }
+
+    .anim-pop { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-flame { animation: flameFlicker 1.8s ease-in-out infinite; transform-origin: center bottom; }
+    .anim-bar { animation: growUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; transform-origin: bottom; }
+    .anim-dash { stroke-dasharray: 8 8; animation: dashMove 1.4s linear infinite; }
+    .node-pulse { animation: pulseRing 2s infinite; }
+
+    .float-a { animation: floatSlow 6s ease-in-out infinite; }
+    .float-b { animation: floatReverse 7.5s ease-in-out infinite; }
+    .float-c { animation: floatSlow 8.5s ease-in-out infinite 1s; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      z-index: 9999;
+      pointer-events: none;
+      box-shadow: 0 0 10px currentColor;
+      animation: confettiFall 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    /* Fundos Temáticos Dark das Trilhas */
+    .theme-grid-math {
+      background-image: linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .theme-notebook {
+      background-image: linear-gradient(rgba(6,182,212,0.08) 1px, transparent 1px);
+      background-size: 100% 30px;
+    }
+    /* Dialog glassmorphic dark */
+    dialog {
+      padding: 0;
+      border: 1px solid #26334d;
+      border-radius: 24px;
+      width: min(500px, 94vw);
+      max-height: 92vh;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.7);
+      background: #131c2e;
+      color: #f1f5f9;
+      overflow-y: auto;
+    }
+    dialog::backdrop {
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(8px);
+    }
+    .theme-notebook {
+      background-image: linear-gradient(rgba(6,182,212,0.12) 1px, transparent 1px);
+      background-size: 100% 28px;
+    }
+
+    /* Respeito a movimento reduzido */
+    @media (prefers-reduced-motion: reduce) {
+      *, ::before, ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .confetti-piece { display: none; }
+    }
+
+    /* Dialog moderno */
+    dialog {
+      padding: 0;
+      border: 0;
+      border-radius: 24px;
+      width: min(500px, 94vw);
+      max-height: 92vh;
+      box-shadow: 0 25px 60px -12px rgba(15, 23, 42, 0.35);
+      background: #ffffff;
+      overflow-y: auto;
+    }
+    dialog::backdrop {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Botão 3D tátil */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(2px);
+    }
+
+    /* Nós da Trilha */
+    .trail-node {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .trail-node:hover {
+      transform: translateY(-4px) scale(1.04);
+    }
+    .trail-node:active {
+      transform: translateY(2px) scale(0.98);
+    }
+
+    /* Ocultar setas do input number */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Modo claro: paleta editorial, mantendo as cores de cada disciplina */
+    body.theme-light { background:#f4f7fb !important; background-image:radial-gradient(ellipse 80% 45% at 50% -15%,rgba(14,165,233,.10),transparent),linear-gradient(180deg,#f8fbff,#eef3f9) !important; color:#172033 !important; }
+    body.theme-light aside, body.theme-light header { background:rgba(255,255,255,.94) !important; border-color:#dce4ef !important; box-shadow:0 8px 24px rgba(30,50,80,.06); }
+    body.theme-light [class*="bg-[#0b1120]"], body.theme-light [class*="bg-[#0d1526]"], body.theme-light [class*="bg-[#131c2e]"], body.theme-light [class*="bg-[#182235]"], body.theme-light [class*="bg-[#1f2c44]"] { background-color:#fff !important; }
+    body.theme-light [class*="border-[#26334d]"], body.theme-light [class*="border-[#334155]"] { border-color:#dce4ef !important; }
+    body.theme-light [class*="text-slate-100"], body.theme-light [class*="text-slate-200"], body.theme-light [class*="text-slate-300"] { color:#263449 !important; }
+    body.theme-light [class*="text-slate-400"], body.theme-light [class*="text-slate-500"] { color:#66758b !important; }
+    body.theme-light [class*="bg-gradient-to-r"][class*="from-[#131c2e]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#0b172a]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#1a0f18]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#161229]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#0b1f1a]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#1f170b]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#1f101d]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#11152b]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#1c170a]"], body.theme-light [class*="bg-gradient-to-b"][class*="from-[#0b1c24]"] { background-image:linear-gradient(145deg,#ffffff,#eaf1f8) !important; }
+    body.theme-light .theme-grid-math { background-image:linear-gradient(rgba(14,165,233,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(14,165,233,.10) 1px,transparent 1px) !important; }
+    body.theme-light .theme-notebook { background-image:linear-gradient(rgba(14,165,233,.10) 1px,transparent 1px) !important; }
+    body.theme-light dialog { background:#fff; color:#172033; border:1px solid #dce4ef; box-shadow:0 25px 60px rgba(30,50,80,.2); }
+    body.theme-light input, body.theme-light select, body.theme-light textarea { color:#263449; }
+    body.theme-light .trail-node { box-shadow:0 8px 18px rgba(30,50,80,.12); }
+    .discipline-showcase { position:relative; isolation:isolate; min-height:126px; border:1px solid rgba(148,163,184,.22); border-radius:22px; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:18px 22px; margin:0 auto 22px; max-width:560px; background:rgba(255,255,255,.055); }
+    body.theme-light .discipline-showcase { background:rgba(255,255,255,.78); border-color:#dce4ef; box-shadow:0 10px 28px rgba(30,50,80,.07); }
+    .showcase-copy { position:relative; z-index:2; max-width:58%; }
+    .showcase-art { width:142px; height:104px; flex:none; position:relative; display:grid; place-items:center; }
+    .showcase-emoji { font-size:58px; filter:drop-shadow(0 8px 8px rgba(15,23,42,.16)); animation:showcaseBob 3s ease-in-out infinite; }
+    .showcase-orbit { position:absolute; inset:10px 20px; border:1px dashed currentColor; border-radius:50%; opacity:.4; animation:orbitSpin 12s linear infinite; }
+    .showcase-spark { position:absolute; font-size:18px; animation:sparkPulse 1.8s ease-in-out infinite; }
+    .showcase-spark.one { top:2px; right:16px; } .showcase-spark.two { bottom:4px; left:12px; animation-delay:.7s; }
+    .math-mini-graph { position:absolute; inset:7px 0 0; width:100%; height:90%; overflow:visible; }
+    .math-mini-graph path { stroke-dasharray:180; stroke-dashoffset:180; animation:drawGraph 2.4s ease forwards infinite alternate; }
+    .falling-apple { position:absolute; top:3px; left:52%; font-size:27px; animation:appleDrop 2.6s ease-in infinite; }
+    .bubble { position:absolute; bottom:22px; left:44%; width:9px; height:9px; border:2px solid currentColor; border-radius:50%; animation:bubbleRise 2s ease-in infinite; }
+    .bubble.b2 { left:60%; animation-delay:.8s; width:6px;height:6px; }
+    @keyframes showcaseBob { 0%,100%{transform:translateY(2px) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)} }
+    @keyframes orbitSpin { to{transform:rotate(360deg)} }
+    @keyframes sparkPulse { 0%,100%{transform:scale(.7);opacity:.35}50%{transform:scale(1.25);opacity:1} }
+    @keyframes drawGraph { to{stroke-dashoffset:0} }
+    @keyframes appleDrop { 0%{transform:translateY(-20px) rotate(0);opacity:0}20%{opacity:1}75%{transform:translateY(65px) rotate(35deg);opacity:1}100%{transform:translateY(75px);opacity:0} }
+    @keyframes bubbleRise { 0%{transform:translateY(22px) scale(.5);opacity:0}35%{opacity:1}100%{transform:translateY(-34px) scale(1.25);opacity:0} }
+    .trail-node { animation:nodeArrive .55s both; }
+    @keyframes nodeArrive { from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)} }
+
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- Barra Lateral Desktop / Barra Inferior Mobile -->
+  <aside class="fixed bottom-0 inset-x-0 md:inset-y-0 md:left-0 md:right-auto md:w-64 bg-[#0d1526]/95 backdrop-blur-md border-t md:border-t-0 md:border-r border-[#26334d] z-40 flex md:flex-col px-2 md:px-4 py-1.5 md:py-6 shadow-2xl md:shadow-none">
+    <!-- Logo -->
+    <div class="hidden md:flex items-center gap-3 px-2 mb-8">
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-cyan-500/20 text-slate-950 shrink-0">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l6-6 4 4 8-8"/>
+          <path d="M17 7h4v4"/>
+        </svg>
+      </div>
+      <div>
+        <div class="font-black text-lg tracking-tight text-slate-100 leading-none">MPC</div>
+        <div class="text-[10px] font-bold tracking-widest text-cyan-400 uppercase mt-1">Progresso Competitivo</div>
+      </div>
+    </div>
+
+    <!-- Navegação -->
+    <nav id="nav" class="flex md:flex-col w-full justify-around md:justify-start gap-1 md:gap-1.5" aria-label="Módulos"></nav>
+
+    <!-- Dica local no rodapé da sidebar -->
+    <div class="hidden md:block mt-auto pt-4">
+      <div class="p-3.5 rounded-2xl bg-[#131c2e] border border-[#26334d]">
+        <div class="flex items-center gap-2 text-xs font-semibold text-slate-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Salvo localmente
+        </div>
+        <p class="text-[11px] text-slate-400 mt-1 leading-relaxed">
+          Seus dados ficam seguros neste navegador (<code class="text-cyan-400 font-semibold">mpc:v1</code>). Exporte backups em Ajustes.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 md:ml-64 pb-24 md:pb-12 min-h-screen flex flex-col">
+    <!-- Topbar Gamificada -->
+    <header class="sticky top-0 z-30 bg-[#0b1120]/85 backdrop-blur-md border-b border-[#26334d] px-4 sm:px-6 lg:px-8 py-3.5">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <!-- Logo Mobile -->
+          <div class="md:hidden w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 flex items-center justify-center text-slate-950 shrink-0">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>
+            </svg>
+          </div>
+          <div>
+            <p class="hidden sm:block text-[10px] font-bold tracking-widest uppercase text-slate-500">Mapa de Progresso Competitivo</p>
+            <h1 id="page-title" class="text-xl sm:text-2xl font-extrabold text-slate-100 tracking-tight leading-tight">Painel</h1>
+          </div>
+        </div>
+
+        <!-- Badges de Gamificação no Header -->
+        <div id="topbar-gamification" class="flex items-center gap-2 sm:gap-3"></div>
+      </div>
+    </header>
+
+    <!-- View Dinâmica -->
+    <div id="view" class="max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1"></div>
+  </main>
+
+  <!-- Modal Global -->
+  <dialog id="dlg"></dialog>
+
+  <script>
+    // =========================================================================
+    // 1. CATÁLOGO DE MATÉRIAS E TÓPICOS
+    // =========================================================================
+    const CATALOGO=[["Matemática", "1.1", "Sistema de Numeração Decimal", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.2", "Operações Fundamentais", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.3", "Números Decimais e Operações", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.4", "Conjuntos Numéricos", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.5", "Números Negativos e Operações com Inteiros", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.6", "Critérios de Divisibilidade", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.7", "Múltiplos e Divisores", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.8", "MMC e MDC", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "1.9", "Frações", "Fundamentos da Matemática", "Alta", "Fácil"], ["Matemática", "2.1", "Razão", "Razão, Proporção e Regra de Três", "Alta", "Fácil"], ["Matemática", "2.2", "Proporção", "Razão, Proporção e Regra de Três", "Alta", "Fácil"], ["Matemática", "2.3", "Grandezas Diretamente e Inversamente Proporcionais", "Razão, Proporção e Regra de Três", "Alta", "Fácil"], ["Matemática", "2.4", "Regra de Três Simples", "Razão, Proporção e Regra de Três", "Alta", "Fácil"], ["Matemática", "2.5", "Regra de Três Composta", "Razão, Proporção e Regra de Três", "Alta", "Fácil"], ["Matemática", "2.6", "Divisão Proporcional", "Razão, Proporção e Regra de Três", "Alta", "Fácil"], ["Matemática", "3.1", "Conceito de Porcentagem", "Porcentagem", "Alta", "Fácil"], ["Matemática", "3.2", "Cálculo de Porcentagem", "Porcentagem", "Alta", "Fácil"], ["Matemática", "3.3", "Aumentos e Reduções Sucessivas", "Porcentagem", "Alta", "Fácil"], ["Matemática", "3.4", "Porcentagem Reversa", "Porcentagem", "Alta", "Fácil"], ["Matemática", "4.1", "Unidades de Medida e Conversões", "Grandezas e Medidas", "Alta", "Fácil"], ["Matemática", "4.2", "Notação Científica", "Grandezas e Medidas", "Alta", "Fácil"], ["Matemática", "4.3", "Escalas", "Grandezas e Medidas", "Alta", "Fácil"], ["Matemática", "4.4", "Vazão", "Grandezas e Medidas", "Alta", "Fácil"], ["Matemática", "5.1", "Lucro, Custo e Faturamento", "Matemática Financeira Básica", "Média", "Médio"], ["Matemática", "5.2", "Juros Simples", "Matemática Financeira Básica", "Média", "Médio"], ["Matemática", "5.3", "Descontos", "Matemática Financeira Básica", "Média", "Médio"], ["Matemática", "6.1", "Leitura e Interpretação de Tabelas", "Estatística e Análise de Dados", "Alta", "Médio"], ["Matemática", "6.2", "Leitura e Interpretação de Gráficos", "Estatística e Análise de Dados", "Alta", "Médio"], ["Matemática", "6.3", "Média Aritmética e Média Ponderada", "Estatística e Análise de Dados", "Alta", "Médio"], ["Matemática", "6.4", "Moda e Mediana", "Estatística e Análise de Dados", "Alta", "Médio"], ["Matemática", "6.5", "Desvio Padrão e Variância", "Estatística e Análise de Dados", "Alta", "Médio"], ["Matemática", "7.1", "Conceito de Conjunto e Pertinência", "Conjuntos", "Baixa", "Fácil"], ["Matemática", "7.2", "Operações com Conjuntos", "Conjuntos", "Baixa", "Fácil"], ["Matemática", "7.3", "Diagrama de Venn", "Conjuntos", "Baixa", "Fácil"], ["Matemática", "7.4", "Problemas com Conjuntos", "Conjuntos", "Baixa", "Fácil"], ["Matemática", "8.1", "Expressões Algébricas", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.2", "Operações com Monômios e Polinômios", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.3", "Produtos Notáveis", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.4", "Fatoração", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.5", "Equação do Primeiro Grau", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.6", "Equação do Segundo Grau", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.7", "Inequações do Primeiro Grau", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "8.8", "Inequações do Segundo Grau", "Fundamentos da Álgebra e Equações", "Média", "Fácil"], ["Matemática", "9.1", "Conceito de Sistema de Equações", "Sistemas de Equações", "Média", "Médio"], ["Matemática", "9.2", "Métodos de Resolução de Sistemas", "Sistemas de Equações", "Média", "Médio"], ["Matemática", "9.3", "Problemas com Sistemas", "Sistemas de Equações", "Média", "Médio"], ["Matemática", "10.1", "Plano Cartesiano", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "10.2", "Conceito de Função", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "10.3", "Lei de Formação", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "10.4", "Coeficiente Angular e Coeficiente Linear", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "10.5", "Gráfico da Função do Primeiro Grau", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "10.6", "Raiz ou Zero da Função", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "10.7", "Estudo do Sinal", "Função do Primeiro Grau", "Alta", "Fácil"], ["Matemática", "11.1", "Sequências Numéricas", "Sequências e Progressões", "Média", "Médio"], ["Matemática", "11.2", "Progressão Aritmética", "Sequências e Progressões", "Média", "Médio"], ["Matemática", "11.3", "Sequências Lógicas", "Sequências e Progressões", "Média", "Médio"], ["Matemática", "11.4", "Sequência de Fibonacci", "Sequências e Progressões", "Média", "Médio"], ["Matemática", "11.5", "Progressão Geométrica", "Sequências e Progressões", "Média", "Médio"], ["Matemática", "12.1", "Lei de Formação", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.2", "Coeficientes e suas Interpretações", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.3", "Discriminante e Raízes", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.4", "Soma e Produto das Raízes", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.5", "Vértice da Parábola", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.6", "Gráfico da Função do Segundo Grau", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.7", "Estudo do Sinal", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.8", "Problemas de Máximos e Mínimos", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "12.9", "Interação entre Função do Primeiro e do Segundo Grau", "Função do Segundo Grau", "Alta", "Médio"], ["Matemática", "13.1", "Conceitos Fundamentais", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.2", "Ângulos", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.3", "Polígonos", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.4", "Quadriláteros e suas Propriedades", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.5", "Triângulos", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.6", "Triângulo Retângulo e Teorema de Pitágoras", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.7", "Teorema de Tales e Semelhança de Triângulos", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.8", "Circunferência e Círculo", "Geometria Plana", "Alta", "Médio"], ["Matemática", "13.9", "Áreas de Figuras Planas", "Geometria Plana", "Alta", "Médio"], ["Matemática", "14.1", "Razões Trigonométricas no Triângulo Retângulo", "Trigonometria", "Média", "Médio"], ["Matemática", "14.2", "Ângulos Notáveis", "Trigonometria", "Média", "Médio"], ["Matemática", "14.3", "Lei dos Senos", "Trigonometria", "Média", "Médio"], ["Matemática", "14.4", "Lei dos Cossenos", "Trigonometria", "Média", "Médio"], ["Matemática", "14.5", "Ciclo Trigonométrico", "Trigonometria", "Média", "Médio"], ["Matemática", "14.6", "Relações Trigonométricas Fundamentais", "Trigonometria", "Média", "Médio"], ["Matemática", "15.1", "Conceitos Fundamentais", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.2", "Prismas", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.3", "Cubo e Paralelepípedo", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.4", "Cilindro", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.5", "Pirâmide", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.6", "Cone", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.7", "Esfera", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.8", "Troncos", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "15.9", "Sólidos de Revolução", "Geometria Espacial", "Alta", "Médio"], ["Matemática", "16.1", "Plano Cartesiano", "Geometria Analítica", "Média", "Médio"], ["Matemática", "16.2", "Distância entre Dois Pontos", "Geometria Analítica", "Média", "Médio"], ["Matemática", "16.3", "Ponto Médio", "Geometria Analítica", "Média", "Médio"], ["Matemática", "16.4", "Equação da Reta", "Geometria Analítica", "Média", "Médio"], ["Matemática", "16.5", "Coeficiente Angular e Linear da Reta", "Geometria Analítica", "Média", "Médio"], ["Matemática", "16.6", "Paralelismo e Perpendicularidade", "Geometria Analítica", "Média", "Médio"], ["Matemática", "16.7", "Equação da Circunferência", "Geometria Analítica", "Média", "Médio"], ["Matemática", "17.1", "Princípio Fundamental da Contagem", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "17.2", "Permutação Simples", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "17.3", "Permutação com Repetição", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "17.4", "Arranjo", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "17.5", "Combinação", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "17.6", "Permutação Circular", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "17.7", "Problemas com Restrições", "Análise Combinatória", "Média", "Difícil"], ["Matemática", "18.1", "Conceito de Probabilidade", "Probabilidade", "Alta", "Médio"], ["Matemática", "18.2", "Probabilidade de Evento Simples", "Probabilidade", "Alta", "Médio"], ["Matemática", "18.3", "Conectivos E/Ou", "Probabilidade", "Alta", "Médio"], ["Matemática", "18.4", "Probabilidade Complementar", "Probabilidade", "Alta", "Médio"], ["Matemática", "18.5", "Probabilidade Condicional", "Probabilidade", "Alta", "Médio"], ["Matemática", "18.6", "Probabilidade com Análise Combinatória", "Probabilidade", "Alta", "Médio"], ["Matemática", "19.1", "Equações e Inequações Exponenciais", "Função Exponencial", "Média", "Médio"], ["Matemática", "19.2", "Função Exponencial", "Função Exponencial", "Média", "Médio"], ["Matemática", "19.3", "Crescimento e Decrescimento Exponencial", "Função Exponencial", "Média", "Médio"], ["Matemática", "19.4", "Aplicações", "Função Exponencial", "Média", "Médio"], ["Matemática", "20.1", "Funções Seno, Cosseno e Tangente", "Função Trigonométrica", "Baixa", "Difícil"], ["Matemática", "20.2", "Gráficos das Funções Trigonométricas", "Função Trigonométrica", "Baixa", "Difícil"], ["Matemática", "20.3", "Equações Trigonométricas", "Função Trigonométrica", "Baixa", "Difícil"], ["Matemática", "21.1", "Logaritmo", "Função Logarítmica", "Média", "Difícil"], ["Matemática", "21.2", "Propriedades Operatórias dos Logaritmos", "Função Logarítmica", "Média", "Difícil"], ["Matemática", "21.3", "Mudança de Base", "Função Logarítmica", "Média", "Difícil"], ["Matemática", "21.4", "Equações e Inequações Logarítmicas", "Função Logarítmica", "Média", "Difícil"], ["Matemática", "21.5", "Função Logarítmica", "Função Logarítmica", "Média", "Difícil"], ["Matemática", "22.1", "Juros Compostos", "Matemática Financeira Avançada", "Média", "Difícil"], ["Matemática", "22.2", "Taxas Equivalentes", "Matemática Financeira Avançada", "Média", "Difícil"], ["Matemática", "22.3", "Logaritmos Aplicados a Juros Compostos", "Matemática Financeira Avançada", "Média", "Difícil"], ["Matemática", "22.4", "Financiamento, Capitalização e Amortização", "Matemática Financeira Avançada", "Média", "Difícil"], ["Matemática", "23.1", "Conceito e Classificação de Matrizes", "Matrizes", "Baixa", "Médio"], ["Matemática", "23.2", "Operações com Matrizes", "Matrizes", "Baixa", "Médio"], ["Física", "1.1", "Ferramental Matemático", "Energia e suas Transformações", "Alta", "Fácil"], ["Física", "1.2", "Tipos de Energia", "Energia e suas Transformações", "Alta", "Fácil"], ["Física", "1.3", "Transformações e Conservação de Energia", "Energia e suas Transformações", "Alta", "Fácil"], ["Física", "1.4", "Fontes e Matrizes Energéticas", "Energia e suas Transformações", "Alta", "Fácil"], ["Física", "1.5", "Impactos Ambientais e Contexto Energético", "Energia e suas Transformações", "Alta", "Fácil"], ["Física", "2.1", "Termometria", "Termologia I", "Alta", "Médio"], ["Física", "2.2", "Calorimetria", "Termologia I", "Alta", "Médio"], ["Física", "2.3", "Estados da Matéria e Gráficos Calor × Temperatura", "Termologia I", "Alta", "Médio"], ["Física", "2.4", "Mudanças de Fase", "Termologia I", "Alta", "Médio"], ["Física", "2.5", "Dilatação Térmica", "Termologia I", "Alta", "Médio"], ["Física", "3.1", "Conceitos Fundamentais", "Cinemática I", "Alta", "Médio"], ["Física", "3.2", "Movimento Uniforme", "Cinemática I", "Alta", "Médio"], ["Física", "3.3", "Movimento Uniformemente Variado", "Cinemática I", "Alta", "Médio"], ["Física", "3.4", "Queda Livre e Lançamento Vertical", "Cinemática I", "Alta", "Médio"], ["Física", "3.5", "Análise e Interpretação de Gráficos Cinemáticos", "Cinemática I", "Alta", "Médio"], ["Física", "4.1", "Conceitos Fundamentais", "Ondulatória I", "Alta", "Médio"], ["Física", "4.2", "Classificação das Ondas", "Ondulatória I", "Alta", "Médio"], ["Física", "4.3", "Equação Fundamental da Ondulatória", "Ondulatória I", "Alta", "Médio"], ["Física", "4.4", "Espectro Sonoro e Eletromagnético", "Ondulatória I", "Alta", "Médio"], ["Física", "4.5", "Fenômenos Ondulatórios", "Ondulatória I", "Alta", "Médio"], ["Física", "5.1", "Leis de Newton", "Dinâmica I", "Alta", "Médio"], ["Física", "5.2", "Noções Básicas de Vetores", "Dinâmica I", "Alta", "Médio"], ["Física", "5.3", "Força Peso e Força Normal", "Dinâmica I", "Alta", "Médio"], ["Física", "5.4", "Tração", "Dinâmica I", "Alta", "Médio"], ["Física", "5.5", "Força de Atrito", "Dinâmica I", "Alta", "Médio"], ["Física", "5.6", "Força Elástica", "Dinâmica I", "Alta", "Médio"], ["Física", "5.7", "Polias", "Dinâmica I", "Alta", "Médio"], ["Física", "5.8", "Força em Elevadores e Peso Aparente", "Dinâmica I", "Alta", "Médio"], ["Física", "6.1", "Conceito de Vetor e Grandezas Vetoriais vs. Escalares", "Vetores", "Média", "Médio"], ["Física", "6.2", "Representação Gráfica de Vetores", "Vetores", "Média", "Médio"], ["Física", "6.3", "Soma de Vetores (regra do paralelogramo, método poligonal)", "Vetores", "Média", "Médio"], ["Física", "6.4", "Decomposição de Vetores (componentes x e y)", "Vetores", "Média", "Médio"], ["Física", "6.5", "Vetor Resultante", "Vetores", "Média", "Médio"], ["Física", "7.1", "Carga Elétrica", "Eletrostática", "Média", "Médio"], ["Física", "7.2", "Processos de Eletrização", "Eletrostática", "Média", "Médio"], ["Física", "7.3", "Lei de Coulomb", "Eletrostática", "Média", "Médio"], ["Física", "7.4", "Campo Elétrico", "Eletrostática", "Média", "Médio"], ["Física", "7.5", "Potencial Elétrico e Diferença de Potencial", "Eletrostática", "Média", "Médio"], ["Física", "7.6", "Trabalho da Força Elétrica", "Eletrostática", "Média", "Médio"], ["Física", "8.1", "Corrente Elétrica", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.2", "Efeitos da Corrente Elétrica", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.3", "Carga Total e Ampère-hora", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.4", "Primeira Lei de Ohm", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.5", "Leis de Kirchhoff", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.6", "Circuito Elétrico Simples", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.7", "Segunda Lei de Ohm", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "8.8", "Circuitos Elétricos", "Eletrodinâmica I", "Alta", "Médio"], ["Física", "9.1", "Potência Mecânica", "Potência e Eficiência", "Alta", "Fácil"], ["Física", "9.2", "Potência Térmica", "Potência e Eficiência", "Alta", "Fácil"], ["Física", "9.3", "Potência Elétrica", "Potência e Eficiência", "Alta", "Fácil"], ["Física", "9.4", "Consumo de Energia Elétrica", "Potência e Eficiência", "Alta", "Fácil"], ["Física", "9.5", "Rendimento e Eficiência", "Potência e Eficiência", "Alta", "Fácil"], ["Física", "9.6", "Eficiência Energética em Contexto", "Potência e Eficiência", "Alta", "Fácil"], ["Física", "10.1", "Cinemática Vetorial", "Cinemática II", "Média", "Médio"], ["Física", "10.2", "Lançamento Horizontal e Oblíquo", "Cinemática II", "Média", "Médio"], ["Física", "10.3", "Movimento Circular Uniforme", "Cinemática II", "Média", "Médio"], ["Física", "10.4", "Acoplamento de Engrenagens e Polias", "Cinemática II", "Média", "Médio"], ["Física", "11.1", "Comportamento dos Gases", "Termologia II", "Média", "Difícil"], ["Física", "11.2", "Transformações Gasosas", "Termologia II", "Média", "Difícil"], ["Física", "11.3", "Equação de Clapeyron", "Termologia II", "Média", "Difícil"], ["Física", "11.4", "Primeira Lei da Termodinâmica", "Termologia II", "Média", "Difícil"], ["Física", "11.5", "Máquinas Térmicas e a Segunda Lei da Termodinâmica", "Termologia II", "Média", "Difícil"], ["Física", "12.1", "Decomposição de Forças", "Dinâmica II", "Média", "Médio"], ["Física", "12.2", "Plano Inclinado", "Dinâmica II", "Média", "Médio"], ["Física", "12.3", "Rampas e Aplicações", "Dinâmica II", "Média", "Médio"], ["Física", "12.4", "Dinâmica do MCU", "Dinâmica II", "Média", "Médio"], ["Física", "13.1", "Trabalho de uma Força", "Dinâmica III", "Média", "Médio"], ["Física", "13.2", "Energia Cinética e Teorema Trabalho-Energia", "Dinâmica III", "Média", "Médio"], ["Física", "13.3", "Energia Potencial Gravitacional", "Dinâmica III", "Média", "Médio"], ["Física", "13.4", "Energia Potencial Elástica", "Dinâmica III", "Média", "Médio"], ["Física", "13.5", "Conservação da Energia Mecânica", "Dinâmica III", "Média", "Médio"], ["Física", "13.6", "Quantidade de Movimento", "Dinâmica III", "Média", "Médio"], ["Física", "13.7", "Impulso e Teorema do Impulso", "Dinâmica III", "Média", "Médio"], ["Física", "13.8", "Colisões", "Dinâmica III", "Média", "Médio"], ["Física", "14.1", "Equilíbrio de um Ponto Material", "Estática", "Média", "Médio"], ["Física", "14.2", "Momento de uma Força", "Estática", "Média", "Médio"], ["Física", "14.3", "Equilíbrio de Corpo Extenso", "Estática", "Média", "Médio"], ["Física", "14.4", "Alavancas", "Estática", "Média", "Médio"], ["Física", "14.5", "Centro de Gravidade", "Estática", "Média", "Médio"], ["Física", "15.1", "Conceitos Fundamentais", "Hidrostática", "Alta", "Médio"], ["Física", "15.2", "Princípio Fundamental da Hidrostática", "Hidrostática", "Alta", "Médio"], ["Física", "15.3", "Teorema de Stevin", "Hidrostática", "Alta", "Médio"], ["Física", "15.4", "Pressão Atmosférica", "Hidrostática", "Alta", "Médio"], ["Física", "15.5", "Vasos Comunicantes", "Hidrostática", "Alta", "Médio"], ["Física", "15.6", "Princípio de Pascal", "Hidrostática", "Alta", "Médio"], ["Física", "15.7", "Princípio de Arquimedes e Empuxo", "Hidrostática", "Alta", "Médio"], ["Física", "15.8", "Hidrodinâmica", "Hidrostática", "Alta", "Médio"], ["Física", "16.1", "Força Eletromotriz e Resistência Interna", "Eletrodinâmica II", "Média", "Difícil"], ["Física", "16.2", "Equação do Gerador", "Eletrodinâmica II", "Média", "Difícil"], ["Física", "16.3", "Associação de Geradores", "Eletrodinâmica II", "Média", "Difícil"], ["Física", "16.4", "Receptores", "Eletrodinâmica II", "Média", "Difícil"], ["Física", "16.5", "Circuitos com Gerador e Receptor", "Eletrodinâmica II", "Média", "Difícil"], ["Física", "16.6", "Capacitores", "Eletrodinâmica II", "Média", "Difícil"], ["Física", "17.1", "Ímãs e Campo Magnético", "Magnetismo e Eletromagnetismo", "Média", "Difícil"], ["Física", "17.2", "Campo Magnético de Correntes Elétricas", "Magnetismo e Eletromagnetismo", "Média", "Difícil"], ["Física", "17.3", "Força Magnética sobre Cargas em Movimento", "Magnetismo e Eletromagnetismo", "Média", "Difícil"], ["Física", "17.4", "Força Magnética sobre Condutores com Corrente", "Magnetismo e Eletromagnetismo", "Média", "Difícil"], ["Física", "17.5", "Indução Eletromagnética", "Magnetismo e Eletromagnetismo", "Média", "Difícil"], ["Física", "17.6", "Transformadores", "Magnetismo e Eletromagnetismo", "Média", "Difícil"], ["Física", "18.1", "Conceitos Fundamentais", "Óptica", "Média", "Médio"], ["Física", "18.2", "Óptica Física", "Óptica", "Média", "Médio"], ["Física", "18.3", "Óptica da Visão", "Óptica", "Média", "Médio"], ["Física", "18.4", "Princípios da Óptica Geométrica", "Óptica", "Média", "Médio"], ["Física", "18.5", "Reflexão da Luz", "Óptica", "Média", "Médio"], ["Física", "18.6", "Espelhos Esféricos", "Óptica", "Média", "Médio"], ["Física", "18.7", "Refração da Luz", "Óptica", "Média", "Médio"], ["Física", "18.8", "Lentes Esféricas", "Óptica", "Média", "Médio"], ["Física", "18.9", "Instrumentos Ópticos", "Óptica", "Média", "Médio"], ["Física", "19.1", "Ondas Estacionárias", "Ondulatória II", "Média", "Médio"], ["Física", "19.2", "Cordas Vibrantes", "Ondulatória II", "Média", "Médio"], ["Física", "19.3", "Tubos Sonoros", "Ondulatória II", "Média", "Médio"], ["Física", "19.4", "Acústica", "Ondulatória II", "Média", "Médio"], ["Física", "19.5", "Ressonância e Batimento", "Ondulatória II", "Média", "Médio"], ["Física", "19.6", "Movimento Harmônico Simples (MHS)", "Ondulatória II", "Média", "Médio"], ["Física", "19.7", "Ondas Gravitacionais", "Ondulatória II", "Média", "Médio"], ["Física", "20.1", "Modelos de Universo", "Gravitação", "Baixa", "Médio"], ["Física", "20.2", "Lei da Gravitação Universal", "Gravitação", "Baixa", "Médio"], ["Física", "20.3", "Aceleração Gravitacional", "Gravitação", "Baixa", "Médio"], ["Física", "20.4", "Leis de Kepler", "Gravitação", "Baixa", "Médio"], ["Física", "20.5", "Velocidade Orbital e Satélites", "Gravitação", "Baixa", "Médio"], ["Física", "20.6", "Energia no Campo Gravitacional", "Gravitação", "Baixa", "Médio"], ["Física", "21.1", "Relatividade Restrita", "Física Moderna", "Baixa", "Médio"], ["Física", "21.2", "Equivalência Massa-Energia", "Física Moderna", "Baixa", "Médio"], ["Física", "21.3", "Modelo Atômico e Quantização", "Física Moderna", "Baixa", "Médio"], ["Física", "21.4", "Efeito Fotoelétrico", "Física Moderna", "Baixa", "Médio"], ["Física", "21.5", "Dualidade Onda-Partícula", "Física Moderna", "Baixa", "Médio"], ["Física", "21.6", "Radioatividade", "Física Moderna", "Baixa", "Médio"], ["Física", "21.7", "Fissão e Fusão Nuclear", "Física Moderna", "Baixa", "Médio"], ["Química", "1.1", "Estados Físicos da Matéria", "Propriedades da Matéria", "Média", "Fácil"], ["Química", "1.2", "Propriedades Gerais da Matéria", "Propriedades da Matéria", "Média", "Fácil"], ["Química", "1.3", "Propriedades Específicas da Matéria", "Propriedades da Matéria", "Média", "Fácil"], ["Química", "1.4", "Substâncias Puras e Misturas", "Propriedades da Matéria", "Média", "Fácil"], ["Química", "1.5", "Transformações Físicas e Químicas", "Propriedades da Matéria", "Média", "Fácil"], ["Química", "2.1", "Separação de Misturas Heterogêneas", "Processos de Separação de Misturas", "Alta", "Fácil"], ["Química", "2.2", "Separação de Misturas Homogêneas", "Processos de Separação de Misturas", "Alta", "Fácil"], ["Química", "2.3", "Métodos Especiais", "Processos de Separação de Misturas", "Alta", "Fácil"], ["Química", "2.4", "Aplicações Cotidianas", "Processos de Separação de Misturas", "Alta", "Fácil"], ["Química", "3.1", "Modelos Atômicos", "Atomística", "Média", "Fácil"], ["Química", "3.2", "Estrutura do Átomo", "Atomística", "Média", "Fácil"], ["Química", "3.3", "Isótopos, Isóbaros e Isótonos", "Atomística", "Média", "Fácil"], ["Química", "3.4", "Distribuição Eletrônica", "Atomística", "Média", "Fácil"], ["Química", "3.5", "Íons", "Atomística", "Média", "Fácil"], ["Química", "3.6", "Alotropia", "Atomística", "Média", "Fácil"], ["Química", "4.1", "Organização da Tabela Periódica", "Tabela Periódica e suas Propriedades", "Média", "Médio"], ["Química", "4.2", "Classificação dos Elementos", "Tabela Periódica e suas Propriedades", "Média", "Médio"], ["Química", "4.3", "Propriedades Periódicas", "Tabela Periódica e suas Propriedades", "Média", "Médio"], ["Química", "5.1", "Ligação Iônica", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "5.2", "Ligação Covalente", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "5.3", "Ligação Metálica", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "5.4", "Geometria Molecular", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "5.5", "Polaridade de Ligações e Moléculas", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "5.6", "Forças Intermoleculares", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "5.7", "Propriedades dos Compostos", "Ligações Químicas e Polaridade", "Alta", "Médio"], ["Química", "6.1", "Leis Ponderais (Lavoisier e Proust)", "Reações Químicas", "Alta", "Médio"], ["Química", "6.2", "Tipos de Reação", "Reações Químicas", "Alta", "Médio"], ["Química", "6.3", "Balanceamento de Equações", "Reações Químicas", "Alta", "Médio"], ["Química", "6.4", "Número de Oxidação (NOX)", "Reações Químicas", "Alta", "Médio"], ["Química", "6.5", "Reações de Oxirredução", "Reações Químicas", "Alta", "Médio"], ["Química", "6.6", "Previsão de Produtos", "Reações Químicas", "Alta", "Médio"], ["Química", "7.1", "Teoria Ácido-Base de Arrhenius", "Química Inorgânica", "Alta", "Médio"], ["Química", "7.2", "Óxidos", "Química Inorgânica", "Alta", "Médio"], ["Química", "7.3", "Ácidos", "Química Inorgânica", "Alta", "Médio"], ["Química", "7.4", "Bases", "Química Inorgânica", "Alta", "Médio"], ["Química", "7.5", "Sais", "Química Inorgânica", "Alta", "Médio"], ["Química", "7.6", "Teorias de Brønsted-Lowry e Lewis", "Química Inorgânica", "Alta", "Médio"], ["Química", "8.1", "Mol e Número de Avogadro", "Estequiometria", "Alta", "Difícil"], ["Química", "8.2", "Massa Molar", "Estequiometria", "Alta", "Difícil"], ["Química", "8.3", "Cálculo de Fórmulas", "Estequiometria", "Alta", "Difícil"], ["Química", "8.4", "Volume Molar dos Gases", "Estequiometria", "Alta", "Difícil"], ["Química", "8.5", "Relações Estequiométricas", "Estequiometria", "Alta", "Difícil"], ["Química", "8.6", "Reagente Limitante e em Excesso", "Estequiometria", "Alta", "Difícil"], ["Química", "8.7", "Rendimento de Reações", "Estequiometria", "Alta", "Difícil"], ["Química", "8.8", "Pureza de Reagentes", "Estequiometria", "Alta", "Difícil"], ["Química", "9.1", "Conceitos Fundamentais", "Radioatividade", "Média", "Médio"], ["Química", "9.2", "Emissões Radioativas", "Radioatividade", "Média", "Médio"], ["Química", "9.3", "Leis da Radioatividade", "Radioatividade", "Média", "Médio"], ["Química", "9.4", "Meia-vida e Decaimento", "Radioatividade", "Média", "Médio"], ["Química", "9.5", "Fissão e Fusão Nuclear", "Radioatividade", "Média", "Médio"], ["Química", "9.6", "Aplicações", "Radioatividade", "Média", "Médio"], ["Química", "10.1", "Dispersões e Coloides", "Soluções", "Alta", "Médio"], ["Química", "10.2", "Conceito de Solução", "Soluções", "Alta", "Médio"], ["Química", "10.3", "Classificação das Soluções", "Soluções", "Alta", "Médio"], ["Química", "10.4", "Curvas de Solubilidade", "Soluções", "Alta", "Médio"], ["Química", "10.5", "Concentração Comum, Molaridade e Título", "Soluções", "Alta", "Médio"], ["Química", "10.6", "Diluição de Soluções", "Soluções", "Alta", "Médio"], ["Química", "10.7", "Mistura de Soluções", "Soluções", "Alta", "Médio"], ["Química", "11.1", "Introdução à Química Orgânica", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.2", "Cadeias Carbônicas", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.3", "Funções Orgânicas Oxigenadas", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.4", "Funções Orgânicas Nitrogenadas", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.5", "Propriedades Físicas e Químicas dos Compostos Orgânicos", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.6", "Outras Funções", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.7", "Nomenclatura IUPAC", "Química Orgânica I", "Alta", "Médio"], ["Química", "11.8", "Biomoléculas", "Química Orgânica I", "Alta", "Médio"], ["Química", "12.1", "Reações Exotérmicas e Endotérmicas", "Termoquímica", "Média", "Médio"], ["Química", "12.2", "Entalpia e Variação de Entalpia", "Termoquímica", "Média", "Médio"], ["Química", "12.3", "Gráficos de Energia", "Termoquímica", "Média", "Médio"], ["Química", "12.4", "Lei de Hess", "Termoquímica", "Média", "Médio"], ["Química", "12.5", "Energia de Ligação e Cálculo de ∆H", "Termoquímica", "Média", "Médio"], ["Química", "12.6", "Entalpia de Formação e Combustão", "Termoquímica", "Média", "Médio"], ["Química", "13.1", "Variáveis de Estado", "Gases", "Baixa", "Médio"], ["Química", "13.2", "Transformações Gasosas", "Gases", "Baixa", "Médio"], ["Química", "13.3", "Equação Geral dos Gases", "Gases", "Baixa", "Médio"], ["Química", "13.4", "Equação de Clapeyron", "Gases", "Baixa", "Médio"], ["Química", "13.5", "Misturas Gasosas", "Gases", "Baixa", "Médio"], ["Química", "14.1", "Conceito Geral", "Propriedades Coligativas", "Média", "Médio"], ["Química", "14.2", "Ebulioscopia", "Propriedades Coligativas", "Média", "Médio"], ["Química", "14.3", "Crioscopia", "Propriedades Coligativas", "Média", "Médio"], ["Química", "14.4", "Tonoscopia", "Propriedades Coligativas", "Média", "Médio"], ["Química", "14.5", "Osmose e Pressão Osmótica", "Propriedades Coligativas", "Média", "Médio"], ["Química", "15.1", "Velocidade de Reação", "Cinética Química", "Alta", "Médio"], ["Química", "15.2", "Fatores que Afetam a Velocidade", "Cinética Química", "Alta", "Médio"], ["Química", "15.3", "Energia de Ativação", "Cinética Química", "Alta", "Médio"], ["Química", "15.4", "Gráficos de Perfil de Reação", "Cinética Química", "Alta", "Médio"], ["Química", "15.5", "Catalisadores", "Cinética Química", "Alta", "Médio"], ["Química", "15.6", "Lei da Velocidade", "Cinética Química", "Alta", "Médio"], ["Química", "16.1", "Conceito de Equilíbrio Dinâmico", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.2", "Constante de Equilíbrio", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.3", "Princípio de Le Chatelier", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.4", "Equilíbrio Iônico", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.5", "pH e pOH", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.6", "Hidrólise de Sais", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.7", "Solução-Tampão", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "16.8", "Produto de Solubilidade (Kps)", "Equilíbrio Químico", "Alta", "Difícil"], ["Química", "17.1", "Reações de Oxirredução", "Eletroquímica", "Alta", "Difícil"], ["Química", "17.2", "Pilhas Eletroquímicas", "Eletroquímica", "Alta", "Difícil"], ["Química", "17.3", "Potencial de Redução e FEM da Pilha", "Eletroquímica", "Alta", "Difícil"], ["Química", "17.4", "Eletrólise", "Eletroquímica", "Alta", "Difícil"], ["Química", "17.5", "Leis de Faraday", "Eletroquímica", "Alta", "Difícil"], ["Química", "17.6", "Aplicações", "Eletroquímica", "Alta", "Difícil"], ["Química", "18.1", "Isomeria Plana", "Química Orgânica II", "Alta", "Médio"], ["Química", "18.2", "Isomeria Espacial", "Química Orgânica II", "Alta", "Médio"], ["Química", "18.3", "Reações Orgânicas", "Química Orgânica II", "Alta", "Médio"], ["Química", "18.4", "Reações de Combustão", "Química Orgânica II", "Alta", "Médio"], ["Química", "18.5", "Sabão e Detergente", "Química Orgânica II", "Alta", "Médio"], ["Química", "19.1", "Chuva Ácida", "Química Ambiental", "Alta", "Fácil"], ["Química", "19.2", "Efeito Estufa e Aquecimento Global", "Química Ambiental", "Alta", "Fácil"], ["Química", "19.3", "Camada de Ozônio", "Química Ambiental", "Alta", "Fácil"], ["Química", "19.4", "Poluição da Água", "Química Ambiental", "Alta", "Fácil"], ["Química", "19.5", "Tratamento de Água e Esgoto", "Química Ambiental", "Alta", "Fácil"], ["Química", "19.6", "Lixo e Reciclagem Química", "Química Ambiental", "Alta", "Fácil"], ["Química", "20.1", "Conceito de Polímero", "Polímeros", "Média", "Fácil"], ["Química", "20.2", "Polímeros de Adição", "Polímeros", "Média", "Fácil"], ["Química", "20.3", "Polímeros de Condensação", "Polímeros", "Média", "Fácil"], ["Química", "20.4", "Borrachas", "Polímeros", "Média", "Fácil"], ["Química", "20.5", "Plásticos, Fibras e Contexto Ambiental", "Polímeros", "Média", "Fácil"], ["Biologia", "1.1", "O que é Vida", "Fundamentos da Biologia", "Média", "Fácil"], ["Biologia", "1.2", "Níveis de Organização Biológica", "Fundamentos da Biologia", "Média", "Fácil"], ["Biologia", "1.3", "Introdução à Célula", "Fundamentos da Biologia", "Média", "Fácil"], ["Biologia", "1.4", "Noções de Moléculas e Nutrientes", "Fundamentos da Biologia", "Média", "Fácil"], ["Biologia", "1.5", "Noções de Metabolismo e Energia", "Fundamentos da Biologia", "Média", "Fácil"], ["Biologia", "1.6", "Método Científico", "Fundamentos da Biologia", "Média", "Fácil"], ["Biologia", "2.1", "Água e Sais Minerais", "Citologia e Moléculas da Vida", "Alta", "Médio"], ["Biologia", "2.2", "Biomoléculas Orgânicas", "Citologia e Moléculas da Vida", "Alta", "Médio"], ["Biologia", "2.3", "Organização Celular", "Citologia e Moléculas da Vida", "Alta", "Médio"], ["Biologia", "2.4", "Membrana Plasmática e Transportes Celulares", "Citologia e Moléculas da Vida", "Alta", "Médio"], ["Biologia", "2.5", "Citoplasma e Organelas", "Citologia e Moléculas da Vida", "Alta", "Médio"], ["Biologia", "2.6", "Núcleo Celular", "Citologia e Moléculas da Vida", "Alta", "Médio"], ["Biologia", "3.1", "Metabolismo e ATP", "Metabolismo Energético", "Alta", "Médio"], ["Biologia", "3.2", "Respiração Celular", "Metabolismo Energético", "Alta", "Médio"], ["Biologia", "3.3", "Fermentação", "Metabolismo Energético", "Alta", "Médio"], ["Biologia", "3.4", "Fotossíntese", "Metabolismo Energético", "Alta", "Médio"], ["Biologia", "3.5", "Quimiossíntese", "Metabolismo Energético", "Alta", "Médio"], ["Biologia", "4.1", "Ácidos Nucleicos (DNA e RNA)", "Biologia Molecular", "Média", "Médio"], ["Biologia", "4.2", "Replicação do DNA", "Biologia Molecular", "Média", "Médio"], ["Biologia", "4.3", "Transcrição", "Biologia Molecular", "Média", "Médio"], ["Biologia", "4.4", "Tradução e Código Genético", "Biologia Molecular", "Média", "Médio"], ["Biologia", "4.5", "Mutações", "Biologia Molecular", "Média", "Médio"], ["Biologia", "4.6", "Divisão Celular (Mitose e Meiose)", "Biologia Molecular", "Média", "Médio"], ["Biologia", "5.1", "Técnicas de Biotecnologia", "Biotecnologia", "Alta", "Médio"], ["Biologia", "5.2", "Transgênicos e Organismos Geneticamente Modificados", "Biotecnologia", "Alta", "Médio"], ["Biologia", "5.3", "Clonagem e Células-Tronco", "Biotecnologia", "Alta", "Médio"], ["Biologia", "5.4", "Terapia Gênica e Edição Genética", "Biotecnologia", "Alta", "Médio"], ["Biologia", "5.5", "Bioética e Implicações Sociais", "Biotecnologia", "Alta", "Médio"], ["Biologia", "6.1", "Origem da Vida", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "6.2", "Teorias Evolutivas", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "6.3", "Evidências da Evolução", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "6.4", "Mecanismos Evolutivos", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "6.5", "Especiação e Isolamento Reprodutivo", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "6.6", "Adaptação, Forma e Função", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "6.7", "Evolução Humana", "Evolução, Forma e Função", "Alta", "Médio"], ["Biologia", "7.1", "Conceitos Fundamentais", "Ecologia", "Alta", "Fácil"], ["Biologia", "7.2", "Cadeia e Teia Alimentar", "Ecologia", "Alta", "Fácil"], ["Biologia", "7.3", "Fluxo de Energia e Pirâmides Ecológicas", "Ecologia", "Alta", "Fácil"], ["Biologia", "7.4", "Ciclos Biogeoquímicos", "Ecologia", "Alta", "Fácil"], ["Biologia", "7.5", "Relações Ecológicas", "Ecologia", "Alta", "Fácil"], ["Biologia", "7.6", "Dinâmica de Populações e Comunidades", "Ecologia", "Alta", "Fácil"], ["Biologia", "7.7", "Biomas Brasileiros e Mundiais", "Ecologia", "Alta", "Fácil"], ["Biologia", "8.1", "Poluição", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "8.2", "Desmatamento e Perda de Biodiversidade", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "8.3", "Aquecimento Global e Mudanças Climáticas", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "8.4", "Camada de Ozônio e Chuva Ácida", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "8.5", "Lixo, Resíduos e Saneamento", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "8.6", "Sustentabilidade e Desenvolvimento Sustentável", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "8.7", "Legislação Ambiental e Unidades de Conservação", "Impactos e Problemas Ambientais", "Alta", "Fácil"], ["Biologia", "9.1", "Conceitos Fundamentais", "Genética", "Alta", "Médio"], ["Biologia", "9.2", "Primeira Lei de Mendel", "Genética", "Alta", "Médio"], ["Biologia", "9.3", "Segunda Lei de Mendel", "Genética", "Alta", "Médio"], ["Biologia", "9.4", "Alelos Múltiplos e Codominância", "Genética", "Alta", "Médio"], ["Biologia", "9.5", "Herança Ligada ao Sexo", "Genética", "Alta", "Médio"], ["Biologia", "9.6", "Interação Gênica e Pleiotropia", "Genética", "Alta", "Médio"], ["Biologia", "9.7", "Heredogramas", "Genética", "Alta", "Médio"], ["Biologia", "9.8", "Genética de Populações", "Genética", "Alta", "Médio"], ["Biologia", "10.1", "Histologia", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.2", "Sistema Digestório", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.3", "Sistema Respiratório", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.4", "Sistema Circulatório", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.5", "Sistema Excretor", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.6", "Sistema Nervoso", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.7", "Sistema Endócrino", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.8", "Sistema Imunológico", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "10.9", "Sistema Locomotor", "Fisiologia Humana", "Média", "Médio"], ["Biologia", "11.1", "Fundamentos da Taxonomia", "Classificação e Taxonomia", "Baixa", "Fácil"], ["Biologia", "11.2", "Critérios de Classificação", "Classificação e Taxonomia", "Baixa", "Fácil"], ["Biologia", "11.3", "Cladogramas e Filogenias", "Classificação e Taxonomia", "Baixa", "Fácil"], ["Biologia", "11.4", "Domínios e Reinos", "Classificação e Taxonomia", "Baixa", "Fácil"], ["Biologia", "12.1", "Evolução e Classificação das Plantas", "Botânica", "Média", "Médio"], ["Biologia", "12.2", "Histologia Vegetal", "Botânica", "Média", "Médio"], ["Biologia", "12.3", "Morfologia Vegetal", "Botânica", "Média", "Médio"], ["Biologia", "12.4", "Fisiologia Vegetal", "Botânica", "Média", "Médio"], ["Biologia", "12.5", "Reprodução Vegetal", "Botânica", "Média", "Médio"], ["Biologia", "13.1", "Vírus", "Zoologia", "Média", "Médio"], ["Biologia", "13.2", "Evolução e Classificação dos Animais", "Zoologia", "Média", "Médio"], ["Biologia", "13.3", "Invertebrados I", "Zoologia", "Média", "Médio"], ["Biologia", "13.4", "Invertebrados II", "Zoologia", "Média", "Médio"], ["Biologia", "13.5", "Vertebrados", "Zoologia", "Média", "Médio"], ["Biologia", "13.6", "Fisiologia Comparada", "Zoologia", "Média", "Médio"], ["Biologia", "14.1", "Microbiologia", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "14.2", "Viroses", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "14.3", "Bacterioses", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "14.4", "Protozooses", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "14.5", "Verminoses", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "14.6", "Micoses e Ectoparasitoses", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "14.7", "Saúde Pública", "Saúde e Patologias", "Alta", "Fácil"], ["Biologia", "15.1", "Tipos de Reprodução", "Reprodução e Embriologia", "Média", "Médio"], ["Biologia", "15.2", "Gametogênese", "Reprodução e Embriologia", "Média", "Médio"], ["Biologia", "15.3", "Sistema Reprodutor Humano", "Reprodução e Embriologia", "Média", "Médio"], ["Biologia", "15.4", "Fecundação e Desenvolvimento Embrionário", "Reprodução e Embriologia", "Média", "Médio"], ["Biologia", "15.5", "Anexos Embrionários", "Reprodução e Embriologia", "Média", "Médio"], ["Biologia", "15.6", "Métodos Contraceptivos e ISTs", "Reprodução e Embriologia", "Média", "Médio"], ["Linguagens", "1.1", "Conceito de Comunicação e Elementos", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "1.2", "Função Referencial (Denotativa)", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "1.3", "Função Emotiva (Expressiva)", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "1.4", "Função Conativa (Apelativa)", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "1.5", "Função Fática", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "1.6", "Função Metalinguística", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "1.7", "Função Poética", "Funções da Linguagem", "Alta", "Fácil"], ["Linguagens", "2.1", "Conceito de Variação Linguística", "Variação Linguística", "Alta", "Fácil"], ["Linguagens", "2.2", "Variação Diatópica (Regional)", "Variação Linguística", "Alta", "Fácil"], ["Linguagens", "2.3", "Variação Diastrática (Social)", "Variação Linguística", "Alta", "Fácil"], ["Linguagens", "2.4", "Variação Diafásica (Situacional/Estilística)", "Variação Linguística", "Alta", "Fácil"], ["Linguagens", "2.5", "Variação Diacrônica (Histórica)", "Variação Linguística", "Alta", "Fácil"], ["Linguagens", "2.6", "Preconceito Linguístico", "Variação Linguística", "Alta", "Fácil"], ["Linguagens", "3.1", "Linguagem Verbal", "Linguagem Verbal e Não Verbal", "Média", "Fácil"], ["Linguagens", "3.2", "Linguagem Não Verbal", "Linguagem Verbal e Não Verbal", "Média", "Fácil"], ["Linguagens", "3.3", "Linguagem Mista (Verbal + Não Verbal)", "Linguagem Verbal e Não Verbal", "Média", "Fácil"], ["Linguagens", "3.4", "Multimodalidade e Multissemiose", "Linguagem Verbal e Não Verbal", "Média", "Fácil"], ["Linguagens", "4.1", "Texto Narrativo", "Tipologia Textual", "Média", "Fácil"], ["Linguagens", "4.2", "Texto Descritivo", "Tipologia Textual", "Média", "Fácil"], ["Linguagens", "4.3", "Texto Dissertativo-Argumentativo", "Tipologia Textual", "Média", "Fácil"], ["Linguagens", "4.4", "Texto Expositivo", "Tipologia Textual", "Média", "Fácil"], ["Linguagens", "4.5", "Texto Injuntivo (Instrucional)", "Tipologia Textual", "Média", "Fácil"], ["Linguagens", "5.1", "Conceito de Gênero Textual", "Gêneros Textuais", "Alta", "Fácil"], ["Linguagens", "5.2", "Gêneros Jornalísticos", "Gêneros Textuais", "Alta", "Fácil"], ["Linguagens", "5.3", "Gêneros Literários", "Gêneros Textuais", "Alta", "Fácil"], ["Linguagens", "5.4", "Gêneros Digitais e Contemporâneos", "Gêneros Textuais", "Alta", "Fácil"], ["Linguagens", "5.5", "Gêneros do Cotidiano e Institucionais", "Gêneros Textuais", "Alta", "Fácil"], ["Linguagens", "6.1", "Progressão Temática", "Progressão Temática e Organização", "Média", "Médio"], ["Linguagens", "6.2", "Paragrafação e Estrutura Textual", "Progressão Temática e Organização", "Média", "Médio"], ["Linguagens", "6.3", "Operadores Argumentativos", "Progressão Temática e Organização", "Média", "Médio"], ["Linguagens", "7.1", "Coesão Textual", "Mecanismos de Coesão e Coerência", "Alta", "Médio"], ["Linguagens", "7.2", "Coerência Textual", "Mecanismos de Coesão e Coerência", "Alta", "Médio"], ["Linguagens", "7.3", "Referenciação e Anáfora", "Mecanismos de Coesão e Coerência", "Alta", "Médio"], ["Linguagens", "7.4", "Pressupostos e Implícitos", "Mecanismos de Coesão e Coerência", "Alta", "Médio"], ["Linguagens", "8.1", "Conceito de Intertextualidade", "Intertextualidade", "Alta", "Médio"], ["Linguagens", "8.2", "Tipos de Intertextualidade", "Intertextualidade", "Alta", "Médio"], ["Linguagens", "8.3", "Intertextualidade no ENEM", "Intertextualidade", "Alta", "Médio"], ["Linguagens", "9.1", "Denotação e Conotação", "Semântica e Construção de Sentido", "Alta", "Médio"], ["Linguagens", "9.2", "Polissemia e Ambiguidade", "Semântica e Construção de Sentido", "Alta", "Médio"], ["Linguagens", "9.3", "Relações Semânticas", "Semântica e Construção de Sentido", "Alta", "Médio"], ["Linguagens", "9.4", "Sentido e Contexto", "Semântica e Construção de Sentido", "Alta", "Médio"], ["Linguagens", "9.5", "Efeitos de Sentido de Recursos Morfossintáticos", "Semântica e Construção de Sentido", "Alta", "Médio"], ["Linguagens", "10.1", "Figuras de Palavra (Tropos)", "Figuras de Linguagem", "Alta", "Fácil"], ["Linguagens", "10.2", "Figuras de Pensamento", "Figuras de Linguagem", "Alta", "Fácil"], ["Linguagens", "10.3", "Figuras de Sintaxe (Construção)", "Figuras de Linguagem", "Alta", "Fácil"], ["Linguagens", "10.4", "Figuras de Som (Harmonia)", "Figuras de Linguagem", "Alta", "Fácil"], ["Linguagens", "11.1", "Estrutura do Texto Poético", "Texto Poético e Lirismo", "Alta", "Médio"], ["Linguagens", "11.2", "Eu Lírico", "Texto Poético e Lirismo", "Alta", "Médio"], ["Linguagens", "11.3", "Recursos Expressivos na Poesia", "Texto Poético e Lirismo", "Alta", "Médio"], ["Linguagens", "11.4", "Leitura e Interpretação de Poemas no ENEM", "Texto Poético e Lirismo", "Alta", "Médio"], ["Linguagens", "12.1", "Linguagem Publicitária", "Campanhas Publicitárias e Influência", "Média", "Fácil"], ["Linguagens", "12.2", "Estratégias de Persuasão", "Campanhas Publicitárias e Influência", "Média", "Fácil"], ["Linguagens", "12.3", "Campanhas Sociais e de Saúde Pública", "Campanhas Publicitárias e Influência", "Média", "Fácil"], ["Linguagens", "12.4", "Propaganda × Publicidade", "Campanhas Publicitárias e Influência", "Média", "Fácil"], ["Linguagens", "13.1", "Charge, Cartum e Tirinha", "Crítica Social, Cultural e Artística", "Média", "Médio"], ["Linguagens", "13.2", "Crônica como Crítica Social", "Crítica Social, Cultural e Artística", "Média", "Médio"], ["Linguagens", "13.3", "Manifestações Artísticas e Culturais", "Crítica Social, Cultural e Artística", "Média", "Médio"], ["Linguagens", "13.4", "Leitura Crítica de Textos Midiáticos", "Crítica Social, Cultural e Artística", "Média", "Médio"], ["Linguagens", "13.5", "Linguagem Corporal e Práticas Culturais do Corpo", "Crítica Social, Cultural e Artística", "Média", "Médio"], ["Linguagens", "14.1", "Patrimônio Material e Imaterial", "Patrimônio Cultural e Memória", "Média", "Fácil"], ["Linguagens", "14.2", "Memória Coletiva e Identidade", "Patrimônio Cultural e Memória", "Média", "Fácil"], ["Linguagens", "14.3", "Políticas de Preservação", "Patrimônio Cultural e Memória", "Média", "Fácil"], ["Linguagens", "15.1", "Trovadorismo", "Trovadorismo e Humanismo", "Baixa", "Fácil"], ["Linguagens", "15.2", "Humanismo", "Trovadorismo e Humanismo", "Baixa", "Fácil"], ["Linguagens", "16.1", "Contexto e Características", "Classicismo (Camões)", "Baixa", "Médio"], ["Linguagens", "16.2", "Luís de Camões — Lírica", "Classicismo (Camões)", "Baixa", "Médio"], ["Linguagens", "16.3", "Luís de Camões — Os Lusíadas", "Classicismo (Camões)", "Baixa", "Médio"], ["Linguagens", "17.1", "Quinhentismo (Literatura de Informação e Jesuítica)", "Quinhentismo e Barroco", "Média", "Médio"], ["Linguagens", "17.2", "Barroco", "Quinhentismo e Barroco", "Média", "Médio"], ["Linguagens", "17.3", "Autores do Barroco Brasileiro", "Quinhentismo e Barroco", "Média", "Médio"], ["Linguagens", "18.1", "Contexto e Características", "Arcadismo", "Baixa", "Fácil"], ["Linguagens", "18.2", "Autores do Arcadismo Brasileiro", "Arcadismo", "Baixa", "Fácil"], ["Linguagens", "18.3", "Arcadismo e Inconfidência Mineira", "Arcadismo", "Baixa", "Fácil"], ["Linguagens", "19.1", "Contexto e Características", "Romantismo", "Média", "Médio"], ["Linguagens", "19.2", "Primeira Geração (Nacionalista/Indianista)", "Romantismo", "Média", "Médio"], ["Linguagens", "19.3", "Segunda Geração (Ultrarromântica/Mal do Século)", "Romantismo", "Média", "Médio"], ["Linguagens", "19.4", "Terceira Geração (Condoreira/Social)", "Romantismo", "Média", "Médio"], ["Linguagens", "19.5", "Prosa Romântica", "Romantismo", "Média", "Médio"], ["Linguagens", "20.1", "Contexto e Características do Realismo", "Realismo e Naturalismo", "Média", "Médio"], ["Linguagens", "20.2", "Machado de Assis", "Realismo e Naturalismo", "Média", "Médio"], ["Linguagens", "20.3", "Naturalismo", "Realismo e Naturalismo", "Média", "Médio"], ["Linguagens", "20.4", "Realismo em Portugal", "Realismo e Naturalismo", "Média", "Médio"], ["Linguagens", "21.1", "Parnasianismo", "Parnasianismo e Simbolismo", "Baixa", "Médio"], ["Linguagens", "21.2", "Simbolismo", "Parnasianismo e Simbolismo", "Baixa", "Médio"], ["Linguagens", "22.1", "Contexto e Características", "Pré-Modernismo", "Baixa", "Médio"], ["Linguagens", "22.2", "Euclides da Cunha", "Pré-Modernismo", "Baixa", "Médio"], ["Linguagens", "22.3", "Lima Barreto", "Pré-Modernismo", "Baixa", "Médio"], ["Linguagens", "22.4", "Monteiro Lobato", "Pré-Modernismo", "Baixa", "Médio"], ["Linguagens", "22.5", "Augusto dos Anjos", "Pré-Modernismo", "Baixa", "Médio"], ["Linguagens", "23.1", "Semana de Arte Moderna (1922)", "Modernismo", "Alta", "Médio"], ["Linguagens", "23.2", "Primeira Geração Modernista (1922–1930)", "Modernismo", "Alta", "Médio"], ["Linguagens", "23.3", "Segunda Geração Modernista (1930–1945)", "Modernismo", "Alta", "Médio"], ["Linguagens", "23.4", "Terceira Geração Modernista / Geração de 45", "Modernismo", "Alta", "Médio"], ["Linguagens", "23.5", "Fernando Pessoa e Heterônimos", "Modernismo", "Alta", "Médio"], ["Linguagens", "23.6", "Literatura Contemporânea", "Modernismo", "Alta", "Médio"], ["Linguagens", "24.1", "Morfologia ", "Gramática ", "Alta", "Fácil"], ["Linguagens", "24.2", "Sintaxe", "Gramática ", "Alta", "Fácil"], ["Linguagens", "24.3", "Fonética ", "Gramática ", "Alta", "Fácil"], ["Linguagens", "24.4", "Semântica ", "Gramática ", "Alta", "Fácil"], ["Linguagens", "24.5", "Regras de Escrita", "Gramática ", "Alta", "Fácil"], ["História", "1.1", "Mesopotâmia e Egito", "Antiguidade", "Média", "Médio"], ["História", "1.2", "Grécia Antiga", "Antiguidade", "Média", "Médio"], ["História", "1.3", "Roma Antiga", "Antiguidade", "Média", "Médio"], ["História", "2.1", "Feudalismo", "Idade Média", "Média", "Médio"], ["História", "2.2", "Igreja Medieval e Poder Religioso", "Idade Média", "Média", "Médio"], ["História", "2.3", "Império Bizantino", "Idade Média", "Média", "Médio"], ["História", "2.4", "Civilização Islâmica", "Idade Média", "Média", "Médio"], ["História", "2.5", "Cruzadas", "Idade Média", "Média", "Médio"], ["História", "2.6", "Crise do Feudalismo e Transição para a Modernidade", "Idade Média", "Média", "Médio"], ["História", "3.1", "Renascimento Cultural e Científico", "Idade Moderna", "Média", "Médio"], ["História", "3.2", "Reforma Protestante e Contrarreforma", "Idade Moderna", "Média", "Médio"], ["História", "3.3", "Absolutismo", "Idade Moderna", "Média", "Médio"], ["História", "3.4", "Mercantilismo", "Idade Moderna", "Média", "Médio"], ["História", "3.5", "Revolução Inglesa", "Idade Moderna", "Média", "Médio"], ["História", "3.6", "Iluminismo", "Idade Moderna", "Média", "Médio"], ["História", "3.7", "Independência dos EUA", "Idade Moderna", "Média", "Médio"], ["História", "3.8", "Revolução Francesa", "Idade Moderna", "Média", "Médio"], ["História", "3.9", "Revoluções Liberais e Nacionalismo no Século XIX", "Idade Moderna", "Média", "Médio"], ["História", "4.1", "Contexto Europeu", "Expansão Marítima", "Média", "Fácil"], ["História", "4.2", "Povos Pré-Colombianos", "Expansão Marítima", "Média", "Fácil"], ["História", "4.3", "Navegações Portuguesas", "Expansão Marítima", "Média", "Fácil"], ["História", "4.4", "Navegações Espanholas", "Expansão Marítima", "Média", "Fácil"], ["História", "4.5", "Tratado de Tordesilhas e Disputas Coloniais", "Expansão Marítima", "Média", "Fácil"], ["História", "4.6", "Chegada ao Brasil e Primeiros Contatos", "Expansão Marítima", "Média", "Fácil"], ["História", "5.1", "Período Pré-Colonial", "Brasil Colônia", "Alta", "Médio"], ["História", "5.2", "Administração Colonial", "Brasil Colônia", "Alta", "Médio"], ["História", "5.3", "Economia Açucareira", "Brasil Colônia", "Alta", "Médio"], ["História", "5.4", "Escravidão, Tráfico Negreiro e Resistência (quilombos)", "Brasil Colônia", "Alta", "Médio"], ["História", "5.5", "Povos Indígenas", "Brasil Colônia", "Alta", "Médio"], ["História", "5.6", "União Ibérica (1580–1640)", "Brasil Colônia", "Alta", "Médio"], ["História", "5.7", "Invasões (francesas e holandesas)", "Brasil Colônia", "Alta", "Médio"], ["História", "5.8", "Entradas e Bandeiras", "Brasil Colônia", "Alta", "Médio"], ["História", "5.9", "Economia Mineradora e Ciclo do Ouro", "Brasil Colônia", "Alta", "Médio"], ["História", "6.1", "Contexto: Iluminismo, Revolução Francesa e Independências Americanas", "Brasil Império", "Alta", "Médio"], ["História", "6.2", "Independências na América Latina", "Brasil Império", "Alta", "Médio"], ["História", "6.3", "Transferência da Corte Portuguesa ao Brasil", "Brasil Império", "Alta", "Médio"], ["História", "6.4", "Independência do Brasil", "Brasil Império", "Alta", "Médio"], ["História", "6.5", "Primeiro Reinado (D. Pedro I, Constituição de 1824)", "Brasil Império", "Alta", "Médio"], ["História", "6.6", "Período Regencial", "Brasil Império", "Alta", "Médio"], ["História", "6.7", "Segundo Reinado", "Brasil Império", "Alta", "Médio"], ["História", "6.8", "Guerra do Paraguai", "Brasil Império", "Alta", "Médio"], ["História", "6.9", "Movimento Abolicionista e Abolição da Escravidão", "Brasil Império", "Alta", "Médio"], ["História", "7.1", "Estrutura Política", "República Velha", "Alta", "Médio"], ["História", "7.2", "Positivismo e a República", "República Velha", "Alta", "Médio"], ["História", "7.3", "Economia Cafeeira e Imigração", "República Velha", "Alta", "Médio"], ["História", "7.4", "Ciclo da Borracha", "República Velha", "Alta", "Médio"], ["História", "7.5", "Movimentos Sociais", "República Velha", "Alta", "Médio"], ["História", "7.6", "Tenentismo", "República Velha", "Alta", "Médio"], ["História", "7.7", "Cultura e Semana de Arte Moderna (1922)", "República Velha", "Alta", "Médio"], ["História", "7.8", "Crise da República Velha e Revolução de 1930", "República Velha", "Alta", "Médio"], ["História", "8.1", "Revolução de 1930 e Governo Provisório", "Era Vargas", "Alta", "Médio"], ["História", "8.2", "Revolução Constitucionalista de 1932", "Era Vargas", "Alta", "Médio"], ["História", "8.3", "Governo Constitucional (1934–1937)", "Era Vargas", "Alta", "Médio"], ["História", "8.4", "Estado Novo (1937–1945)", "Era Vargas", "Alta", "Médio"], ["História", "8.5", "Trabalhismo, CLT e Populismo", "Era Vargas", "Alta", "Médio"], ["História", "8.6", "Industrialização e Nacionalismo Econômico", "Era Vargas", "Alta", "Médio"], ["História", "8.7", "Brasil na Segunda Guerra Mundial", "Era Vargas", "Alta", "Médio"], ["História", "9.1", "Redemocratização de 1945 e Governo Dutra", "Período Democrático (1945–1964)", "Média", "Médio"], ["História", "9.2", "Retorno e Segundo Governo Vargas (1951–1954)", "Período Democrático (1945–1964)", "Média", "Médio"], ["História", "9.3", "Governo JK, Plano de Metas e Construção de Brasília", "Período Democrático (1945–1964)", "Média", "Médio"], ["História", "9.4", "Jânio Quadros e João Goulart", "Período Democrático (1945–1964)", "Média", "Médio"], ["História", "9.5", "Reformas de Base e Crise Política", "Período Democrático (1945–1964)", "Média", "Médio"], ["História", "10.1", "Golpe de 1964 e Contexto", "Regime Militar", "Alta", "Fácil"], ["História", "10.2", "Atos Institucionais (AI-1 ao AI-5)", "Regime Militar", "Alta", "Fácil"], ["História", "10.3", "Milagre Econômico", "Regime Militar", "Alta", "Fácil"], ["História", "10.4", "Repressão, Censura e Resistência", "Regime Militar", "Alta", "Fácil"], ["História", "10.5", "Cultura e Resistência Artística", "Regime Militar", "Alta", "Fácil"], ["História", "10.6", "Crise Econômica dos Anos 80", "Regime Militar", "Alta", "Fácil"], ["História", "10.7", "Abertura Política", "Regime Militar", "Alta", "Fácil"], ["História", "11.1", "Diretas Já e Eleição de Tancredo Neves", "Redemocratização e Nova República", "Média", "Médio"], ["História", "11.2", "Constituição de 1988", "Redemocratização e Nova República", "Média", "Médio"], ["História", "11.3", "Governo Collor e Impeachment", "Redemocratização e Nova República", "Média", "Médio"], ["História", "11.4", "Plano Real e Governo FHC", "Redemocratização e Nova República", "Média", "Médio"], ["História", "11.5", "Governo Lula e Políticas Sociais", "Redemocratização e Nova República", "Média", "Médio"], ["História", "11.6", "Governos Recentes e Brasil Contemporâneo", "Redemocratização e Nova República", "Média", "Médio"], ["História", "12.1", "Revolução Industrial (contexto e consequências — redundância intencional)", "Imperialismo", "Alta", "Médio"], ["História", "12.2", "Neocolonialismo e Partilha da África", "Imperialismo", "Alta", "Médio"], ["História", "12.3", "Imperialismo na Ásia", "Imperialismo", "Alta", "Médio"], ["História", "12.4", "Consequências e Tensões Pré-Guerra", "Imperialismo", "Alta", "Médio"], ["História", "13.1", "Causas", "Primeira Guerra Mundial", "Média", "Médio"], ["História", "13.2", "O Conflito", "Primeira Guerra Mundial", "Média", "Médio"], ["História", "13.3", "Tratado de Versalhes e Consequências", "Primeira Guerra Mundial", "Média", "Médio"], ["História", "14.1", "Revolução Russa", "Período Entre-Guerras", "Alta", "Médio"], ["História", "14.2", "Crise de 1929 e New Deal", "Período Entre-Guerras", "Alta", "Médio"], ["História", "14.3", "Nazifascismo e Regimes Totalitários", "Período Entre-Guerras", "Alta", "Médio"], ["História", "14.4", "Guerra Civil Espanhola", "Período Entre-Guerras", "Alta", "Médio"], ["História", "15.1", "Causas e Início do Conflito", "Segunda Guerra Mundial", "Alta", "Médio"], ["História", "15.2", "Principais Acontecimentos e Frentes de Batalha", "Segunda Guerra Mundial", "Alta", "Médio"], ["História", "15.3", "Holocausto", "Segunda Guerra Mundial", "Alta", "Médio"], ["História", "15.4", "Fim da Guerra e Consequências", "Segunda Guerra Mundial", "Alta", "Médio"], ["História", "16.1", "Mundo Bipolar (EUA × URSS)", "Guerra Fria", "Alta", "Médio"], ["História", "16.2", "Corrida Armamentista e Corrida Espacial", "Guerra Fria", "Alta", "Médio"], ["História", "16.3", "Conflitos Indiretos e Revolução Cubana", "Guerra Fria", "Alta", "Médio"], ["História", "16.4", "Revolução Chinesa", "Guerra Fria", "Alta", "Médio"], ["História", "16.5", "Queda do Muro de Berlim e Fim da URSS", "Guerra Fria", "Alta", "Médio"], ["História", "17.1", "Nova Ordem Mundial", "Globalização e Mundo Contemporâneo", "Alta", "Fácil"], ["História", "17.2", "Globalização", "Globalização e Mundo Contemporâneo", "Alta", "Fácil"], ["História", "17.3", "Terrorismo e Conflitos Contemporâneos", "Globalização e Mundo Contemporâneo", "Alta", "Fácil"], ["História", "17.4", "Direitos Humanos e Movimentos Sociais Globais", "Globalização e Mundo Contemporâneo", "Alta", "Fácil"], ["História", "18.1", "Civilizações Africanas Pré-Coloniais", "África, Ásia e Oriente Médio", "Média", "Médio"], ["História", "18.2", "Cultura Africana e Influência no Brasil", "África, Ásia e Oriente Médio", "Média", "Médio"], ["História", "18.3", "Descolonização Afro-Asiática", "África, Ásia e Oriente Médio", "Média", "Médio"], ["História", "18.4", "Conflitos no Oriente Médio", "África, Ásia e Oriente Médio", "Média", "Médio"], ["História", "18.5", "Apartheid", "África, Ásia e Oriente Médio", "Média", "Médio"], ["Geografia", "1.1", "Modos de Produção ao Longo da História", "Capitalismo e Sistemas Econômicos", "Média", "Médio"], ["Geografia", "1.2", "Capitalismo Comercial (Mercantilismo)", "Capitalismo e Sistemas Econômicos", "Média", "Médio"], ["Geografia", "1.3", "Capitalismo Industrial", "Capitalismo e Sistemas Econômicos", "Média", "Médio"], ["Geografia", "1.4", "Capitalismo Financeiro e Informacional", "Capitalismo e Sistemas Econômicos", "Média", "Médio"], ["Geografia", "1.5", "Socialismo e Experiências Socialistas", "Capitalismo e Sistemas Econômicos", "Média", "Médio"], ["Geografia", "1.6", "Subdesenvolvimento e Divisão Internacional do Trabalho", "Capitalismo e Sistemas Econômicos", "Média", "Médio"], ["Geografia", "2.1", "Revolução Industrial e suas Fases", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "2.2", "Fatores Locacionais da Indústria", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "2.3", "Tipos de Indústria", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "2.4", "Industrialização nos Países Desenvolvidos", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "2.5", "Industrialização nos Países Subdesenvolvidos", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "2.6", "Industrialização Brasileira", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "2.7", "Desconcentração Industrial e Tecnopolos", "Indústria e Industrialização", "Alta", "Médio"], ["Geografia", "3.1", "Conceito e Fases da Globalização", "Globalização", "Alta", "Fácil"], ["Geografia", "3.2", "Organismos Internacionais", "Globalização", "Alta", "Fácil"], ["Geografia", "3.3", "Blocos Econômicos", "Globalização", "Alta", "Fácil"], ["Geografia", "3.4", "Comércio Internacional e Fluxos Financeiros", "Globalização", "Alta", "Fácil"], ["Geografia", "3.5", "Revolução Técnico-Científico-Informacional", "Globalização", "Alta", "Fácil"], ["Geografia", "3.6", "Globalização e Desigualdade", "Globalização", "Alta", "Fácil"], ["Geografia", "4.1", "Processo de Urbanização", "Urbanização", "Alta", "Fácil"], ["Geografia", "4.2", "Urbanização nos Países Desenvolvidos", "Urbanização", "Alta", "Fácil"], ["Geografia", "4.3", "Urbanização nos Países Subdesenvolvidos", "Urbanização", "Alta", "Fácil"], ["Geografia", "4.4", "Urbanização Brasileira", "Urbanização", "Alta", "Fácil"], ["Geografia", "4.5", "Rede Urbana e Hierarquia das Cidades", "Urbanização", "Alta", "Fácil"], ["Geografia", "4.6", "Problemas Urbanos", "Urbanização", "Alta", "Fácil"], ["Geografia", "5.1", "Matriz Energética Mundial", "Energia e Transportes", "Alta", "Médio"], ["Geografia", "5.2", "Fontes Não Renováveis", "Energia e Transportes", "Alta", "Médio"], ["Geografia", "5.3", "Fontes Renováveis", "Energia e Transportes", "Alta", "Médio"], ["Geografia", "5.4", "Matriz Energética Brasileira", "Energia e Transportes", "Alta", "Médio"], ["Geografia", "5.5", "Transportes e Logística", "Energia e Transportes", "Alta", "Médio"], ["Geografia", "5.6", "Transportes no Brasil", "Energia e Transportes", "Alta", "Médio"], ["Geografia", "6.1", "Expansão e Configuração do Território", "Formação Territorial do Brasil", "Média", "Médio"], ["Geografia", "6.2", "Regionalização do Brasil", "Formação Territorial do Brasil", "Média", "Médio"], ["Geografia", "6.3", "Desigualdade Regional", "Formação Territorial do Brasil", "Média", "Médio"], ["Geografia", "6.4", "A Questão da Amazônia", "Formação Territorial do Brasil", "Média", "Médio"], ["Geografia", "7.1", "Conceitos Demográficos", "População e Demografia", "Alta", "Fácil"], ["Geografia", "7.2", "Teorias Demográficas", "População e Demografia", "Alta", "Fácil"], ["Geografia", "7.3", "Transição Demográfica", "População e Demografia", "Alta", "Fácil"], ["Geografia", "7.4", "Estrutura Etária e Pirâmides Etárias", "População e Demografia", "Alta", "Fácil"], ["Geografia", "7.5", "Movimentos Migratórios", "População e Demografia", "Alta", "Fácil"], ["Geografia", "7.6", "Migrações no Brasil", "População e Demografia", "Alta", "Fácil"], ["Geografia", "7.7", "Migrações Internacionais e Refugiados", "População e Demografia", "Alta", "Fácil"], ["Geografia", "8.1", "Sistemas Agrícolas", "Geografia Agrária", "Alta", "Médio"], ["Geografia", "8.2", "Modernização da Agricultura", "Geografia Agrária", "Alta", "Médio"], ["Geografia", "8.3", "Estrutura Fundiária e Questão da Terra", "Geografia Agrária", "Alta", "Médio"], ["Geografia", "8.4", "Agricultura Brasileira", "Geografia Agrária", "Alta", "Médio"], ["Geografia", "8.5", "Reforma Agrária e Movimentos Sociais no Campo", "Geografia Agrária", "Alta", "Médio"], ["Geografia", "8.6", "Pecuária e Extrativismo", "Geografia Agrária", "Alta", "Médio"], ["Geografia", "9.1", "Indicadores Socioeconômicos", "Desenvolvimento Humano", "Média", "Fácil"], ["Geografia", "9.2", "Desigualdade Social e Pobreza", "Desenvolvimento Humano", "Média", "Fácil"], ["Geografia", "9.3", "Educação e Saúde como Indicadores de Desenvolvimento", "Desenvolvimento Humano", "Média", "Fácil"], ["Geografia", "9.4", "Desigualdade Regional no Brasil", "Desenvolvimento Humano", "Média", "Fácil"], ["Geografia", "9.5", "Questões Étnico-Raciais e de Gênero", "Desenvolvimento Humano", "Média", "Fácil"], ["Geografia", "10.1", "Conceito de Estado, Nação e Território", "Geopolítica e Ordem Internacional", "Média", "Médio"], ["Geografia", "10.2", "Ordem Bipolar (Guerra Fria — ângulo geográfico)", "Geopolítica e Ordem Internacional", "Média", "Médio"], ["Geografia", "10.3", "Nova Ordem Mundial", "Geopolítica e Ordem Internacional", "Média", "Médio"], ["Geografia", "10.4", "Conflitos Territoriais e Étnicos Contemporâneos", "Geopolítica e Ordem Internacional", "Média", "Médio"], ["Geografia", "10.5", "Terrorismo e Fundamentalismo (ângulo geográfico)", "Geopolítica e Ordem Internacional", "Média", "Médio"], ["Geografia", "10.6", "Geopolítica do Brasil", "Geopolítica e Ordem Internacional", "Média", "Médio"], ["Geografia", "11.1", "Movimentos da Terra", "Cartografia", "Alta", "Médio"], ["Geografia", "11.2", "Coordenadas Geográficas", "Cartografia", "Alta", "Médio"], ["Geografia", "11.3", "Fusos Horários", "Cartografia", "Alta", "Médio"], ["Geografia", "11.4", "Projeções Cartográficas", "Cartografia", "Alta", "Médio"], ["Geografia", "11.5", "Escalas", "Cartografia", "Alta", "Médio"], ["Geografia", "11.6", "Leitura e Interpretação de Mapas Temáticos", "Cartografia", "Alta", "Médio"], ["Geografia", "11.7", "Sensoriamento Remoto e Geoprocessamento", "Cartografia", "Alta", "Médio"], ["Geografia", "12.1", "Estrutura Interna da Terra", "Geologia", "Média", "Médio"], ["Geografia", "12.2", "Tectônica de Placas", "Geologia", "Média", "Médio"], ["Geografia", "12.3", "Terremotos e Vulcanismo", "Geologia", "Média", "Médio"], ["Geografia", "12.4", "Tempo Geológico", "Geologia", "Média", "Médio"], ["Geografia", "12.5", "Estrutura Geológica do Brasil", "Geologia", "Média", "Médio"], ["Geografia", "12.6", "Recursos Minerais e Mineração no Brasil", "Geologia", "Média", "Médio"], ["Geografia", "13.1", "Agentes Internos do Relevo", "Relevo e Solos", "Alta", "Médio"], ["Geografia", "13.2", "Agentes Externos do Relevo", "Relevo e Solos", "Alta", "Médio"], ["Geografia", "13.3", "Formas de Relevo", "Relevo e Solos", "Alta", "Médio"], ["Geografia", "13.4", "Relevo Brasileiro", "Relevo e Solos", "Alta", "Médio"], ["Geografia", "13.5", "Solos", "Relevo e Solos", "Alta", "Médio"], ["Geografia", "13.6", "Erosão e Degradação dos Solos no Brasil", "Relevo e Solos", "Alta", "Médio"], ["Geografia", "14.1", "Elementos do Clima", "Clima", "Alta", "Médio"], ["Geografia", "14.2", "Fatores Climáticos", "Clima", "Alta", "Médio"], ["Geografia", "14.3", "Tipos Climáticos Mundiais", "Clima", "Alta", "Médio"], ["Geografia", "14.4", "Clima do Brasil", "Clima", "Alta", "Médio"], ["Geografia", "14.5", "Fenômenos Climáticos", "Clima", "Alta", "Médio"], ["Geografia", "15.1", "Ciclo Hidrológico", "Hidrografia", "Alta", "Fácil"], ["Geografia", "15.2", "Bacias Hidrográficas", "Hidrografia", "Alta", "Fácil"], ["Geografia", "15.3", "Hidrografia Brasileira", "Hidrografia", "Alta", "Fácil"], ["Geografia", "15.4", "Água como Recurso", "Hidrografia", "Alta", "Fácil"], ["Geografia", "15.5", "Oceanos e Mares", "Hidrografia", "Alta", "Fácil"], ["Geografia", "16.1", "Biomas Mundiais", "Biomas", "Alta", "Fácil"], ["Geografia", "16.2", "Domínios Morfoclimáticos do Brasil", "Biomas", "Alta", "Fácil"], ["Geografia", "16.3", "Amazônia", "Biomas", "Alta", "Fácil"], ["Geografia", "16.4", "Cerrado", "Biomas", "Alta", "Fácil"], ["Geografia", "16.5", "Mata Atlântica", "Biomas", "Alta", "Fácil"], ["Geografia", "16.6", "Caatinga, Pantanal e Pampas", "Biomas", "Alta", "Fácil"], ["Geografia", "17.1", "Aquecimento Global e Efeito Estufa", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Geografia", "17.2", "Desmatamento e Queimadas", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Geografia", "17.3", "Poluição", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Geografia", "17.4", "Camada de Ozônio e Chuva Ácida", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Geografia", "17.5", "Conferências Ambientais", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Geografia", "17.6", "Desenvolvimento Sustentável e Legislação Ambiental Brasileira", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Geografia", "17.7", "Crise Hídrica e Gestão de Recursos Naturais", "Meio Ambiente e Fenômenos Climáticos", "Alta", "Fácil"], ["Filosofia", "1.1", "O que é Filosofia", "Introdução à Filosofia", "Média", "Fácil"], ["Filosofia", "1.2", "A Passagem do Mito ao Logos", "Introdução à Filosofia", "Média", "Fácil"], ["Filosofia", "1.3", "Mito e Religião", "Introdução à Filosofia", "Média", "Fácil"], ["Filosofia", "2.1", "Características Gerais", "Pré-Socráticos", "Baixa", "Médio"], ["Filosofia", "2.2", "Filósofos Jônicos", "Pré-Socráticos", "Baixa", "Médio"], ["Filosofia", "2.3", "Filósofos Itálicos e Eleatas", "Pré-Socráticos", "Baixa", "Médio"], ["Filosofia", "2.4", "Pluralistas e Atomistas", "Pré-Socráticos", "Baixa", "Médio"], ["Filosofia", "3.1", "Os Sofistas", "Sócrates e os Sofistas", "Média", "Fácil"], ["Filosofia", "3.2", "Sócrates", "Sócrates e os Sofistas", "Média", "Fácil"], ["Filosofia", "4.1", "Teoria das Ideias (Formas)", "Platão", "Alta", "Médio"], ["Filosofia", "4.2", "Alegoria da Caverna", "Platão", "Alta", "Médio"], ["Filosofia", "4.3", "Epistemologia Platônica", "Platão", "Alta", "Médio"], ["Filosofia", "4.4", "Filosofia Política de Platão", "Platão", "Alta", "Médio"], ["Filosofia", "4.5", "Ética e Alma em Platão", "Platão", "Alta", "Médio"], ["Filosofia", "5.1", "Metafísica", "Aristóteles", "Alta", "Médio"], ["Filosofia", "5.2", "Lógica", "Aristóteles", "Alta", "Médio"], ["Filosofia", "5.3", "Ética", "Aristóteles", "Alta", "Médio"], ["Filosofia", "5.4", "Filosofia Política", "Aristóteles", "Alta", "Médio"], ["Filosofia", "5.5", "Epistemologia, Ciência e Estética", "Aristóteles", "Alta", "Médio"], ["Filosofia", "6.1", "Estoicismo", "Filosofia Helenística", "Baixa", "Médio"], ["Filosofia", "6.2", "Epicurismo", "Filosofia Helenística", "Baixa", "Médio"], ["Filosofia", "6.3", "Cinismo", "Filosofia Helenística", "Baixa", "Médio"], ["Filosofia", "6.4", "Ceticismo", "Filosofia Helenística", "Baixa", "Médio"], ["Filosofia", "7.1", "Contexto e Características", "Filosofia Medieval", "Baixa", "Médio"], ["Filosofia", "7.2", "Patrística", "Filosofia Medieval", "Baixa", "Médio"], ["Filosofia", "7.3", "Escolástica", "Filosofia Medieval", "Baixa", "Médio"], ["Filosofia", "8.1", "Contexto e Características", "Filosofia do Renascimento", "Média", "Fácil"], ["Filosofia", "8.2", "Maquiavel", "Filosofia do Renascimento", "Média", "Fácil"], ["Filosofia", "8.3", "Pensadores do Renascimento", "Filosofia do Renascimento", "Média", "Fácil"], ["Filosofia", "9.1", "Racionalismo", "Racionalismo e Empirismo", "Média", "Médio"], ["Filosofia", "9.2", "Empirismo", "Racionalismo e Empirismo", "Média", "Médio"], ["Filosofia", "9.3", "Racionalismo × Empirismo", "Racionalismo e Empirismo", "Média", "Médio"], ["Filosofia", "10.1", "O Contrato Social", "Contratualistas", "Alta", "Médio"], ["Filosofia", "10.2", "Thomas Hobbes", "Contratualistas", "Alta", "Médio"], ["Filosofia", "10.3", "John Locke", "Contratualistas", "Alta", "Médio"], ["Filosofia", "10.4", "Jean-Jacques Rousseau", "Contratualistas", "Alta", "Médio"], ["Filosofia", "10.5", "Montesquieu", "Contratualistas", "Alta", "Médio"], ["Filosofia", "11.1", "Contexto e Projeto Filosófico", "Kant", "Média", "Difícil"], ["Filosofia", "11.2", "Epistemologia Kantiana", "Kant", "Média", "Difícil"], ["Filosofia", "11.3", "Ética Kantiana", "Kant", "Média", "Difícil"], ["Filosofia", "11.4", "Utilitarismo (Bentham e Mill)", "Kant", "Média", "Difícil"], ["Filosofia", "11.5", "Filosofia Política de Kant", "Kant", "Média", "Difícil"], ["Filosofia", "12.1", "Contexto e Sistema Hegeliano", "Hegel e Positivismo", "Baixa", "Difícil"], ["Filosofia", "12.2", "Dialética Hegeliana", "Hegel e Positivismo", "Baixa", "Difícil"], ["Filosofia", "12.3", "Filosofia da História", "Hegel e Positivismo", "Baixa", "Difícil"], ["Filosofia", "12.4", "Relação Senhor-Escravo", "Hegel e Positivismo", "Baixa", "Difícil"], ["Filosofia", "12.5", "Positivismo (Auguste Comte)", "Hegel e Positivismo", "Baixa", "Difícil"], ["Filosofia", "13.1", "Materialismo Histórico e Dialético", "Marx", "Alta", "Médio"], ["Filosofia", "13.2", "Luta de Classes", "Marx", "Alta", "Médio"], ["Filosofia", "13.3", "Mais-Valia e Alienação", "Marx", "Alta", "Médio"], ["Filosofia", "13.4", "Ideologia", "Marx", "Alta", "Médio"], ["Filosofia", "13.5", "Crítica ao Capitalismo e Revolução", "Marx", "Alta", "Médio"], ["Filosofia", "14.1", "Crítica à Moral Ocidental", "Nietzsche", "Alta", "Difícil"], ["Filosofia", "14.2", "A Morte de Deus", "Nietzsche", "Alta", "Difícil"], ["Filosofia", "14.3", "Vontade de Potência e Além-do-Homem", "Nietzsche", "Alta", "Difícil"], ["Filosofia", "14.4", "Crítica à Racionalidade", "Nietzsche", "Alta", "Difícil"], ["Filosofia", "15.1", "Características Gerais", "Existencialismo", "Média", "Médio"], ["Filosofia", "15.2", "Kierkegaard", "Existencialismo", "Média", "Médio"], ["Filosofia", "15.3", "Heidegger", "Existencialismo", "Média", "Médio"], ["Filosofia", "15.4", "Sartre", "Existencialismo", "Média", "Médio"], ["Filosofia", "15.5", "Simone de Beauvoir", "Existencialismo", "Média", "Médio"], ["Filosofia", "15.6", "Albert Camus", "Existencialismo", "Média", "Médio"], ["Filosofia", "16.1", "Contexto e Características", "Escola de Frankfurt", "Alta", "Médio"], ["Filosofia", "16.2", "Adorno e Horkheimer", "Escola de Frankfurt", "Alta", "Médio"], ["Filosofia", "16.3", "Walter Benjamin", "Escola de Frankfurt", "Alta", "Médio"], ["Filosofia", "16.4", "Habermas", "Escola de Frankfurt", "Alta", "Médio"], ["Filosofia", "17.1", "Michel Foucault", "Filosofia Contemporânea", "Média", "Médio"], ["Filosofia", "17.2", "Hannah Arendt", "Filosofia Contemporânea", "Média", "Médio"], ["Filosofia", "17.3", "Zygmunt Bauman", "Filosofia Contemporânea", "Média", "Médio"], ["Filosofia", "17.4", "Guy Debord", "Filosofia Contemporânea", "Média", "Médio"], ["Filosofia", "17.5", "Filosofia e Temas Contemporâneos", "Filosofia Contemporânea", "Média", "Médio"], ["Sociologia", "1.1", "O que é Sociologia", "Introdução à Sociologia", "Média", "Fácil"], ["Sociologia", "1.2", "Contexto Histórico do Surgimento da Sociologia", "Introdução à Sociologia", "Média", "Fácil"], ["Sociologia", "1.3", "Augusto Comte e o Positivismo", "Introdução à Sociologia", "Média", "Fácil"], ["Sociologia", "1.4", "Sociologia e suas Áreas", "Introdução à Sociologia", "Média", "Fácil"], ["Sociologia", "2.1", "Fato Social", "Émile Durkheim", "Alta", "Médio"], ["Sociologia", "2.2", "Solidariedade Mecânica e Solidariedade Orgânica", "Émile Durkheim", "Alta", "Médio"], ["Sociologia", "2.3", "Divisão Social do Trabalho", "Émile Durkheim", "Alta", "Médio"], ["Sociologia", "2.4", "Anomia", "Émile Durkheim", "Alta", "Médio"], ["Sociologia", "2.5", "O Suicídio", "Émile Durkheim", "Alta", "Médio"], ["Sociologia", "2.6", "Consciência Coletiva", "Émile Durkheim", "Alta", "Médio"], ["Sociologia", "3.1", "Ação Social", "Max Weber", "Alta", "Médio"], ["Sociologia", "3.2", "Tipos de Dominação", "Max Weber", "Alta", "Médio"], ["Sociologia", "3.3", "Burocracia", "Max Weber", "Alta", "Médio"], ["Sociologia", "3.4", "A Ética Protestante e o Espírito do Capitalismo", "Max Weber", "Alta", "Médio"], ["Sociologia", "3.5", "Tipo Ideal", "Max Weber", "Alta", "Médio"], ["Sociologia", "3.6", "Estratificação Social em Weber", "Max Weber", "Alta", "Médio"], ["Sociologia", "4.1", "Classes Sociais e Luta de Classes", "Karl Marx (ângulo sociológico)", "Alta", "Médio"], ["Sociologia", "4.2", "Alienação do Trabalho", "Karl Marx (ângulo sociológico)", "Alta", "Médio"], ["Sociologia", "4.3", "Ideologia e Superestrutura", "Karl Marx (ângulo sociológico)", "Alta", "Médio"], ["Sociologia", "4.4", "Mais-Valia e Exploração", "Karl Marx (ângulo sociológico)", "Alta", "Médio"], ["Sociologia", "5.1", "Conceito de Cultura", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "5.2", "Etnocentrismo e Relativismo Cultural", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "5.3", "Cultura Erudita, Cultura Popular e Cultura de Massa", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "5.4", "Indústria Cultural", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "5.5", "Identidade e Alteridade", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "5.6", "Patrimônio Cultural Material e Imaterial", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "5.7", "Diversidade Cultural no Brasil", "Cultura e Identidade", "Alta", "Fácil"], ["Sociologia", "6.1", "Conceito de Socialização", "Socialização e Instituições Sociais", "Média", "Fácil"], ["Sociologia", "6.2", "Agentes de Socialização", "Socialização e Instituições Sociais", "Média", "Fácil"], ["Sociologia", "6.3", "Instituições Sociais", "Socialização e Instituições Sociais", "Média", "Fácil"], ["Sociologia", "6.4", "Família como Instituição", "Socialização e Instituições Sociais", "Média", "Fácil"], ["Sociologia", "6.5", "Religião como Instituição Social", "Socialização e Instituições Sociais", "Média", "Fácil"], ["Sociologia", "6.6", "Escola como Instituição Social", "Socialização e Instituições Sociais", "Média", "Fácil"], ["Sociologia", "7.1", "Formas de Estratificação", "Estratificação e Desigualdade Social", "Alta", "Médio"], ["Sociologia", "7.2", "Desigualdade Social", "Estratificação e Desigualdade Social", "Alta", "Médio"], ["Sociologia", "7.3", "Mobilidade Social", "Estratificação e Desigualdade Social", "Alta", "Médio"], ["Sociologia", "7.4", "Desigualdade Racial no Brasil", "Estratificação e Desigualdade Social", "Alta", "Médio"], ["Sociologia", "7.5", "Desigualdade de Gênero", "Estratificação e Desigualdade Social", "Alta", "Médio"], ["Sociologia", "7.6", "Pobreza e Exclusão Social", "Estratificação e Desigualdade Social", "Alta", "Médio"], ["Sociologia", "8.1", "Conceito Sociológico de Trabalho", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "8.2", "Trabalho no Capitalismo", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "8.3", "Fordismo e Toyotismo", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "8.4", "Trabalho Formal e Informal", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "8.5", "Precarização do Trabalho e Uberização", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "8.6", "Desemprego Estrutural e Tecnológico", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "8.7", "Trabalho Escravo Contemporâneo", "Trabalho e Sociedade", "Alta", "Médio"], ["Sociologia", "9.1", "Conceito de Poder", "Poder, Estado e Democracia", "Alta", "Médio"], ["Sociologia", "9.2", "Estado Moderno e suas Funções", "Poder, Estado e Democracia", "Alta", "Médio"], ["Sociologia", "9.3", "Democracia", "Poder, Estado e Democracia", "Alta", "Médio"], ["Sociologia", "9.4", "Autoritarismo e Totalitarismo", "Poder, Estado e Democracia", "Alta", "Médio"], ["Sociologia", "9.5", "Participação Política e Cidadania", "Poder, Estado e Democracia", "Alta", "Médio"], ["Sociologia", "9.6", "Políticas Públicas", "Poder, Estado e Democracia", "Alta", "Médio"], ["Sociologia", "10.1", "Conceito de Movimento Social", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "10.2", "Movimento Feminista", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "10.3", "Movimento Negro", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "10.4", "Movimento LGBTQIA+", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "10.5", "Movimentos no Campo", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "10.6", "Movimentos Ambientalistas", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "10.7", "Novos Movimentos Sociais e Ativismo Digital", "Movimentos Sociais e Cidadania", "Alta", "Fácil"], ["Sociologia", "11.1", "Gilberto Freyre", "Sociologia Brasileira", "Média", "Médio"], ["Sociologia", "11.2", "Sérgio Buarque de Holanda", "Sociologia Brasileira", "Média", "Médio"], ["Sociologia", "11.3", "Caio Prado Júnior", "Sociologia Brasileira", "Média", "Médio"], ["Sociologia", "11.4", "Florestan Fernandes", "Sociologia Brasileira", "Média", "Médio"], ["Sociologia", "11.5", "Darcy Ribeiro", "Sociologia Brasileira", "Média", "Médio"], ["Sociologia", "12.1", "Pierre Bourdieu", "Sociologia Contemporânea", "Média", "Médio"], ["Sociologia", "12.2", "Erving Goffman", "Sociologia Contemporânea", "Média", "Médio"], ["Sociologia", "12.3", "Norbert Elias", "Sociologia Contemporânea", "Média", "Médio"], ["Sociologia", "12.4", "Anthony Giddens", "Sociologia Contemporânea", "Média", "Médio"], ["Sociologia", "12.5", "Zygmunt Bauman", "Sociologia Contemporânea", "Média", "Médio"], ["Sociologia", "13.1", "Violência e Segurança Pública", "Temas Contemporâneos", "Alta", "Fácil"], ["Sociologia", "13.2", "Mídia, Comunicação e Redes Sociais", "Temas Contemporâneos", "Alta", "Fácil"], ["Sociologia", "13.3", "Tecnologia e Sociedade", "Temas Contemporâneos", "Alta", "Fácil"], ["Sociologia", "13.4", "Questão Racial Contemporânea", "Temas Contemporâneos", "Alta", "Fácil"], ["Sociologia", "13.5", "Questões de Gênero e Sexualidade na Contemporaneidade", "Temas Contemporâneos", "Alta", "Fácil"], ["Sociologia", "13.6", "Meio Ambiente e Sociedade", "Temas Contemporâneos", "Alta", "Fácil"], ["Redação (aulas)", "1.1", "Mentoria: Como Dominar a Redação ENEM", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.2", "Tipologia Textual: Dissertativo-Argumentativo", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.3", "Texto Argumentativo × Texto Expositivo", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.4", "Estrutura da Redação ENEM", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.5", "Estrutura dos Parágrafos", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.6", "Linguagem da Redação ENEM", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.7", "As 5 Competências da Redação ENEM", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.8", "Princípio da Progressão Textual Coerente e Coesa", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "1.9", "Eixos Temáticos da Redação ENEM", "Princípios Gerais da Redação ENEM", "Alta", "Fácil"], ["Redação (aulas)", "2.1", "Compreensão Profunda da Frase Temática", "Procedimentos Pré-Textuais", "Alta", "Fácil"], ["Redação (aulas)", "2.2", "Problematização do Tema", "Procedimentos Pré-Textuais", "Alta", "Fácil"], ["Redação (aulas)", "2.3", "Brainstorm e Recrutamento de Ideias", "Procedimentos Pré-Textuais", "Alta", "Fácil"], ["Redação (aulas)", "2.4", "Montagem do Esqueleto da Redação", "Procedimentos Pré-Textuais", "Alta", "Fácil"], ["Redação (aulas)", "2.5", "Identificação do Problema e Seleção dos Argumentos", "Procedimentos Pré-Textuais", "Alta", "Fácil"], ["Redação (aulas)", "2.6", "Argumentos Versáteis", "Procedimentos Pré-Textuais", "Alta", "Fácil"], ["Redação (aulas)", "3.1", "Estrutura Profunda da Introdução", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.2", "Estratégias de Contextualização", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.3", "Contextualização com Repertórios Socioculturais", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.4", "Contextualização com Panorama Positivo", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.5", "Contextualização com Panorama Negativo", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.6", "Contextualização com Repertórios Históricos", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.7", "Contextualização com Áreas do Conhecimento", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.8", "Contextualização com Alusão Literária", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "3.9", "Contextualização com Dados Estatísticos", "Introdução Perfeita", "Alta", "Médio"], ["Redação (aulas)", "4.1", "Objetivo dos Parágrafos de Desenvolvimento", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.2", "Estrutura do Desenvolvimento: Tópico-Frasal, Fundamentação, Conexão e Encerramento", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.3", "A Lógica do Tópico-Frasal", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.4", "Estratégias para o Tópico-Frasal", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.5", "Fundamentação e Conexão", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.6", "Estratégias de Fundamentação e de Conexão", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.7", "Perguntas Estratégicas de Investigação do Problema", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.8", "Articulação de Repertórios no Desenvolvimento", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "4.9", "Encerramento do Desenvolvimento", "Desenvolvimento Perfeito", "Alta", "Médio"], ["Redação (aulas)", "5.1", "Princípios da Conclusão Perfeita", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.2", "O Tópico-Frasal Conclusivo", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.3", "Os 5 Elementos da Proposta de Intervenção", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.4", "Elemento 1: Agente", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.5", "Elemento 2: Ação", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.6", "Elemento 3: Meio/Modo", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.7", "Elemento 4: Finalidade", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.8", "Elemento 5: Detalhamento", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "5.9", "Estratégias para a Proposta de Intervenção", "Conclusão Perfeita", "Alta", "Difícil"], ["Redação (aulas)", "6.1", "O que é Repertório Sociocultural", "Repertórios Socioculturais", "Alta", "Médio"], ["Redação (aulas)", "6.2", "Critérios de Qualidade do Repertório", "Repertórios Socioculturais", "Alta", "Médio"], ["Redação (aulas)", "6.3", "Tipos de Repertório", "Repertórios Socioculturais", "Alta", "Médio"], ["Redação (aulas)", "6.4", "Como Construir um Banco de Repertórios", "Repertórios Socioculturais", "Alta", "Médio"], ["Redação (aulas)", "6.5", "Como Integrar o Repertório ao Texto", "Repertórios Socioculturais", "Alta", "Médio"], ["Redação (aulas)", "7.1", "Revisão do Conteúdo", "Processos Pós-Textuais", "Média", "Fácil"], ["Redação (aulas)", "7.2", "Revisão da Forma", "Processos Pós-Textuais", "Média", "Fácil"], ["Redação (aulas)", "7.3", "Reescrita e Aprimoramento", "Processos Pós-Textuais", "Média", "Fácil"], ["Redação (aulas)", "8.1", "Concordância Verbal e Nominal", "Norma Culta (Competência 1)", "Alta", "Médio"], ["Redação (aulas)", "8.2", "Regência Verbal e Nominal", "Norma Culta (Competência 1)", "Alta", "Médio"], ["Redação (aulas)", "8.3", "Crase", "Norma Culta (Competência 1)", "Alta", "Médio"], ["Redação (aulas)", "8.4", "Pontuação", "Norma Culta (Competência 1)", "Alta", "Médio"], ["Redação (aulas)", "8.5", "Ortografia e Acentuação", "Norma Culta (Competência 1)", "Alta", "Médio"], ["Redação (aulas)", "8.6", "Uso Adequado de Pronomes", "Norma Culta (Competência 1)", "Alta", "Médio"], ["Redação (aulas)", "8.7", "Paralelismo Sintático e Semântico", "Norma Culta (Competência 1)", "Alta", "Médio"]];
+
+    // =========================================================================
+    // 2. ÍCONES SVG PROFISSIONAIS E TEMAS DAS MATÉRIAS
+    // =========================================================================
+    const NAV_ICONS = {
+      Painel: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/></svg>`,
+      Trilhas: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg>`,
+      Lista: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>`,
+      Revisões: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`,
+      Questões: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+      Redação: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`,
+      Simulados: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+      Ajustes: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+    };
+
+    const TEMAS = {
+      'Matemática': {
+        cor: '#38bdf8', bg: 'from-[#0b172a] to-[#0f1f38]', bgClass: 'theme-grid-math',
+        symbols: ['π', '∑', '∫', '√', '∞', 'Δ', '%', '≠', 'x²', 'θ'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="9" x2="19" y2="9"/><line x1="5" y1="15" x2="19" y2="15"/><line x1="11" y1="4" x2="7" y2="20"/><line x1="17" y1="4" x2="13" y2="20"/></svg>`
+      },
+      'Física': {
+        cor: '#f43f5e', bg: 'from-[#1a0f18] to-[#23121e]', bgClass: '',
+        symbols: ['F=ma', 'λ', 'Ω', 'E=mc²', 'ΔS', 'v₀', 'Hz', 'W'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="2"/><path d="M12 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z" opacity="0.25"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-45 12 12)"/></svg>`
+      },
+      'Química': {
+        cor: '#a78bfa', bg: 'from-[#161229] to-[#1e1738]', bgClass: '',
+        symbols: ['H₂O', 'CO₂', 'mol', 'pH', 'O₂', 'NaCl', 'CH₄', '∆H'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M6.8 15l-2.3 4a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L17.2 15A8 8 0 0 0 14 9H10a8 8 0 0 0-3.2 6z"/><path d="M6.5 16h11"/></svg>`
+      },
+      'Biologia': {
+        cor: '#10b981', bg: 'from-[#0b1f1a] to-[#0f2b24]', bgClass: '',
+        symbols: ['DNA', 'ATP', 'O₂', 'RNA', 'CO₂', 'Aa', 'BB', 'µm'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="M17 6l-2.5-2.5"/><path d="M14 8l-1-1"/><path d="M7 18l2.5 2.5"/><path d="M3.5 14.5l.5.5"/><path d="M20 9l.5.5"/><path d="M6.5 12.5l1 1"/><path d="M16.5 10.5l1 1"/><path d="M10 16l1.5 1.5"/></svg>`
+      },
+      'História': {
+        cor: '#f59e0b', bg: 'from-[#1f170b] to-[#291e0d]', bgClass: '',
+        symbols: ['1789', '1822', '1930', 'a.C.', 'd.C.', 'XIX', 'XX'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`
+      },
+      'Geografia': {
+        cor: '#f472b6', bg: 'from-[#1f101d] to-[#291426]', bgClass: '',
+        symbols: ['N', 'S', 'L', 'O', 'GMT', 'GPS', '23°S', 'IDH'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>`
+      },
+      'Sociologia': {
+        cor: '#fb923c', bg: 'from-[#1f140d] to-[#291a10]', bgClass: '',
+        symbols: ['Polis', 'Ética', 'Cultura', 'Estado', 'Social', 'Cidadania'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`
+      },
+      'Filosofia': {
+        cor: '#818cf8', bg: 'from-[#11152b] to-[#171c38]', bgClass: '',
+        symbols: ['φ', 'ψ', 'λόγος', 'ἔθος', 'α', 'ω', 'Cogito'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`
+      },
+      'Linguagens': {
+        cor: '#fbbf24', bg: 'from-[#1c170a] to-[#261f0e]', bgClass: '',
+        symbols: ['“ ”', 'Aa', '§', '?!', '…', 'Verbo', 'Poema'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`
+      },
+      'Redação (aulas)': {
+        cor: '#22d3ee', bg: 'from-[#0b1c24] to-[#0e2630]', bgClass: 'theme-notebook',
+        symbols: ['1000', 'C1', 'C2', 'C3', 'C4', 'C5', 'Tese', '★'],
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`
+      }
+    };
+
+    const getTema = m => TEMAS[m] || TEMAS['Matemática'];
+    function visualDaTrilha(m) {
+      const data = {
+        'Matemática': ['O laboratório das ideias','Geometria em movimento: do triângulo à curva exponencial.','📐', `<svg class="math-mini-graph" viewBox="0 0 150 100" aria-label="Curva exponencial crescente"><path d="M8 88 L140 88 M8 88 L8 8" stroke="currentColor" opacity=".35" fill="none"/><path d="M10 82 C45 82 65 76 82 60 S112 18 140 7" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`],
+        'Física': ['A natureza em ação','Observe forças, movimento e energia em uma experiência visual.','🌳', `<span class="falling-apple">🍎</span><span class="showcase-spark one">✦</span>`],
+        'Química': ['Estação de reações','Misturas, transformações e moléculas ganham vida no laboratório.','⚗️', `<span class="bubble"></span><span class="bubble b2"></span><span class="showcase-spark one">✦</span>`],
+        'Biologia': ['Ecossistema vivo','Explore as conexões entre células, DNA e biodiversidade.','🧬', `<span class="showcase-spark one">🌱</span><span class="showcase-spark two">🦠</span>`],
+        'História': ['Máquina do tempo','Cada tópico é uma janela para outra época e suas transformações.','⌛', `<span class="showcase-spark one">🏛️</span><span class="showcase-spark two">📜</span>`],
+        'Geografia': ['Planeta em movimento','Mapas, clima e paisagens conectados em uma jornada pelo mundo.','🌍', `<span class="showcase-spark one">🧭</span><span class="showcase-spark two">☁️</span>`],
+        'Sociologia': ['A sociedade em foco','Personagens, grupos e instituições formam a teia social.','👥', `<span class="showcase-spark one">💬</span><span class="showcase-spark two">🤝</span>`],
+        'Filosofia': ['A ágora das ideias','Sócrates convida você a questionar, dialogar e buscar a arché.','🏛️', `<span class="showcase-spark one">📜</span><span class="showcase-spark two">💡</span>`],
+        'Linguagens': ['Oficina de palavras','Uma aventura entre textos, sentidos, imagens e narrativas.','📚', `<span class="showcase-spark one">✒️</span><span class="showcase-spark two">💬</span>`],
+        'Redação (aulas)': ['Ateliê da escrita','Construa argumentos e transforme ideias em textos poderosos.','✍️', `<span class="showcase-spark one">✨</span><span class="showcase-spark two">📝</span>`]
+      };
+      const [title, desc, emoji, extra] = data[m] || data['Matemática'];
+      return `<section class="discipline-showcase" style="color:${cor(m)}">
+        <div class="showcase-copy"><div class="text-[10px] font-black uppercase tracking-[.2em] opacity-80">Universo da disciplina</div><h3 class="text-lg sm:text-xl font-black mt-1">${title}</h3><p class="text-xs sm:text-sm mt-1 opacity-80">${desc}</p></div>
+        <div class="showcase-art"><span class="showcase-orbit"></span><span class="showcase-emoji">${emoji}</span>${extra}<span class="showcase-spark two">✦</span></div>
+      </section>`;
+    }
+    const cor = m => getTema(m).cor;
+    const AREAS = ['Linguagens', 'Humanas', 'Natureza', 'Matemática'];
+    const CC = ['#0ea5e9', '#8b5cf6', '#10b981', '#f97316', '#ec4899'];
+
+    // =========================================================================
+    // 3. ESTADO E PERSISTÊNCIA (100% compatível com mpc:v1)
+    // =========================================================================
+    const KEY = 'mpc:v1';
+    const THEME_KEY = 'mpc:theme';
+    function applyTheme() {
+      const light = localStorage.getItem(THEME_KEY) === 'light';
+      document.body.classList.toggle('theme-light', light);
+      return light;
+    }
+    function toggleTheme() {
+      const next = document.body.classList.contains('theme-light') ? 'dark' : 'light';
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme();
+      draw();
+      showToast(next === 'light' ? 'Modo claro ativado ☀️' : 'Modo escuro ativado 🌙', next === 'light' ? '#0ea5e9' : '#334155');
+    }
+    const $ = s => document.querySelector(s);
+    const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const iso = d => d.toLocaleDateString('sv');
+    const hoje = () => iso(new Date());
+    const add = (s, n) => { const d = new Date(s + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); };
+    const br = s => s ? s.split('-').reverse().join('/') : '—';
+
+    const criarDadosDemo = () => ({ top: CATALOGO.map((a, i) => ({ id: i + 1, m: a[0], ref: a[1], n: a[2], k: a[3], i: a[4], d: a[5], c: '', r: [], nota: '' })), q: [], red: [], sim: [] });
+
+    let S;
+    try {
+      const saved = localStorage.getItem(KEY);
+      S = saved ? JSON.parse(saved) : criarDadosDemo();
+      if (!saved) localStorage.setItem(KEY, JSON.stringify(S));
+    } catch (e) {
+      S = criarDadosDemo();
+    }
+
+    applyTheme();
+
+    // Dados de exemplo da versão anterior: guarda uma cópia e começa limpo
+    if (S.top.length <= 60 && S.sim.some(x => x.nome === 'Simulado Diagnóstico' && x.inst === 'MPC')) {
+      try { localStorage.setItem(KEY + ':copia-exemplo', JSON.stringify(S)); S = criarDadosDemo(); localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    }
+
+    const save = () => {
+      try { localStorage.setItem(KEY, JSON.stringify(S)); }
+      catch (e) { showToast('Erro ao salvar. Exporte um backup.', '#ef4444'); }
+    };
+
+    // =========================================================================
+    // 4. LÓGICA DE REVISÃO, XP E CONQUISTAS
+    // =========================================================================
+    const GAP = i => [1, 2, 4, 7, 14, 17][i] ?? 45;
+    function prox(t) {
+      if (!t.c) return '';
+      let d = add(t.c, 1);
+      for (let i = 1; i <= t.r.length; i++) {
+        d = add(d, GAP(i));
+        if (t.r[i - 1] >= d) d = add(t.r[i - 1], GAP(i));
+      }
+      return d;
+    }
+    const prio = t => t.i === 'Alta' || (t.i === 'Média' && t.d === 'Difícil') ? 'Alta' : t.i === 'Média' || t.d === 'Difícil' ? 'Média' : 'Baixa';
+    const status = t => !t.c ? 'Não iniciado' : t.r.length >= 5 ? 'Concluído' : 'Em andamento';
+    const achar = id => S.top.find(t => t.id == id);
+    const uniq = a => [...new Set(a)];
+    const mats = () => uniq(S.top.map(t => t.m));
+    const soma = a => a.reduce((s, x) => [s[0] + +x.f, s[1] + +x.a], [0, 0]);
+    const pct = (a, f) => f ? Math.round(a / f * 100) + '%' : '—';
+    const fila = () => S.top.filter(t => t.c).sort((a, b) => prox(a).localeCompare(prox(b)));
+
+    function calcJogo() {
+      const dias = new Set([...S.top.flatMap(t => [t.c, ...t.r]), ...S.q.map(x => x.d)].filter(Boolean));
+      let d = hoje(), n = 0;
+      if (!dias.has(d)) d = add(d, -1);
+      while (dias.has(d)) { n++; d = add(d, -1); }
+      const [qf, qa] = soma(S.q);
+      const xp = S.top.reduce((s, t) => s + (t.c ? 50 : 0) + t.r.length * 30, 0) + qa * 2;
+      const nivel = 1 + Math.floor(xp / 500);
+      const resto = xp % 500;
+      const concluidos = S.top.filter(t => status(t) === 'Concluído').length;
+      const iniciados = S.top.filter(t => t.c).length;
+
+      const medalhas = [
+        { nome: 'Primeiro Passo', desc: 'Iniciou 1 tópico', ok: iniciados >= 1, cor: '#0ea5e9' },
+        { nome: 'Em Ritmo', desc: '3 dias seguidos', ok: n >= 3, cor: '#f97316' },
+        { nome: 'Mestre 50Q', desc: 'Fez 50+ questões', ok: qf >= 50, cor: '#10b981' },
+        { nome: 'Tópico Ouro', desc: 'Concluiu 1 ciclo R5', ok: concluidos >= 1, cor: '#eab308' },
+        { nome: 'Redação Top', desc: 'Nota 800+ na redação', ok: S.red.some(r => [1,2,3,4,5].reduce((a,i)=>a+ +r['c'+i],0) >= 800), cor: '#ec4899' }
+      ];
+      return { xp, n, nivel, resto, qf, qa, medalhas, iniciados, concluidos };
+    }
+
+    // =========================================================================
+    // 5. FEEDBACK VISUAL (CONFETE E TOAST)
+    // =========================================================================
+    function festa() {
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement('div');
+        el.className = 'confetti-piece';
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.background = CC[i % CC.length];
+        el.style.color = CC[i % CC.length];
+        el.style.animationDelay = (Math.random() * 0.3) + 's';
+        document.body.append(el);
+        setTimeout(() => el.remove(), 1700);
+      }
+    }
+
+    function showToast(msg, bg = '#0ea5a4') {
+      const t = document.createElement('div');
+      t.className = 'xp-toast px-5 py-3 rounded-2xl text-white font-bold text-sm shadow-xl flex items-center gap-2';
+      t.style.background = bg;
+      t.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg> ${esc(msg)}`;
+      document.body.append(t);
+      setTimeout(() => t.remove(), 2700);
+    }
+
+    // Componente Anel Circular SVG
+    function anelSVG(p, color, label, sub = '', size = 76, stroke = 7) {
+      const r = (size - stroke) / 2;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (Math.min(100, Math.max(0, p)) / 100) * circ;
+      return `
+        <div class="relative inline-flex items-center justify-center shrink-0" style="width:${size}px;height:${size}px">
+          <svg class="-rotate-90" width="${size}" height="${size}">
+            <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="#1e293b" stroke-width="${stroke}"/>
+            <circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}"
+              stroke-dasharray="${circ}" stroke-dashoffset="${offset}" stroke-linecap="round"
+              style="transition: stroke-dashoffset 0.5s cubic-bezier(0.16,1,0.3,1), stroke 0.3s ease"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center text-center leading-none">
+            <span class="font-extrabold text-slate-100" style="font-size:${Math.round(size*0.24)}px">${label}</span>
+            ${sub ? `<span class="text-[10px] font-semibold text-slate-400 mt-0.5">${sub}</span>` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. PÁGINAS DO APLICATIVO
+    // =========================================================================
+    let F = {}, lim = 60, pag = 'Painel', MAT = '', CUR = 0;
+
+    function renderTopbarGamification() {
+      const g = calcJogo();
+      const xpPct = Math.round((g.resto / 500) * 100);
+      $('#topbar-gamification').innerHTML = `
+        <!-- Nível & XP -->
+        <div class="flex items-center gap-2.5 bg-[#131c2e] border border-[#26334d] rounded-2xl px-3 py-1.5 shadow-sm">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-emerald-500 text-slate-950 flex items-center justify-center font-black text-sm shadow-sm">
+            ${g.nivel}
+          </div>
+          <div class="hidden sm:block w-24">
+            <div class="flex justify-between text-[10px] font-bold text-slate-300">
+              <span>Nível ${g.nivel}</span>
+              <span class="text-cyan-400">${g.xp} XP</span>
+            </div>
+            <div class="h-1.5 bg-[#0b1120] rounded-full overflow-hidden mt-1">
+              <div class="h-full bg-gradient-to-r from-cyan-500 to-emerald-400 rounded-full transition-all duration-500" style="width:${xpPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ofensiva (Chama) -->
+        <div class="flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl px-3 py-1.5 shadow-sm" title="Dias seguidos estudando">
+          <svg class="w-5 h-5 text-amber-400 anim-flame" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2c.5 3.5-1.5 5.5-1.5 8.5 0 1.4.8 2.5 2 2.5 1.5 0 2.5-1.4 2.5-3.2 0-1-.3-2-.8-2.8C16.8 8.8 18 11.4 18 14a6 6 0 1 1-12 0c0-4.2 3.2-7.2 6-12z"/>
+          </svg>
+          <span class="text-sm font-extrabold text-amber-400">${g.n}</span>
+          <span class="hidden sm:inline text-[11px] font-semibold text-amber-300/80">dias</span>
+        </div>
+
+        <!-- Botão Rápido -->
+        <button onclick="openPainelModal({})" class="btn-3d bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl shadow-md shadow-cyan-500/20 flex items-center gap-1.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span class="hidden sm:inline">Registrar</span>
+        </button>
+      `;
+    }
+
+    const P = {
+      Painel() {
+        const g = calcJogo();
+        const f = fila();
+        const hj = f.filter(t => prox(t) <= hoje());
+        const proximoPendente = S.top.find(t => !t.c) || hj[0] || S.top[0];
+        const erros = g.qf - g.qa;
+        const pctAcerto = g.qf ? Math.round((g.qa / g.qf) * 100) : 0;
+        const pctErro = g.qf ? 100 - pctAcerto : 0;
+
+        // Donut SVG grande
+        const r = 56, circ = 2 * Math.PI * r;
+        const acertoDash = g.qf ? (pctAcerto / 100) * circ : 0;
+        const erroDash = g.qf ? (pctErro / 100) * circ : 0;
+
+        return `
+          <!-- Banner Hero -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#131c2e] via-[#15243b] to-[#0f2936] border border-[#26334d] p-6 sm:p-8 text-white shadow-xl mb-6 anim-pop">
+            <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-cyan-500/10 blur-3xl pointer-events-none"></div>
+            <div class="absolute right-10 bottom-0 w-32 h-32 rounded-full border border-cyan-400/15 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <div class="flex items-center gap-5">
+                <div class="hidden sm:flex w-16 h-16 rounded-2xl bg-cyan-500/15 border border-cyan-400/30 items-center justify-center shrink-0">
+                  <svg class="w-8 h-8 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-[10px] font-bold tracking-wider uppercase mb-2">
+                    ${hj.length ? `${hj.length} revisão(ões) pendente(s)` : 'Cronograma em dia'}
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-slate-50">
+                    ${esc(proximoPendente.m)}
+                  </h2>
+                  <p class="text-slate-400 text-sm mt-1">
+                    Próximo foco: <strong class="text-slate-200">${esc(proximoPendente.n)}</strong>
+                  </p>
+                </div>
+              </div>
+              <button onclick="openVerModal(${proximoPendente.id})" class="btn-3d bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold px-6 py-3.5 rounded-2xl shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                Continuar estudando
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Principal: Missões + Donut de Questões -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-6">
+            <!-- Missões de Hoje -->
+            <div class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-lg flex flex-col">
+              <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </div>
+                  <h3 class="font-extrabold text-lg text-slate-100">Missões de Hoje</h3>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/20">${g.resto}/500 XP</span>
+              </div>
+
+              <div class="space-y-3 flex-1">
+                ${hj.slice(0, 3).map(t => {
+                  const atrasado = prox(t) < hoje();
+                  return `
+                    <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#182235] border border-[#26334d] hover:border-cyan-500/40 transition">
+                      <div class="min-w-0">
+                        <div class="font-bold text-sm text-slate-100 truncate">${esc(t.n)}</div>
+                        <div class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                          <span class="w-2 h-2 rounded-full" style="background:${cor(t.m)}"></span>
+                          ${esc(t.m)} · R${t.r.length+1} ·
+                          <span class="${atrasado ? 'text-rose-400 font-bold' : 'text-emerald-400 font-semibold'}">${atrasado ? 'Atrasada' : 'Hoje'}</span>
+                        </div>
+                      </div>
+                      <button onclick="openPainelModal({id:${t.id}, rev:true})" class="btn-3d shrink-0 px-3 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold hover:bg-emerald-400">
+                        Concluir
+                      </button>
+                    </div>
+                  `;
+                }).join('') || `
+                  <div class="text-center py-8 text-slate-400">
+                    <p class="font-semibold text-sm text-slate-300">Nenhuma revisão vencendo hoje.</p>
+                    <p class="text-xs mt-1">Avance em uma trilha para ganhar +50 XP!</p>
+                  </div>
+                `}
+              </div>
+
+              <div class="mt-4 pt-4 border-t border-[#26334d] flex items-center justify-between">
+                <button onclick="openPainelModal({})" class="text-xs font-bold text-cyan-400 hover:text-cyan-300 flex items-center gap-1">
+                  + Adicionar questões
+                </button>
+                <button onclick="go('Revisões')" class="text-xs font-bold text-slate-400 hover:text-slate-200">
+                  Ver todas as revisões →
+                </button>
+              </div>
+            </div>
+
+            <!-- Card Questões Feitas (Donut SVG) -->
+            <div class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-lg flex flex-col">
+              <div class="flex items-center gap-2.5 mb-4">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                </div>
+                <h3 class="font-extrabold text-lg text-slate-100">Questões Feitas</h3>
+              </div>
+
+              <div class="flex-1 flex flex-col sm:flex-row items-center justify-around gap-6 py-2">
+                <!-- Gráfico Donut -->
+                <div class="relative w-36 h-36 flex items-center justify-center">
+                  <svg class="-rotate-90 w-36 h-36" viewBox="0 0 140 140">
+                    <circle cx="70" cy="70" r="${r}" fill="none" stroke="#1e293b" stroke-width="14"/>
+                    ${g.qf ? `
+                      <circle cx="70" cy="70" r="${r}" fill="none" stroke="#10b981" stroke-width="14"
+                        stroke-dasharray="${acertoDash} ${circ}" stroke-linecap="round"/>
+                      <circle cx="70" cy="70" r="${r}" fill="none" stroke="#f43f5e" stroke-width="14"
+                        stroke-dasharray="${erroDash} ${circ}" stroke-dashoffset="-${acertoDash}" stroke-linecap="round"/>
+                    ` : ''}
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                    <span class="text-3xl font-black text-slate-100 leading-none">${g.qf}</span>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase mt-1">respondidas</span>
+                  </div>
+                </div>
+
+                <!-- Legenda -->
+                <div class="space-y-4 w-full sm:w-auto">
+                  <div class="flex items-center justify-between gap-6">
+                    <div>
+                      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Acertos
+                      </div>
+                      <div class="text-2xl font-black text-slate-100">${g.qa}</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 font-extrabold text-sm">${pctAcerto}%</span>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-6">
+                    <div>
+                      <div class="flex items-center gap-1.5 text-xs font-bold text-slate-400">
+                        <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Erros
+                      </div>
+                      <div class="text-2xl font-black text-slate-100">${erros}</div>
+                    </div>
+                    <span class="px-3 py-1 rounded-xl bg-rose-500/15 text-rose-400 border border-rose-500/30 font-extrabold text-sm">${pctErro}%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medalhas / Conquistas -->
+          <div class="mb-6">
+            <h3 class="font-extrabold text-lg text-slate-100 mb-3 flex items-center gap-2">
+              <svg class="w-5 h-5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              Conquistas
+            </h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+              ${g.medalhas.map(m => `
+                <div class="p-3.5 rounded-2xl border transition flex items-center gap-3 ${m.ok ? 'bg-[#131c2e] border-amber-500/40 shadow-md' : 'bg-[#0f172a]/70 border-[#1e293b] opacity-50 grayscale'}">
+                  <div class="w-10 h-10 rounded-xl flex items-center justify-center text-slate-950 shrink-0" style="background:${m.ok ? m.cor : '#334155'}">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-slate-100 truncate">${m.nome}</div>
+                    <div class="text-[10px] text-slate-400 truncate">${m.desc}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Grid Suas Trilhas -->
+          <div>
+            <h3 class="font-extrabold text-lg text-slate-100 mb-3">Suas Trilhas</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              ${mats().map((m, i) => {
+                const l = S.top.filter(t => t.m === m);
+                const n = l.filter(t => t.c).length;
+                const v = l.filter(t => t.c && prox(t) <= hoje()).length;
+                const p = l.length ? Math.round((n / l.length) * 100) : 0;
+                const tInfo = getTema(m);
+                return `
+                  <button onclick="abrirTrilha('${esc(m)}')" class="btn-3d group bg-[#131c2e] rounded-3xl p-4 border border-[#26334d] shadow-md hover:border-slate-500 flex flex-col items-center text-center relative overflow-hidden">
+                    <div class="absolute inset-x-0 top-0 h-1" style="background:${tInfo.cor}"></div>
+                    ${v ? `<span class="absolute top-3 right-3 w-5 h-5 rounded-full bg-rose-500 text-white text-[10px] font-black flex items-center justify-center shadow-sm">${v}</span>` : ''}
+                    <div class="mt-2 mb-3">
+                      ${anelSVG(p, tInfo.cor, p + '%', '', 68, 6)}
+                    </div>
+                    <div class="font-extrabold text-sm text-slate-100 leading-snug">${esc(m.replace(' (aulas)', ''))}</div>
+                    <div class="text-[11px] font-semibold text-slate-400 mt-0.5">${n}/${l.length} tópicos</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      Trilhas() {
+        if (!MAT) MAT = mats()[0];
+        const l = S.top.filter(t => t.m === MAT);
+        const cs = uniq(l.map(t => t.k));
+        if (CUR >= cs.length) CUR = 0;
+        const fase = l.filter(t => t.k === cs[CUR]);
+        const aqui = fase.find(t => !t.c);
+        const tInfo = getTema(MAT);
+
+        const offsets = [0, 68, 92, 68, 0, -68, -92, -68];
+        const nodeGapY = 124;
+        const svgH = Math.max(240, fase.length * nodeGapY + 60);
+
+        let pathD = '';
+        fase.forEach((_, i) => {
+          const x = 180 + offsets[i % 8];
+          const y = 54 + i * nodeGapY;
+          if (i === 0) pathD += `M ${x} ${y}`;
+          else {
+            const px = 180 + offsets[(i - 1) % 8];
+            const py = 54 + (i - 1) * nodeGapY;
+            const cy = (py + y) / 2;
+            pathD += ` C ${px} ${cy}, ${x} ${cy}, ${x} ${y}`;
+          }
+        });
+
+        const particles = tInfo.symbols.map((sym, i) => {
+          const left = (i * 17 + 8) % 92;
+          const top = (i * 23 + 6) % 88;
+          const cls = i % 3 === 0 ? 'float-a' : i % 3 === 1 ? 'float-b' : 'float-c';
+          const size = i % 2 === 0 ? 'text-2xl sm:text-3xl' : 'text-lg sm:text-xl';
+          return `<span class="absolute font-black select-none pointer-events-none opacity-[0.12] ${cls} ${size}" style="left:${left}%;top:${top}%;color:${tInfo.cor}">${sym}</span>`;
+        }).join('');
+
+        return `
+          <!-- Seletor de Matérias (Chips) -->
+          <div class="flex gap-2 overflow-x-auto pb-3 mb-4">
+            ${mats().map(m => {
+              const info = getTema(m);
+              const active = m === MAT;
+              return `
+                <button onclick="abrirTrilha('${esc(m)}')"
+                  class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold border transition ${active ? 'text-slate-950 shadow-md scale-[1.02]' : 'bg-[#131c2e] text-slate-300 border-[#26334d] hover:bg-[#182235]'}"
+                  style="${active ? `background:${info.cor};border-color:${info.cor}` : ''}">
+                  <span class="w-4 h-4 flex items-center justify-center">${info.icon}</span>
+                  ${esc(m.replace(' (aulas)', ''))}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Cabeçalho da Fase -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <select id="fase-select" class="bg-[#131c2e] border border-[#26334d] rounded-2xl px-4 py-2.5 text-sm font-bold text-slate-100 shadow-sm focus:outline-none focus:ring-2 focus:ring-cyan-500 flex-1 min-w-[220px]">
+              ${cs.map((c, i) => `<option value="${i}" ${i === CUR ? 'selected' : ''}>Fase ${i + 1}: ${esc(c)}</option>`).join('')}
+            </select>
+            <button onclick="F={m:'${esc(MAT)}'};go('Lista')" class="bg-[#131c2e] border border-[#26334d] hover:bg-[#182235] text-slate-200 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-2xl shadow-sm">
+              Ver em Lista
+            </button>
+          </div>
+
+          <!-- Canvas da Trilha Temática Animada -->
+          <div class="relative rounded-3xl border border-[#26334d] shadow-xl overflow-hidden bg-gradient-to-b ${tInfo.bg} ${tInfo.bgClass} py-8 px-4 min-h-[460px]">
+            <div class="absolute inset-0 overflow-hidden pointer-events-none">${particles}</div>
+
+            <!-- Faixa de Progresso da Fase -->
+            <div class="relative z-10 max-w-md mx-auto mb-6 rounded-2xl p-4 text-slate-950 shadow-lg flex items-center justify-between" style="background:${tInfo.cor}">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-widest opacity-80">${esc(MAT)}</div>
+                <div class="font-black text-base leading-tight mt-0.5">${esc(cs[CUR])}</div>
+              </div>
+              <div class="bg-slate-950/20 px-3 py-1 rounded-xl font-black text-sm">
+                ${fase.filter(t => t.c).length}/${fase.length}
+              </div>
+            </div>
+
+            ${visualDaTrilha(MAT)}
+
+            <!-- Mapa de Nós + Curva SVG -->
+            <div class="relative z-10 mx-auto" style="width:360px;max-width:100%;height:${svgH}px">
+              <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 ${svgH}" preserveAspectRatio="xMidYMin meet">
+                <path d="${pathD}" fill="none" stroke="${tInfo.cor}" stroke-opacity="0.2" stroke-width="10" stroke-linecap="round"/>
+                <path d="${pathD}" fill="none" stroke="${tInfo.cor}" stroke-width="4" stroke-linecap="round" class="anim-dash"/>
+              </svg>
+
+              ${fase.map((t, i) => {
+                const s = status(t);
+                const due = t.c && prox(t) <= hoje();
+                const isAqui = t === aqui;
+                const xOffset = offsets[i % 8];
+                const y = 16 + i * nodeGapY;
+
+                let bg = '#182235', textCol = '#cbd5e1', border = 'border-b-4 border-[#0b1120] ring-1 ring-[#334155]', extra = '';
+                let inner = `<span class="font-black text-lg">${i + 1}</span>`;
+
+                if (s === 'Concluído') {
+                  bg = '#f59e0b'; textCol = '#0b1120'; border = 'border-b-4 border-amber-700';
+                  inner = `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>`;
+                } else if (due) {
+                  bg = '#f43f5e'; textCol = '#ffffff'; border = 'border-b-4 border-rose-800';
+                  extra = 'node-pulse';
+                  inner = `<span class="font-black text-sm">R${t.r.length + 1}!</span>`;
+                } else if (t.c) {
+                  bg = tInfo.cor; textCol = '#0b1120'; border = 'border-b-4 border-black/30';
+                  inner = `<span class="font-black text-sm">R${t.r.length + 1}</span>`;
+                } else if (isAqui) {
+                  extra = 'node-pulse';
+                }
+
+                return `
+                  <div class="absolute left-1/2 flex flex-col items-center w-36" style="top:${y}px;transform:translateX(calc(-50% + ${xOffset}px));--node-glow:${due ? 'rgba(244,63,94,0.5)' : tInfo.cor + '80'}">
+                    ${isAqui ? `<span class="mb-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider text-slate-950 shadow-sm" style="background:${tInfo.cor}">Próximo</span>` : ''}
+                    <button onclick="openVerModal(${t.id})"
+                      class="trail-node w-16 h-16 rounded-full flex items-center justify-center shadow-lg ${border} ${extra}"
+                      style="background:${bg};color:${textCol}">
+                      ${inner}
+                    </button>
+                    <span class="mt-2 px-2.5 py-1 rounded-xl bg-[#0d1526]/90 backdrop-blur-sm border border-[#26334d] shadow-md text-[11px] font-bold text-slate-200 text-center leading-tight max-w-[140px]">
+                      ${esc(t.n)}
+                    </span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Troféu Final -->
+            <div class="relative z-10 flex flex-col items-center mt-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20">
+                <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
+              </div>
+              <span class="text-xs font-extrabold text-slate-400 mt-2">Fim da Fase</span>
+            </div>
+          </div>
+        `;
+      },
+
+      Lista() {
+        const l = S.top.filter(t =>
+          (!F.m || t.m === F.m) &&
+          (!F.s || status(t) === F.s) &&
+          (!F.b || (t.n + ' ' + t.k).toLowerCase().includes(F.b.toLowerCase()))
+        );
+        return `
+          <div class="bg-[#131c2e] rounded-3xl p-4 sm:p-5 border border-[#26334d] shadow-md mb-5 flex flex-wrap gap-3">
+            <input id="search-input" type="search" placeholder="Buscar tópico ou frente..." value="${esc(F.b)}"
+              class="flex-1 min-w-[200px] bg-[#0b1120] border border-[#26334d] rounded-xl px-4 py-2.5 text-sm font-medium text-slate-100 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+            <select onchange="F.m=this.value;draw()" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200">
+              <option value="">Todas as matérias</option>
+              ${mats().map(m => `<option ${F.m === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+            <select onchange="F.s=this.value;draw()" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-200">
+              <option value="">Todos os status</option>
+              ${['Não iniciado', 'Em andamento', 'Concluído'].map(s => `<option ${F.s === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+            <button onclick="openTopicoModal()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold text-sm px-4 py-2.5 rounded-xl">+ Tópico</button>
+          </div>
+
+          <div class="bg-[#131c2e] rounded-3xl border border-[#26334d] shadow-md overflow-hidden">
+            <div class="px-5 py-3 bg-[#0f172a] border-b border-[#26334d] text-xs font-bold text-slate-400">
+              ${l.length} tópicos encontrados
+            </div>
+            <div class="divide-y divide-[#1e293b]">
+              ${l.slice(0, lim).map(t => {
+                const st = status(t);
+                const badge = st === 'Concluído' ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' : st === 'Em andamento' ? 'bg-cyan-500/15 text-cyan-400 border border-cyan-500/30' : 'bg-slate-800 text-slate-400';
+                return `
+                  <button onclick="openVerModal(${t.id})" class="w-full text-left px-5 py-3.5 hover:bg-[#182235] flex items-center justify-between gap-4 transition">
+                    <div class="min-w-0">
+                      <div class="font-bold text-sm text-slate-100 truncate">${esc(t.ref)} ${esc(t.n)}</div>
+                      <div class="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                        <span class="w-2 h-2 rounded-full" style="background:${cor(t.m)}"></span>
+                        ${esc(t.m)} · ${esc(t.k)}
+                      </div>
+                    </div>
+                    <span class="shrink-0 px-2.5 py-1 rounded-lg text-[11px] font-bold ${badge}">${st}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      Revisões() {
+        const f = fila().filter(t => !F.m || t.m === F.m);
+        const h = hoje();
+        const grupo = (titulo, lista, corCls) => `
+          <div class="bg-[#131c2e] rounded-3xl p-5 border border-[#26334d] shadow-md mb-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-extrabold text-base ${corCls}">${titulo}</h3>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#182235] text-slate-300 text-xs font-black border border-[#26334d]">${lista.length}</span>
+            </div>
+            <div class="space-y-2.5">
+              ${lista.map(t => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#182235] border border-[#26334d]">
+                  <div>
+                    <div class="font-bold text-sm text-slate-100">${esc(t.n)}</div>
+                    <div class="text-xs text-slate-400">${esc(t.m)} · R${t.r.length+1} · ${br(prox(t))}</div>
+                  </div>
+                  <button onclick="openPainelModal({id:${t.id}, rev:true})" class="btn-3d px-3.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold">Concluir</button>
+                </div>
+              `).join('') || '<p class="text-xs text-slate-500">Nenhum item aqui.</p>'}
+            </div>
+          </div>
+        `;
+        return `
+          <div class="flex gap-2 mb-4">
+            <select onchange="F.m=this.value;draw()" class="bg-[#131c2e] border border-[#26334d] rounded-xl px-4 py-2 text-sm font-semibold text-slate-200 shadow-sm">
+              <option value="">Todas as matérias</option>
+              ${mats().map(m => `<option ${F.m === m ? 'selected' : ''}>${esc(m)}</option>`).join('')}
+            </select>
+          </div>
+          ${grupo('Atrasadas', f.filter(t => prox(t) < h), 'text-rose-400')}
+          ${grupo('Hoje', f.filter(t => prox(t) === h), 'text-emerald-400')}
+          ${grupo('Próximas', f.filter(t => prox(t) > h), 'text-cyan-400')}
+        `;
+      },
+
+      Questões() {
+        const l = S.q.map((x, i) => ({ ...x, i, t: achar(x.id) })).filter(x => x.t).sort((a, b) => b.d.localeCompare(a.d));
+        const [f, a] = soma(l);
+        return `
+          <div class="flex justify-between items-center mb-5">
+            <div class="text-sm text-slate-400 font-medium">Total acumulado: <strong class="text-slate-100">${a}/${f} (${pct(a, f)})</strong></div>
+            <button onclick="openPainelModal({})" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">+ Adicionar questões</button>
+          </div>
+          <div class="bg-[#131c2e] rounded-3xl border border-[#26334d] shadow-md divide-y divide-[#1e293b]">
+            ${l.map(x => {
+              const p = x.f ? Math.round((x.a / x.f) * 100) : 0;
+              const col = p >= 70 ? 'text-emerald-400 bg-emerald-500/15 border-emerald-500/30' : p >= 50 ? 'text-amber-400 bg-amber-500/15 border-amber-500/30' : 'text-rose-400 bg-rose-500/15 border-rose-500/30';
+              return `
+                <div class="p-4 flex items-center justify-between gap-4">
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-slate-100 truncate">${esc(x.t.n)}</div>
+                    <div class="text-xs text-slate-400 mt-0.5">${br(x.d)} · ${esc(x.t.m)} ${x.obs ? '· ' + esc(x.obs) : ''}</div>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold border ${col}">${x.a}/${x.f} (${p}%)</span>
+                    <button onclick="delReg('q', ${x.i})" class="text-slate-500 hover:text-rose-400 p-1" title="Excluir">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('') || '<div class="p-8 text-center text-slate-500 text-sm">Nenhuma questão registrada ainda.</div>'}
+          </div>
+        `;
+      },
+
+      Redação() {
+        const l = [...S.red].sort((a, b) => a.d.localeCompare(b.d));
+        const tot = r => [1, 2, 3, 4, 5].reduce((s, i) => s + +r['c' + i], 0);
+        const u = l.at(-1);
+        return `
+          <div class="rounded-3xl bg-gradient-to-r from-[#131c2e] to-[#0f2936] border border-[#26334d] p-6 text-white shadow-lg mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-5">
+              ${anelSVG(u ? tot(u) / 10 : 0, '#22d3ee', u ? tot(u) : '—', 'última', 82, 8)}
+              <div>
+                <h2 class="text-2xl font-black text-slate-100">Meta: 900 pontos</h2>
+                <p class="text-cyan-300 text-sm mt-0.5">${u ? (tot(u) >= 900 ? 'Meta alcançada!' : `Faltam ${900 - tot(u)} pontos`) : 'Registre sua primeira redação'}</p>
+              </div>
+            </div>
+            <button onclick="openRedModal()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold px-5 py-3 rounded-2xl shadow-sm">+ Nova Redação</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+            ${CC.map((c, i) => `
+              <div class="bg-[#131c2e] rounded-2xl p-4 border border-[#26334d] shadow-md flex flex-col items-center">
+                ${anelSVG(u ? u['c' + (i + 1)] / 2 : 0, c, u ? u['c' + (i + 1)] : '—', '', 62, 6)}
+                <span class="text-xs font-extrabold text-slate-300 mt-2">Comp. ${i + 1}</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      Simulados() {
+        const l = [...S.sim].sort((a, b) => a.d.localeCompare(b.d));
+        const u = l.at(-1);
+        return `
+          <div class="flex justify-end mb-4">
+            <button onclick="openSimModal()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold text-sm px-5 py-2.5 rounded-2xl shadow-sm">+ Novo Simulado</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            ${AREAS.map((n, i) => {
+              const v = u ? +u['a' + i] : 0;
+              return `
+                <div class="bg-[#131c2e] rounded-3xl p-5 border border-[#26334d] shadow-md flex flex-col items-center">
+                  ${anelSVG((v / 45) * 100, CC[i], u ? v : '—', 'de 45', 80, 7)}
+                  <h4 class="font-extrabold text-slate-100 mt-3">${n}</h4>
+                  <div class="flex items-end gap-1.5 h-16 mt-3">
+                    ${l.slice(-6).map(s => `<div class="w-4 rounded-t-md anim-bar" style="height:${(+s['a'+i]/45)*60}px;background:${CC[i]}" title="${s['a'+i]} acertos"></div>`).join('')}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      Ajustes() {
+        const light = document.body.classList.contains('theme-light');
+        return `
+          <div class="space-y-5 max-w-2xl">
+            <section class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-md">
+              <h3 class="font-extrabold text-lg text-slate-100 mb-2">Aparência</h3>
+              <p class="text-sm text-slate-400 mb-4">Escolha a atmosfera visual do seu mapa de estudos. A preferência fica salva neste navegador.</p>
+              <div class="flex flex-wrap items-center gap-3">
+                <button onclick="toggleTheme()" class="btn-3d ${light ? 'bg-slate-800 text-white' : 'bg-amber-300 text-slate-900'} font-extrabold px-5 py-2.5 rounded-xl">${light ? '☀️ Modo claro ativo · Mudar para escuro' : '🌙 Modo escuro ativo · Mudar para claro'}</button>
+                <span class="text-xs text-slate-400">Atual: ${light ? 'Claro' : 'Escuro'}</span>
+              </div>
+            </section>
+            <section class="bg-[#131c2e] rounded-3xl p-6 border border-[#26334d] shadow-md">
+              <h3 class="font-extrabold text-lg text-slate-100 mb-2">Backup de Dados</h3>
+              <p class="text-sm text-slate-400 mb-5">Todos os dados ficam armazenados no seu navegador sob a chave <code class="bg-[#0b1120] border border-[#26334d] px-1.5 py-0.5 rounded text-cyan-400">mpc:v1</code>.</p>
+              <div class="flex flex-wrap gap-3">
+                <button onclick="exportBackup()" class="btn-3d bg-cyan-500 text-slate-950 font-extrabold px-5 py-2.5 rounded-xl">Exportar JSON</button>
+                <label class="btn-3d bg-[#182235] hover:bg-[#1f2c44] border border-[#26334d] text-slate-200 font-bold px-5 py-2.5 rounded-xl cursor-pointer">
+                  Importar JSON
+                  <input type="file" accept=".json" class="hidden" onchange="importBackup(this)">
+                </label>
+              </div>
+            </section>
+            <section class="bg-rose-500/5 rounded-3xl p-6 border border-rose-500/30 shadow-md">
+              <h3 class="font-extrabold text-lg text-rose-400 mb-2">Recomeçar do zero</h3>
+              <p class="text-sm text-slate-400 mb-4">Apaga XP, ciclos de revisão, questões, redações e simulados. Seus tópicos e matérias personalizadas permanecem disponíveis.</p>
+              <button onclick="resetarProgresso()" class="btn-3d bg-rose-600 hover:bg-rose-500 text-white font-extrabold px-5 py-2.5 rounded-xl">↻ Resetar progresso</button>
+            </section>
+          </div>
+        `;
+      }
+    };
+
+    // =========================================================================
+    // 7. MODAIS INTERATIVOS (FOCO EM UX DE PROGRESSO E QUESTÕES)
+    // =========================================================================
+    const dlg = $('#dlg');
+
+    function openVerModal(id) {
+      const t = achar(id);
+      const [f, a] = soma(S.q.filter(x => x.id === id));
+      const tInfo = getTema(t.m);
+      const st = status(t);
+      dlg.innerHTML = `
+        <div class="p-6">
+          <div class="rounded-2xl p-4 text-slate-950 mb-5 flex items-start justify-between gap-3" style="background:${tInfo.cor}">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest opacity-80 flex items-center gap-1.5">
+                <span class="w-4 h-4">${tInfo.icon}</span> ${esc(t.m)} · ${esc(t.k)}
+              </div>
+              <h3 class="font-black text-xl leading-tight mt-1">${esc(t.n)}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-950/20 text-[11px] font-black shrink-0">${t.c ? '+30 XP' : '+50 XP'}</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-5">
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Status</div><div class="font-extrabold text-xs text-slate-200 mt-0.5">${st}</div></div>
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Próxima</div><div class="font-extrabold text-xs text-slate-200 mt-0.5">${br(prox(t))}</div></div>
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Questões</div><div class="font-extrabold text-xs text-slate-200 mt-0.5">${f}</div></div>
+            <div class="bg-[#0b1120] border border-[#26334d] rounded-2xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500 uppercase">Acerto</div><div class="font-extrabold text-xs text-emerald-400 mt-0.5">${pct(a, f)}</div></div>
+          </div>
+
+          ${t.c ? `
+            <div class="flex flex-wrap gap-1.5 mb-5">
+              <span class="px-2.5 py-1 rounded-lg bg-[#182235] text-slate-300 text-[11px] font-bold">Início ${br(t.c)}</span>
+              ${t.r.map((d, i) => `<span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[11px] font-bold">R${i+1} ${br(d)}</span>`).join('')}
+            </div>
+            <button onclick="openPainelModal({id:${t.id}, rev:true})" class="btn-3d w-full py-3.5 rounded-2xl text-slate-950 font-black text-base shadow-md mb-2.5" style="background:${tInfo.cor}">
+              Concluir R${t.r.length + 1} (+30 XP)
+            </button>
+          ` : `
+            <label class="block mb-3">
+              <span class="text-xs font-bold text-slate-400">Data do 1º contato</span>
+              <input id="c1-date" type="date" max="${hoje()}" value="${hoje()}" class="w-full mt-1 bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-100">
+            </label>
+            <button onclick="iniciarCiclo(${t.id})" class="btn-3d w-full py-3.5 rounded-2xl text-slate-950 font-black text-base shadow-md mb-2.5" style="background:${tInfo.cor}">
+              Iniciar Ciclo (+50 XP)
+            </button>
+          `}
+
+          <button onclick="openPainelModal({id:${t.id}})" class="btn-3d w-full py-3 rounded-2xl bg-[#182235] hover:bg-[#1f2c44] border border-[#26334d] text-slate-100 font-bold text-sm mb-3">
+            + Registrar Questões (+2 XP/acerto)
+          </button>
+
+          <div class="flex justify-end">
+            <button onclick="dlg.close()" class="text-xs font-bold text-slate-400 hover:text-slate-200 px-3 py-1">Fechar</button>
+          </div>
+        </div>
+      `;
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function iniciarCiclo(id) {
+      const t = achar(id);
+      t.c = $('#c1-date').value || hoje();
+      save(); dlg.close(); draw(); festa(); showToast('+50 XP! Ciclo iniciado!', cor(t.m));
+    }
+
+    function openPainelModal({ id = null, rev = false }) {
+      const t0 = id ? achar(id) : null;
+      let m = t0 ? t0.m : MAT || mats()[0];
+      const tInfo = getTema(m);
+      const ops = () => S.top.filter(t => t.m === m).map(t => `<option value="${t.id}" ${t0 && t.id === t0.id ? 'selected' : ''}>${esc(t.ref + ' ' + t.n)}</option>`).join('');
+
+      dlg.innerHTML = `
+        <form id="painel-form" class="p-6" novalidate>
+          <div id="p-head" class="rounded-2xl p-4 text-slate-950 mb-5 flex items-center justify-between" style="background:${tInfo.cor}">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest opacity-80">${rev ? 'Concluir Revisão' : 'Registrar Questões'}</div>
+              <h3 class="font-black text-lg leading-tight mt-0.5">${t0 ? esc(t0.n) : 'Escolha o tópico'}</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl bg-slate-950/20 text-xs font-black">${rev ? '+30 XP' : '+2 XP/acerto'}</span>
+          </div>
+
+          ${t0 ? '' : `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-4">
+              <select id="pm" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-sm font-semibold text-slate-100">
+                ${mats().map(n => `<option ${n === m ? 'selected' : ''}>${esc(n)}</option>`).join('')}
+              </select>
+              <select id="pt" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-sm font-semibold text-slate-100">${ops()}</select>
+            </div>
+          `}
+
+          <!-- Chips rápidos -->
+          <div class="flex gap-1.5 mb-4">
+            ${[5, 10, 15, 20, 30, 45].map(n => `<button type="button" data-qchip="${n}" class="flex-1 py-2 rounded-xl bg-[#182235] hover:bg-cyan-500/20 hover:text-cyan-300 border border-[#26334d] font-extrabold text-xs text-slate-300 transition">${n}</button>`).join('')}
+          </div>
+
+          <!-- Contadores táteis -->
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3 text-center">
+              <span class="text-[11px] font-bold text-sky-400 uppercase">Feitas</span>
+              <div class="flex items-center justify-between mt-1.5">
+                <button type="button" data-step="f:-1" class="w-9 h-9 rounded-xl bg-sky-500 text-slate-950 font-black text-xl active:scale-95">−</button>
+                <input id="pf" type="number" min="0" value="0" class="w-14 text-center text-3xl font-black text-slate-100 bg-transparent focus:outline-none">
+                <button type="button" data-step="f:1" class="w-9 h-9 rounded-xl bg-sky-500 text-slate-950 font-black text-xl active:scale-95">+</button>
+              </div>
+            </div>
+            <div class="bg-emerald-500/10 border border-emerald-500/30 rounded-2xl p-3 text-center">
+              <span class="text-[11px] font-bold text-emerald-400 uppercase">Acertos</span>
+              <div class="flex items-center justify-between mt-1.5">
+                <button type="button" data-step="a:-1" class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl active:scale-95">−</button>
+                <input id="pa" type="number" min="0" value="0" class="w-14 text-center text-3xl font-black text-slate-100 bg-transparent focus:outline-none">
+                <button type="button" data-step="a:1" class="w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-black text-xl active:scale-95">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Medidor ao vivo -->
+          <div id="live-gauge" class="bg-[#0b1120] rounded-2xl p-4 flex items-center justify-center gap-6 mb-4 border border-[#26334d]"></div>
+
+          <div class="grid grid-cols-2 gap-2.5 mb-5">
+            <input id="pd" type="date" max="${hoje()}" value="${hoje()}" ${rev ? 'disabled' : ''} class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-xs font-semibold text-slate-100">
+            <input id="po" type="text" placeholder="Observação (opcional)" class="bg-[#0b1120] border border-[#26334d] rounded-xl px-3 py-2 text-xs font-medium text-slate-100 placeholder-slate-500">
+          </div>
+
+          <button type="submit" class="btn-3d w-full py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-base shadow-md">
+            ${rev ? 'Concluir Revisão e Salvar' : 'Salvar Questões'}
+          </button>
+          <button type="button" onclick="dlg.close()" class="w-full py-2.5 mt-1 text-xs font-bold text-slate-400 hover:text-slate-200">Cancelar</button>
+        </form>
+      `;
+
+      const F_ = $('#pf'), A_ = $('#pa');
+      const num = el => Math.max(0, Math.floor(+el.value || 0));
+      const updateGauge = () => {
+        const f = num(F_), a = num(A_);
+        const p = f ? Math.round((Math.min(a, f) / f) * 100) : 0;
+        const c = p >= 70 ? '#10b981' : p >= 50 ? '#f59e0b' : '#f43f5e';
+        if (a > f) {
+          $('#live-gauge').innerHTML = `<span class="text-xs font-bold text-rose-400">Os acertos não podem passar do total de feitas.</span>`;
+        } else {
+          $('#live-gauge').innerHTML = `
+            ${anelSVG(p, c, f ? p + '%' : '—', 'acerto', 70, 7)}
+            <div class="space-y-1 text-sm font-extrabold">
+              <div class="text-emerald-400">${a} certas</div>
+              <div class="text-rose-400">${f - a} erradas</div>
+            </div>
+          `;
+        }
+      };
+
+      $('#painel-form').onclick = e => {
+        const q = e.target.dataset.qchip;
+        const s = e.target.dataset.step;
+        if (q) { F_.value = q; updateGauge(); }
+        if (s) {
+          const [k, v] = s.split(':');
+          const el = k === 'f' ? F_ : A_;
+          el.value = Math.max(0, num(el) + +v);
+          updateGauge();
+        }
+      };
+      $('#painel-form').oninput = updateGauge;
+      if (!t0) $('#pm').onchange = e => {
+        m = e.target.value;
+        $('#pt').innerHTML = ops();
+        $('#p-head').style.background = cor(m);
+      };
+      $('#painel-form').onsubmit = e => {
+        e.preventDefault();
+        const f = num(F_), a = num(A_);
+        if (a > f) return showToast('Acertos maiores que feitas!', '#ef4444');
+        if (!rev && !f) return showToast('Informe quantas questões fez.', '#f59e0b');
+        const targetId = t0 ? t0.id : +$('#pt').value;
+        let xpGain = a * 2;
+        if (rev) { t0.r.push(hoje()); xpGain += 30; }
+        if (f) S.q.push({ id: targetId, d: $('#pd').value || hoje(), f, a, obs: $('#po').value });
+        save(); dlg.close(); draw(); festa();
+        showToast(`+${xpGain} XP! Progresso salvo!`, '#10b981');
+      };
+
+      updateGauge();
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function openRedModal() {
+      dlg.innerHTML = `
+        <form id="red-form" class="p-6 space-y-3">
+          <h3 class="font-black text-xl text-slate-900 mb-2">Nova Redação</h3>
+          <input name="tema" required placeholder="Tema da redação" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <input name="d" type="date" max="${hoje()}" value="${hoje()}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <div class="grid grid-cols-5 gap-2">
+            ${[1,2,3,4,5].map(n => `
+              <label class="text-center">
+                <span class="text-[10px] font-bold text-slate-500">C${n}</span>
+                <select name="c${n}" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl p-2 text-xs font-bold">
+                  ${[0,40,80,120,160,200].map(v => `<option value="${v}" ${v===160?'selected':''}>${v}</option>`).join('')}
+                </select>
+              </label>
+            `).join('')}
+          </div>
+          <button class="btn-3d w-full py-3 rounded-2xl bg-cyan-600 text-white font-extrabold">Salvar Redação</button>
+        </form>
+      `;
+      $('#red-form').onsubmit = e => {
+        e.preventDefault();
+        S.red.push(Object.fromEntries(new FormData(e.target)));
+        save(); dlg.close(); draw(); festa(); showToast('Redação salva!', '#06b6d4');
+      };
+      dlg.showModal();
+    }
+
+    function openSimModal() {
+      dlg.innerHTML = `
+        <form id="sim-form" class="p-6 space-y-3">
+          <h3 class="font-black text-xl text-slate-900 mb-2">Novo Simulado</h3>
+          <input name="nome" required placeholder="Nome do simulado" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <input name="d" type="date" max="${hoje()}" value="${hoje()}" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <div class="grid grid-cols-2 gap-2.5">
+            ${AREAS.map((a, i) => `
+              <label><span class="text-xs font-bold text-slate-600">${a} (máx 45)</span>
+                <input name="a${i}" type="number" min="0" max="45" value="0" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold">
+              </label>
+            `).join('')}
+          </div>
+          <button class="btn-3d w-full py-3 rounded-2xl bg-teal-600 text-white font-extrabold">Salvar Simulado</button>
+        </form>
+      `;
+      $('#sim-form').onsubmit = e => {
+        e.preventDefault();
+        S.sim.push({ ...Object.fromEntries(new FormData(e.target)), inst: 'MPC', n: 180, obs: '' });
+        save(); dlg.close(); draw(); festa(); showToast('Simulado registrado!', '#0ea5a4');
+      };
+      dlg.showModal();
+    }
+
+    function openTopicoModal() {
+      dlg.innerHTML = `
+        <form id="top-form" class="p-6 space-y-3">
+          <h3 class="font-black text-xl text-slate-900 mb-2">Novo Tópico</h3>
+          <select name="m" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold">${mats().map(m => `<option>${esc(m)}</option>`).join('')}</select>
+          <input name="n" required placeholder="Nome do assunto" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <input name="k" required placeholder="Frente / Módulo" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm">
+          <button class="btn-3d w-full py-3 rounded-2xl bg-teal-600 text-white font-extrabold">Criar Tópico</button>
+        </form>
+      `;
+      $('#top-form').onsubmit = e => {
+        e.preventDefault();
+        const x = Object.fromEntries(new FormData(e.target));
+        S.top.push({ id: Math.max(...S.top.map(t => t.id)) + 1, ref: 'Extra', i: 'Média', d: 'Médio', c: '', r: [], nota: '', ...x });
+        save(); dlg.close(); draw(); showToast('Tópico criado!', '#0ea5a4');
+      };
+      dlg.showModal();
+    }
+
+    // Helpers Globais
+    function go(p) { pag = p; draw(); scrollTo(0, 0); }
+    function abrirTrilha(m) { MAT = m; CUR = 0; go('Trilhas'); }
+    function delReg(k, i) { S[k].splice(i, 1); save(); draw(); showToast('Registro excluído.', '#64748b'); }
+    function resetarProgresso() {
+      const ok = confirm('Tem certeza? Todo o progresso, XP, revisões, questões, redações e simulados será apagado. Seus tópicos (inclusive os personalizados) e a configuração visual serão mantidos.');
+      if (!ok) return;
+      S.top = S.top.map(t => ({ ...t, c: '', r: [], nota: '' }));
+      S.q = [];
+      S.red = [];
+      S.sim = [];
+      save();
+      MAT = mats()[0] || '';
+      CUR = 0;
+      F = {};
+      draw();
+      showToast('Progresso reiniciado. Sua trilha está pronta para um novo começo!', '#f59e0b');
+    }
+
+    function exportBackup() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: 'application/json' }));
+      a.download = `mpc-backup-${hoje()}.json`;
+      a.click();
+    }
+    async function importBackup(input) {
+      try {
+        const data = JSON.parse(await input.files[0].text());
+        if (!Array.isArray(data.top)) throw 0;
+        S = data; save(); draw(); showToast('Backup restaurado!', '#10b981');
+      } catch { showToast('Arquivo inválido.', '#ef4444'); }
+    }
+
+    // Renderização Principal
+    function draw() {
+      $('#nav').innerHTML = Object.keys(P).map(n => {
+        const active = n === pag;
+        return `
+          <button onclick="go('${n}')"
+            class="flex flex-col md:flex-row items-center md:gap-3 px-2 md:px-4 py-2 md:py-2.5 rounded-xl font-bold text-[10px] md:text-sm transition ${active ? 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30' : 'text-slate-400 hover:bg-[#131c2e] hover:text-slate-100 border border-transparent'}">
+            <span class="${active ? 'text-cyan-400' : 'text-slate-500'}">${NAV_ICONS[n]}</span>
+            <span>${n}</span>
+          </button>
+        `;
+      }).join('');
+      $('#page-title').textContent = pag;
+      renderTopbarGamification();
+      $('#view').innerHTML = P[pag]();
+
+      const fs = $('#fase-select');
+      if (fs) fs.onchange = e => { CUR = +e.target.value; draw(); };
+      const si = $('#search-input');
+      if (si) si.oninput = e => { F.b = e.target.value; draw(); $('#search-input').focus(); };
+    }
+
+    // Inicializa
+    draw();
+  </script>
+</body>
+</html>
