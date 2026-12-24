@@ -359,7 +359,7 @@
       'Química': {
         cor: '#a78bfa', bg: 'from-[#161229] to-[#1e1738]', bgClass: '',
         symbols: ['H₂O', 'CO₂', 'mol', 'pH', 'O₂', 'NaCl', 'CH₄', '∆H'],
-        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 9V3"/><path d="M14 9V3"/><path d="M6.8 15l-2.3 4a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L17.2 15A8 8 0 0 0 14 9H10a8 8 0 0 0-3.2 6z"/><path d="M6.5 16h11"/></svg>`
+        icon: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 10.5 6.5 7M14 10.5 17.5 7M12 15v3"/><circle cx="12" cy="12" r="3" fill="currentColor"/><circle cx="5" cy="5.5" r="2.5"/><circle cx="19" cy="5.5" r="2.5"/><circle cx="12" cy="20.5" r="2.5"/></svg>`
       },
       'Biologia': {
         cor: '#10b981', bg: 'from-[#0b1f1a] to-[#0f2b24]', bgClass: '',
@@ -399,11 +399,11 @@
     };
 
     const getTema = m => TEMAS[m] || TEMAS['Matemática'];
-    function visualDaTrilha(m) {
+    function visualDaTrilha(m) { return '';
       const data = {
         'Matemática': ['O laboratório das ideias','Geometria em movimento: do triângulo à curva exponencial.','📐', `<svg class="math-mini-graph" viewBox="0 0 150 100" aria-label="Curva exponencial crescente"><path d="M8 88 L140 88 M8 88 L8 8" stroke="currentColor" opacity=".35" fill="none"/><path d="M10 82 C45 82 65 76 82 60 S112 18 140 7" stroke="#38bdf8" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`],
         'Física': ['A natureza em ação','Observe forças, movimento e energia em uma experiência visual.','🌳', `<span class="falling-apple">🍎</span><span class="showcase-spark one">✦</span>`],
-        'Química': ['Estação de reações','Misturas, transformações e moléculas ganham vida no laboratório.','⚗️', `<span class="bubble"></span><span class="bubble b2"></span><span class="showcase-spark one">✦</span>`],
+        'Química': ['Estação de reações','Misturas, transformações e moléculas ganham vida no laboratório.','🧪', `<span class="bubble"></span><span class="bubble b2"></span><span class="showcase-spark one">✦</span>`],
         'Biologia': ['Ecossistema vivo','Explore as conexões entre células, DNA e biodiversidade.','🧬', `<span class="showcase-spark one">🌱</span><span class="showcase-spark two">🦠</span>`],
         'História': ['Máquina do tempo','Cada tópico é uma janela para outra época e suas transformações.','⌛', `<span class="showcase-spark one">🏛️</span><span class="showcase-spark two">📜</span>`],
         'Geografia': ['Planeta em movimento','Mapas, clima e paisagens conectados em uma jornada pelo mundo.','🌍', `<span class="showcase-spark one">🧭</span><span class="showcase-spark two">☁️</span>`],
@@ -423,7 +423,7 @@
     const DESCOBERTAS = {
       'Matemática':{guia:'📐',nome:'Nina, exploradora dos padrões',falas:['Olhe para os lados: toda forma guarda uma relação. Quer descobrir uma?','A curva começa devagar e acelera. Vamos observar esse crescimento?','Desafio relâmpago: encontre um padrão e explique por que funciona.'],passos:[['📐','Teorema de Pitágoras','Imagine os quadrados construídos sobre os lados de um triângulo retângulo.'],['📈','Função exponencial','A curva começa devagar e acelera: crescimento multiplicativo em ação.'],['🧩','Caça ao padrão','Observe sequências, relações e regularidades antes de escolher uma fórmula.']]},
       'Física':{guia:'🧑‍🔬',nome:'Isaac, parceiro de experiências',falas:['Preparado para observar o mundo como um laboratório?','Uma força pode mudar o movimento. Vamos investigar?','Faça uma previsão antes de revelar o próximo fenômeno.'],passos:[['🍎','A queda da maçã','A gravidade atrai os corpos. Imagine a maçã acelerando em direção ao chão.'],['🛹','Movimento e inércia','Sem força resultante, o estado de movimento não muda.'],['⚡','Energia em transformação','A energia muda de forma durante os fenômenos físicos.']]},
-      'Química':{guia:'⚗️',nome:'Lumi, cientista do laboratório',falas:['Bem-vindo ao laboratório! Aqui, cada bolha conta uma história.','Observe a transformação: o que mudou nessa reação?','Toque em nova descoberta e acompanhe outra experiência.'],passos:[['🫧','Reação borbulhante','Bolhas podem indicar a formação de um gás durante uma transformação química.'],['🧪','Indicador de pH','A cor de um indicador ajuda a investigar se uma solução é ácida ou básica.'],['⚛️','Dança das moléculas','Átomos se reorganizam nas reações; a matéria se conserva.']]},
+      'Química':{guia:'🧪',nome:'Lumi, cientista do laboratório',falas:['Bem-vindo ao laboratório! Aqui, cada bolha conta uma história.','Observe a transformação: o que mudou nessa reação?','Toque em nova descoberta e acompanhe outra experiência.'],passos:[['🫧','Reação borbulhante','Bolhas podem indicar a formação de um gás durante uma transformação química.'],['🧪','Indicador de pH','A cor de um indicador ajuda a investigar se uma solução é ácida ou básica.'],['⚛️','Dança das moléculas','Átomos se reorganizam nas reações; a matéria se conserva.']]},
       'Biologia':{guia:'🧬',nome:'Bia, guardiã da vida',falas:['Há um universo inteiro dentro de uma célula. Vamos ampliar o olhar?','Cada organismo faz parte de uma rede de relações.','Vamos observar a vida em diferentes escalas!'],passos:[['🧬','DNA em movimento','A sequência de bases guarda instruções essenciais para os seres vivos.'],['🌱','Ecossistema conectado','Energia flui e matéria circula entre os seres vivos.'],['🔬','Vida em escala','Da célula ao organismo, estruturas trabalham em conjunto.']]},
       'História':{guia:'🏺',nome:'Theo, viajante do tempo',falas:['Abra o pergaminho: o passado ajuda a entender o presente.','Nenhum acontecimento surge isolado. Vamos conectar causas e consequências?','Escolha uma pista e avance pela linha do tempo.'],passos:[['🏛️','Vestígios do passado','Fontes históricas ajudam a investigar diferentes experiências humanas.'],['⏳','Linha do tempo','Mudanças e permanências revelam como as sociedades se transformam.'],['📜','Ponto de vista','Compare relatos: quem produziu a fonte e com qual intenção?']]},
       'Geografia':{guia:'🧭',nome:'Gaia, guia pelo planeta',falas:['O espaço está cheio de conexões. Vamos explorar?','Clima, relevo e sociedade se influenciam o tempo todo.','Vamos investigar uma nova escala geográfica?'],passos:[['🌎','Planeta dinâmico','Atmosfera, água e superfície terrestre interagem continuamente.'],['🧭','Orientação espacial','Mapas representam o espaço usando escala, legenda e orientação.'],['🏙️','Cidade em camadas','Fluxos, redes e desigualdades ajudam a explicar o espaço urbano.']]},
@@ -453,7 +453,7 @@
     }
     function decoracoesTrilha(m){
       const a={
-        'Matemática':['π','√','△','x²','∑','∞','📐','📈'],'Física':['🍎','↘','⚡','🪐','F=ma','〰','🛹','☄️'],'Química':['⚗️','🫧','H₂O','⚛️','🧪','CO₂','✧','◌'],
+        'Matemática':['π','√','△','x²','∑','∞','📐','📈'],'Física':['🍎','↘','⚡','🪐','F=ma','〰','🛹','☄️'],'Química':['🧪','🫧','H₂O','⚛️','🧪','CO₂','✧','◌'],
         'Biologia':['🧬','🌿','🦠','🌱','🔬','🍃','DNA','✿'],'História':['🏺','📜','⌛','🏛️','⚔️','🗿','✒️','◈'],'Geografia':['🌍','🧭','☁️','🌋','〰','🗺️','🌊','✧'],
         'Sociologia':['👥','💬','⚖️','🏙️','🤝','◉','▤','✧'],'Filosofia':['🏛️','📜','💡','φ','☯','🗣️','α','✧'],'Linguagens':['📚','✒️','“ ”','💬','✍️','¶','❝','✧'],'Redação (aulas)':['✍️','🧠','📝','C1','C2','C3','C4','C5']
       };return (a[m]||a['Matemática']).map((v,i)=>`<span class="trail-ambient" style="left:${(i*13+5)%91}%;top:${(i*19+8)%91}%;font-size:${i%3===0?26:18}px;--float-time:${6+i%4}s;--float-delay:${i*.37}s">${v}</span>`).join('');
@@ -1490,49 +1490,87 @@
     // Inicializa
     draw();
   </script>
-<style id="anim-trilhas">
-.cena{position:absolute;width:68px;height:88px;z-index:4;border:0;background:none;display:grid;place-items:center;cursor:pointer;opacity:0;transform:scale(.3);transition:.6s cubic-bezier(.2,1.6,.4,1)}.cena.on{opacity:1;transform:none}
-.cena b{font-size:34px;line-height:1;display:block}.cena i{position:absolute;font-style:normal;font-size:17px}.cena small{position:absolute;bottom:0;font-size:9px;font-weight:800;color:var(--c);white-space:nowrap}
-.m-orbit i{animation:a-orbit 3s linear infinite}.m-subir i{animation:a-subir 2s ease-in infinite}.m-cair i{animation:a-cair 1.8s ease-in infinite}.m-girar b{animation:a-girar 5s linear infinite}.m-balanco b{transform-origin:top;animation:a-balanco 1.6s ease-in-out infinite alternate}.m-pulsar b{animation:a-pulsar 1.2s ease-in-out infinite}.m-voar b{animation:a-voar 3.5s ease-in-out infinite}.m-pular b{animation:a-pular 1s cubic-bezier(.3,0,.6,1) infinite alternate}
-@keyframes a-orbit{from{transform:rotate(0) translateX(30px) rotate(0)}to{transform:rotate(360deg) translateX(30px) rotate(-360deg)}}
-@keyframes a-subir{from{transform:translateY(20px);opacity:1}to{transform:translateY(-42px);opacity:0}}
-@keyframes a-cair{from{transform:translateY(-40px);opacity:0}30%{opacity:1}to{transform:translateY(30px)}}
-@keyframes a-girar{to{transform:rotate(360deg)}}@keyframes a-balanco{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}@keyframes a-pulsar{50%{transform:scale(1.3)}}
-@keyframes a-voar{0%,100%{transform:translate(-9px,6px) rotate(-10deg)}50%{transform:translate(11px,-12px) rotate(12deg)}}@keyframes a-pular{to{transform:translateY(-18px)}}
-.abre{position:fixed;inset:0;z-index:999;display:grid;place-content:center;text-align:center;background:#07111fe8;animation:a-abre 2s forwards;cursor:pointer}
-.abre strong{font-size:30px;color:var(--c);animation:a-titulo .6s .3s both}.abre em{font-style:normal;font-size:90px;animation:a-titulo .7s cubic-bezier(.2,1.6,.4,1) both}
-.voa{position:fixed;z-index:1000;pointer-events:none;font-weight:900;font-size:26px;animation:a-voa 1.3s ease-out forwards}
-@keyframes a-abre{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes a-titulo{from{opacity:0;transform:translateY(30px) scale(.4)}}
-@keyframes a-voa{from{transform:translate(0,0) scale(.3)}to{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.2);opacity:0}}
-@media(prefers-reduced-motion:reduce){.abre,.voa,.viajante{display:none}.cena,.cena *{animation:none!important;transition:none!important}}
+<style id="cenarios-pixel">
+.trail-world .trail-atmosphere,.trail-world .float-a,.trail-world .float-b,.trail-world .float-c{display:none!important}.trail-world:before,.trail-world:after{display:none!important}
+.cenario{position:absolute;left:0;top:0;z-index:0;pointer-events:none;image-rendering:pixelated}
+.trail-world button span{text-shadow:0 1px 3px #000,0 0 6px #000}
 </style>
 <script>
 (()=>{
-// [ícone, movimento, partícula, legenda]
-const CENAS={
-'Matemática':[['📐','balanco','✨','Geometria'],['⚛️','girar','π','Constantes'],['📈','pular','∑','Funções'],['🎲','girar','%','Probabilidade']],
-'Física':[['🍎','pular','⬇️','Gravidade'],['🚀','voar','✨','Movimento'],['💡','pulsar','⚡','Energia'],['🧲','balanco','➰','Magnetismo']],
-'Química':[['⚗️','balanco','🫧','Reações','subir'],['🔥','pulsar','✨','Combustão','subir'],['⚛️','girar','🔵','Átomo','orbit'],['🧪','balanco','💧','Soluções','cair']],
-'Biologia':[['🧬','girar','✨','DNA'],['🦋','voar','🌸','Biodiversidade'],['🌱','pular','💧','Fotossíntese','cair'],['🫀','pulsar','🩸','Fisiologia']],
-'História':[['⌛','girar','✨','Tempo'],['⛵','voar','🌊','Navegações'],['🏰','pular','🚩','Idade Média'],['📜','balanco','🖋️','Documentos']],
-'Geografia':[['🌍','girar','🛰️','Planeta'],['🌋','pulsar','🔥','Relevo','subir'],['🌧️','voar','💧','Clima','cair'],['🧭','girar','📍','Cartografia']],
-'Sociologia':[['👥','pular','💬','Grupos'],['🗳️','balanco','✉️','Política','cair'],['🏙️','pulsar','🚶','Cidade'],['🤝','balanco','✨','Relações']],
-'Filosofia':[['🏛️','pulsar','❓','Ágora','subir'],['🦉','voar','✨','Sabedoria'],['💡','pulsar','💭','Ideias','subir'],['⚖️','balanco','φ','Ética']],
-'Linguagens':[['📚','pular','Aa','Leitura','subir'],['🎭','balanco','✨','Teatro'],['🎨','girar','🖌️','Arte'],['💬','pulsar','?!','Comunicação']],
-'Redação (aulas)':[['✍️','balanco','Aa','Escrita'],['💡','pulsar','✨','Tese','subir'],['🧩','girar','🔗','Coesão'],['🎯','pular','★','Proposta']]};
-const lista=()=>CENAS[MAT]||CENAS['Matemática'];
-function estouro(x,y,itens,n=14){for(let i=0;i<n;i++){const e=document.createElement('span'),a=i/n*6.28,r=60+Math.random()*90;e.className='voa';e.textContent=itens[i%itens.length];e.style.cssText=`left:${x-12}px;top:${y-16}px;color:${getTema(MAT).cor};--x:${Math.cos(a)*r}px;--y:${Math.sin(a)*r}px;--r:${Math.random()*360-180}deg`;document.body.append(e);setTimeout(()=>e.remove(),1350)}}
-let ultima='',obs;
-function abertura(){document.querySelector('.abre')?.remove();const c=lista(),d=document.createElement('div');d.className='abre';d.style.setProperty('--c',getTema(MAT).cor);d.innerHTML=`<em>${c[0][0]}</em><strong>${esc(MAT.replace(' (aulas)',''))}</strong>`;d.onclick=()=>d.remove();document.body.append(d);setTimeout(()=>d.remove(),2000);
-estouro(innerWidth/2,innerHeight/2,[...c.map(x=>x[0]),...getTema(MAT).symbols.slice(0,4)],22)}
-function enfeitar(){const box=document.querySelector('.trail-world div[style*="width:360px"]');if(!box)return;
-obs?.disconnect();obs=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)));
-const total=Math.round((parseFloat(box.style.height)-60)/124),c=lista(),passos=[0,68,92,68,0,-68,-92,-68];
-for(let i=1;i<total;i+=2){const s=c[(i-1)/2%c.length],b=document.createElement('button');b.className=`cena m-${s[1]} m-${s[4]||'orbit'}`;b.setAttribute('aria-label','Animação: '+s[3]);b.style.cssText=`top:${20+i*124}px;${passos[i%8]>0?'left':'right'}:0;--c:${getTema(MAT).cor}`;b.innerHTML=`<b>${s[0]}</b><i>${s[2]}</i><small>${s[3]}</small>`;b.onclick=()=>{const r=b.getBoundingClientRect();estouro(r.x+r.width/2,r.y+r.height/2,[s[0],s[2]])};box.append(b);obs.observe(b)}
-const p=box.querySelector('path.anim-dash');if(p){const ns='http://www.w3.org/2000/svg',t=document.createElementNS(ns,'text'),m=document.createElementNS(ns,'animateMotion');t.textContent=c[1][0];t.setAttribute('class','viajante');t.setAttribute('font-size','24');t.setAttribute('text-anchor','middle');m.setAttribute('path',p.getAttribute('d'));m.setAttribute('dur',Math.max(10,total*2)+'s');m.setAttribute('repeatCount','indefinite');t.append(m);p.parentNode.append(t);try{m.beginElement()}catch(e){}}
-box.addEventListener('click',e=>{const n=e.target.closest('button,[onclick]');if(n&&!n.classList.contains('cena'))estouro(e.clientX,e.clientY,getTema(MAT).symbols,10)},true)}
-const original=draw;
-draw=function(){original();if(pag!=='Trilhas'){ultima='';return}enfeitar();if(ultima!==MAT){ultima=MAT;abertura()}};
+// céu alto, céu médio, horizonte, relevo, chão, luz (paletas da referência)
+const PAL={sunset:['#2a1a18','#6e2418','#b8481f','#4a1f18','#2a1410','#fff1a8'],evening:['#0e1524','#1e304e','#3d5a80','#172540','#0c1320','#f4c430'],forest:['#132414','#24402a','#4e7c4e','#1f3a22','#1a2e1a','#e2b045'],ocean:['#0f4c5c','#0a3844','#06232a','#0c3b47','#041a1f','#b2f7ef'],pastel:['#2b2940','#5a4f78','#b0809f','#3d3b4f','#2a2838','#fff7b2'],fantasy:['#0d0a12','#1b1423','#4a3560','#2a1f38','#140e1c','#ff5e7d'],gameboy:['#071d07','#0f380f','#306230','#153f15','#0a260a','#bbd0a4']};
+const PALS={'Matemática':['evening','fantasy','forest','sunset','ocean'],'Física':['evening','ocean','fantasy','sunset'],'Química':['fantasy','gameboy','ocean','evening'],'Biologia':['forest','ocean','gameboy','forest','sunset'],'História':['sunset','fantasy','evening','forest'],'Geografia':['ocean','forest','sunset','evening'],'Filosofia':['sunset','evening','fantasy','pastel'],'Sociologia':['pastel','evening','sunset','forest'],'Linguagens':['pastel','fantasy','evening','forest','sunset'],'Redação (aulas)':['evening','pastel','forest']};
+const PADRAO={'Matemática':['escola',['x + y','π ≈ 3,14']],'Física':['arvore',['F = m·a','v = Δs/Δt']],'Química':['lab',['H₂O','NaCl']],'Biologia':['arvore',['célula','DNA']],'História':['templo',['passado','presente']],'Geografia':['montanha',['N S L O','mapa']],'Filosofia':['templo',['Por quê?','logos']],'Sociologia':['cidade',['sociedade','cultura']],'Linguagens':['casa',['texto','sentido']],'Redação (aulas)':['casa',['tese','argumento','conclusão']]};
+// regras por nome da fase: [padrão, cenário, o que o quadro escreve]
+const REGRAS=[[/Fundamentos da Mat/,'escola',['7 + 5 = 12','9 × 3 = 27','20 ÷ 4 = 5']],[/Razão/,'escola',['2/4 = 1/2','a/b = c/d']],[/Porcent/,'mercado',['50% = 1/2','10% de 80 = 8']],[/Grandezas/,'escola',['1 m = 100 cm','1 h = 3600 s']],[/Financeira B/,'mercado',['J = C·i·t']],[/Financeira A/,'mercado',['M = C(1+i)ᵗ']],[/Estatística/,'grafico',['média','moda, mediana']],[/Conjuntos/,'escola',['A ∪ B','A ∩ B']],[/Álgebra/,'escola',['2x + 3 = 9','x = 3']],[/Sistemas de Eq/,'escola',['x + y = 5','x − y = 1']],[/Primeiro Grau/,'grafico',['f(x) = ax + b']],[/Sequências/,'escola',['2, 4, 6, 8…','3, 9, 27…']],[/Segundo Grau/,'grafico',['ax² + bx + c','Δ = b² − 4ac']],[/Geometria|Trigono/,'piramide',['a² = b² + c²','sen² + cos² = 1']],[/Combinat|Probab/,'mercado',['n!','P = f/t']],[/Exponencial|Logar/,'grafico',['2³ = 8','log₂ 8 = 3']],
+[/Termo/,'vulcao',['Q = m·c·ΔT']],[/Cinemática/,'foguete',['v = v₀ + a·t']],[/Ondula/,'mar',['v = λ·f']],[/Eletro|Magnet|Potência|Energia/,'fabrica',['U = R·i','P = U·i']],[/Gravita|Moderna/,'foguete',['E = m·c²']],[/Óptica/,'farol',['n = c/v']],[/Hidro/,'mar',['p = d·g·h']],
+[/Orgân|Polím/,'lab',['CH₄','C₂H₅OH']],[/Ambient/,'fabrica',['CO₂','SO₂']],[/Atomíst|Radio|Tabela/,'lab',['α β γ','Z = prótons']],
+[/Ecologia|Botânica/,'arvore',['cadeia alimentar','fotossíntese']],[/Zoologia|Evolu|Classific/,'mar',['espécie','adaptação']],[/Genét|Molecular|Biotec/,'lab',['Aa × Aa','DNA → RNA']],[/Fisio|Saúde|Citolog|Metabol/,'lab',['ATP','célula']],
+[/Antiguidade/,'piramide',['Egito','Grécia','Roma']],[/Média/,'castelo',['feudalismo']],[/Expansão|Colônia|Quinhent|Classicismo/,'navio',['1500','caravelas']],[/Guerra|Regime|Imperialismo/,'fabrica',['1914','1939']],[/Trovador|Barroco|Arcad|Romant/,'castelo',['verso','poesia']],
+[/Indústria|Capital|Energia|Globaliz/,'fabrica',['produção','redes']],[/Urbaniz|População/,'cidade',['cidade','censo']],[/Hidrografia/,'mar',['bacias','rios']],[/Geologia|Relevo/,'vulcao',['placas','rochas']],[/Clima|Fenômenos/,'mar',['chuva','massas de ar']],[/Biomas|Agrária/,'arvore',['Cerrado','Amazônia']],
+[/Medieval/,'castelo',['fé e razão']],[/Platão/,'templo',['mundo das ideias']],[/Sócrates/,'templo',['maiêutica']],[/Kant/,'templo',['dever']],[/Trabalho|Marx/,'fabrica',['trabalho','classes']],[/Poder|Movimentos/,'templo',['cidadania','Estado']]];
+const tema=(m,f)=>{const r=REGRAS.find(r=>r[0].test(f));return r?[r[1],r[2]]:PADRAO[m]||PADRAO['Matemática']};
+let raf,ultimo=0;
+function detalhe(R,disco,w,h,t,esc_,luz){const m=MAT,x=esc_?22:w-22,y=Math.round(h*.4),ch=h-18;
+const L=(a,b,c,d,cor)=>{const n=Math.max(Math.abs(c-a),Math.abs(d-b))|0;for(let i=0;i<=n;i++)R(a+(c-a)*i/(n||1),b+(d-b)*i/(n||1),1,1,cor)};
+const anel=(cx,cy,rx,ry,cor)=>{for(let a=0;a<6.3;a+=.12)R(cx+Math.cos(a)*rx,cy+Math.sin(a)*ry,1,1,cor)};
+const no=(a,b,cor,r=3)=>disco(Math.round(a),Math.round(b),r,cor);
+if(m=='Matemática'){L(x-14,y+10,x+14,y+10,'#7dd3fc');L(x-14,y+10,x-14,y-14,'#7dd3fc');L(x-14,y-14,x+14,y+10,'#7dd3fc');anel(x,y+1,19,19,'#7dd3fc55');const a=t*.4;no(x+Math.cos(a)*19,y+1+Math.sin(a)*19,luz,2)}
+if(m=='Física'){no(x,y,'#f4a261',9);R(x-6,y-3,12,2,'#d97742');anel(x,y,17,5,'#ffe8c2');const a=t*.5;no(x+Math.cos(a)*22,y+Math.sin(a)*9,'#cfe8ff',2)}
+if(m=='Química'){const P=[[0,0],[-13,-9],[13,-8],[2,15],[16,8]],q=P.map(([a,b],i)=>[x+a+Math.sin(t*.7+i)*1.5,y+b+Math.cos(t*.6+i)*1.5]);for(const[a,b]of[[0,1],[0,2],[0,3],[2,4]])L(...q[a],...q[b],'#c4b5fd');q.forEach(([a,b],i)=>no(a,b,['#a78bfa','#f87171','#f8fafc','#34d399','#f8fafc'][i],i?3:5))}
+if(m=='Biologia'){for(let j=-20;j<=20;j+=3){const a=Math.sin(j*.22+t),b=x+a*9,c=x-a*9;if(j%2==0)L(b,y+j,c,y+j,'#94a3b866');R(b,y+j,2,2,'#34d399');R(c,y+j,2,2,'#f472b6')}}
+if(m=='História'){for(let i=0;i<4;i++){const a=(t*3+i*9)%(w+20)-10,b=y+i%2*7+Math.sin(t+i),f=Math.sin(t*4+i)>0?-2:1;L(a-3,b+f,a,b,'#f5d9a8');L(a,b,a+3,b+f,'#f5d9a8')}for(const d of[-30,-23]){R(x+d*(esc_?-1:1),ch-13,3,13,'#c9b79a');R(x+d*(esc_?-1:1)-1,ch-15,5,2,'#e8d9bd')}}
+if(m=='Geografia'){no(x,y,'#2b8fd6',13);const g=(t*3)%22;for(const[a,b,r]of[[0,-5,4],[11,3,3],[16,-2,2]]){const d=(a+g)%22-11;if(Math.abs(d)<9)no(x+d,y+b,'#3ea35f',r)}anel(x,y,13,5,'#ffffff44');anel(x,y,5,13,'#ffffff44')}
+if(m=='Filosofia'){R(x-16,y+12,32,2,'#7a5230');no(x,y+3,'#8b6b4a',9);for(const d of[-4,4]){no(x+d,y,'#fff7e0',3);if(Math.sin(t*.9)<.96)R(x+d,y,1,2,'#1a120c')}R(x-1,y+3,2,3,'#f4a024');R(x-8,y-8,3,3,'#8b6b4a');R(x+6,y-8,3,3,'#8b6b4a')}
+if(m=='Sociologia'){for(let i=0;i<5;i++){const d=i%2?1:-1,a=((t*(3+i%3)*d+i*31)%w+w)%w,c=['#f472b6','#60a5fa','#fbbf24','#34d399','#c4b5fd'][i];no(a,ch-9,'#f2c9a0',2);R(a-2,ch-7,5,5,c);const p=Math.sin(t*5+i)>0?1:0;R(a-2+p,ch-2,1,3,'#222');R(a+2-p,ch-2,1,3,'#222')}}
+if(m=='Linguagens'){const s=Math.sin(t)*1.5;R(x-16,y-8+s,15,19,'#fdf6e3');R(x+1,y-8+s,15,19,'#fdf6e3');R(x-17,y+11+s,34,2,'#b45309');for(let j=-5;j<9;j+=3){R(x-14,y+j+s,11,1,'#8a7d65');R(x+3,y+j+s,7+(j&3),1,'#8a7d65')}}
+if(m.startsWith('Redação')){R(x-12,y-16,24,32,'#fdf6e3');const n=(t*4)%9|0;for(let i=0;i<n;i++)R(x-9,y-12+i*3,i%3==2?12:18,1,'#64748b');const a=x-7+(t*30)%14,b=y-12+n*3;L(a,b,a+7,b-9,'#f59e0b');L(a+1,b,a+8,b-9,'#f59e0b')}}
+function pintar(g,W,H,u,t,pal,cena,txt,esq){const P=PAL[pal],w=W/u,h=H/u;
+const R=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(Math.round(x)*u,Math.round(y)*u,Math.ceil(a)*u,Math.ceil(b)*u)};
+const tri=(cx,base,alt,larg,c)=>{for(let i=0;i<alt;i+=2)R(cx-larg*(i+2)/alt/2,base-alt+i,larg*(i+2)/alt,2,c)};
+const disco=(x,y,r,c)=>{for(let j=-r;j<=r;j++){const a=Math.floor(Math.sqrt(r*r-j*j));R(x-a,y+j,a*2+1,1,c)}};
+const chao=h-18,mar=cena=='mar'||cena=='navio'||pal=='ocean';
+R(0,0,w,h*.45,P[0]);R(0,h*.45,w,h*.25,P[1]);R(0,h*.7,w,h*.3,P[2]);
+for(let i=0;i<28;i++){const x=(i*47)%w,y=(i*29)%(h*.55);if(Math.sin(t*1.5+i*2)>-.3)R(x,y,1,1,i%5?'#ffffff77':P[5])}
+disco(esq?w-18:18,20,7,P[5]);if(pal=='evening'||pal=='fantasy')disco((esq?w-18:18)+3,18,6,P[0]);
+for(let i=0;i<3;i++){const x=(i*71+t*(2+i))%(w+30)-30,y=14+i*27;R(x,y,18,3,'#ffffff1c');R(x+4,y-2,9,2,'#ffffff1c')}
+for(let i=-1;i<w/34+1;i++)tri(i*34+17,chao,22+(i*13&15),52,P[3]);
+R(0,chao,w,18,P[4]);
+if(mar)for(let i=0;i<w;i+=9)for(let k=0;k<3;k++)R(i+Math.sin(t+k*2+i)*3,chao+3+k*5,4,1,'#4ec6e866');else for(let i=2;i<w;i+=7){const s=Math.round(Math.sin(t*1.4+i)*.8);R(i+s,chao-2,1,1,P[2]);R(i,chao-1,1,1,P[2])}
+const x=esq?22:w-22,y=chao,luz=Math.sin(t*3)>-.7?P[5]:'#c98a20',S='#0006';
+if(cena=='escola'||cena=='casa'){R(x-16,y-22,32,22,'#3d2b33');tri(x,y-21,13,40,'#9e2a1a');R(x-3,y-11,7,11,'#1a100e');for(const d of[-12,7])R(x+d,y-17,6,6,luz);for(let k=0;k<4;k++){const f=(t*.35+k/4)%1;R(x+9+Math.sin(f*6)*2,y-34-f*22,3+f*3,2+f*2,`rgba(220,220,235,${.35*(1-f)})`)}R(x+8,y-34,4,8,'#3d2b33')}
+if(cena=='templo'){R(x-19,y-4,38,4,'#c9b79a');for(let i=-15;i<=12;i+=9){R(x+i,y-24,4,20,'#e8d9bd');R(x+i+3,y-24,1,20,S)}R(x-19,y-28,38,4,'#c9b79a');tri(x,y-28,10,40,'#e8d9bd');R(x-22,y-8,2,8,'#5a3a20');R(x-23,y-11-(t*8&1),4,3,'#ff7e4d')}
+if(cena=='piramide'){tri(x,y,34,44,'#e2b045');tri(x+7,y,30,24,'#b8862f');tri(x-18,y,18,24,'#c99a3a');R(x-1,y-6,3,6,'#2a1a18')}
+if(cena=='castelo'){R(x-14,y-22,28,22,'#3e2f4d');for(const d of[-18,12]){R(x+d,y-32,7,32,'#6b4c7a');tri(x+d+3,y-31,9,10,'#ff5e7d');R(x+d+2,y-25,2,4,luz)}R(x-4,y-10,8,10,'#0d0a12');R(x,y-34,1,12,'#ccc');R(x+1,y-34+Math.sin(t*4),7,4,'#ff5e7d')}
+if(cena=='arvore'){const s=Math.sin(t*1.1)*1.2;R(x-3,y-24,6,24,'#5a3a20');disco(x+s,y-32,13,'#2e4f2e');disco(x-8+s,y-28,9,'#4e7c4e');disco(x+7+s,y-35,8,'#7baf7b');const f=(t*.4)%1;R(x-8+Math.sin(f*8)*3,y-24+f*22,2,2,'#e2b045')}
+if(cena=='vulcao'){tri(x,y,32,46,'#4a2a22');R(x-4,y-32,8,4,'#ff7e4d');for(let k=0;k<5;k++){const f=(t*.25+k/5)%1;disco(Math.round(x+Math.sin(f*5+k)*3),Math.round(y-35-f*24),2+Math.floor(f*3),`rgba(255,179,107,${.45*(1-f)})`)}}
+if(cena=='fabrica'){R(x-18,y-16,36,16,'#2f3b52');for(const d of[-13,2]){R(x+d,y-32,6,16,'#46556f');for(let k=0;k<3;k++){const f=(t*.3+k/3+d)%1;disco(Math.round(x+d+3+f*8),Math.round(y-36-f*16),2+Math.floor(f*2),`rgba(200,200,220,${.3*(1-Math.abs(f))})`)}}for(let i=-14;i<14;i+=8)R(x+i,y-11,4,4,(t+i&3)?luz:'#1a2233')}
+if(cena=='cidade'){for(let i=0;i<4;i++){const a=18+(i*11)%17,bx=x-20+i*10;R(bx,y-a,9,a,'#22263c');for(let j=3;j<a-3;j+=5){R(bx+2,y-a+j,2,2,(i*7+j+(t/3|0))%4?luz:'#444a66');R(bx+5,y-a+j,2,2,(i+j)%3?'#444a66':luz)}}}
+if(cena=='lab'){R(x-18,y-10,36,3,'#8a6a50');R(x-16,y-7,2,7,'#8a6a50');R(x+14,y-7,2,7,'#8a6a50');[['#ff5e7d',-12],['#00e5ff',0],['#8bac0f',11]].forEach(([c,d],i)=>{tri(x+d,y-10,11,11,'#cfe8ff55');R(x+d-3,y-14,7,4,c);R(x+d-1,y-26,3,6,'#cfe8ff55');for(let k=0;k<3;k++){const f=(t*.5+k/3+i/5)%1;R(x+d+Math.sin(f*9),y-15-f*16,1,1,c)}})}
+if(cena=='foguete'){const b=Math.sin(t*1.5)*2;R(x-4,y-34+b,9,20,'#e8eef8');tri(x,y-34+b,8,9,'#ff5e7d');disco(x,Math.round(y-27+b),2,'#4ec6e8');R(x-7,y-20+b,3,8,'#ff5e7d');R(x+5,y-20+b,3,8,'#ff5e7d');R(x-2,y-14+b,5,3+(t*12&3),'#ffb703')}
+if(cena=='farol'){R(x-5,y-30,10,30,'#e8eef8');for(let j=4;j<28;j+=10)R(x-5,y-30+j,10,4,'#d94f2b');R(x-4,y-36,8,6,luz);const d=esq?1:-1;for(let i=0;i<30;i+=2)R(x+d*(6+i),y-34+Math.sin(t)*i*.25,2,2+i/8,'#fff1a822');tri(x,y-36,5,12,'#333')}
+if(cena=='montanha'){tri(x,y,38,46,'#35566a');tri(x,y-25,13,16,'#e8f4ff');tri(x+14,y,22,26,'#274252')}
+if(cena=='mercado'){R(x-16,y-12,32,12,'#8a5a30');R(x-15,y-28,2,16,'#ccc');R(x+13,y-28,2,16,'#ccc');for(let i=0;i<8;i++)R(x-18+i*4.5,y-30,5,6+Math.round(Math.sin(t*2+i)*.6),i%2?'#fff7b2':'#d94f2b');for(let i=0;i<4;i++)disco(x-11+i*7,y-14,2,i%2?'#f4c430':'#7baf7b')}
+if(cena=='grafico'){R(x-18,y-30,36,28,'#10182b');R(x-15,y-28,1,23,'#9ab');R(x-15,y-6,31,1,'#9ab');for(let i=0;i<=28&&i<(t*9)%40;i++)R(x-14+i,y-7-i*i/38,2,2,'#f4c430')}
+if(cena=='mar'){const tx=x+Math.sin(t*.5)*8,ty=y-24+Math.sin(t)*3;disco(Math.round(tx),Math.round(ty),7,'#4e7c4e');R(tx+7,ty-3,5,5,'#7baf7b');for(const d of[-7,4])R(tx+d,ty+5+Math.sin(t*3+d),4,3,'#7baf7b');for(let i=-14;i<=14;i+=7)for(let j=0;j<10;j+=2)R(x+i+Math.sin(t+j/3+i)*(j/6),y-j,2,2,'#2e8b6a')}
+if(cena=='navio'){const b=Math.sin(t*1.3)*2;R(x-17,y-9+b,34,6,'#5a3a20');R(x-13,y-3+b,26,3,'#3d2614');R(x,y-35+b,2,26,'#3d2614');for(let j=0;j<18;j+=2)R(x+2,y-33+b+j,8+Math.sin(t*2+j/4)*2+j/3,2,'#fff1d8');R(x+1,y-38+b,7,3,'#d94f2b')}
+detalhe(R,disco,w,h,t,!esq,P[5]);
+// quadro da fase, escrito aos poucos
+const bw=44,bx=esq?w-bw-3:3,by=chao-30,n=Math.floor(t/5)%txt.length,s=[...txt[n]];
+R(bx+8,by+18,2,12,'#5a3a20');R(bx+bw-10,by+18,2,12,'#5a3a20');R(bx-1,by-1,bw+2,21,'#8a5a30');R(bx,by,bw,19,'#173326');
+g.fillStyle='#eafff0';g.textAlign='center';g.textBaseline='middle';let fs=4.6*u;g.font=`bold ${fs}px monospace`;const larg=g.measureText(txt[n]).width;if(larg>(bw-4)*u){fs*=(bw-4)*u/larg;g.font=`bold ${fs}px monospace`}
+g.fillText(s.slice(0,Math.ceil((t%5)*9)).join(''),(bx+bw/2)*u,(by+10)*u);
+const v=g.createLinearGradient(0,0,W,0);v.addColorStop(.15,'#0000');v.addColorStop(.5,'#0005');v.addColorStop(.85,'#0000');g.fillStyle=v;g.fillRect(0,0,W,H)}
+function montar(){cancelAnimationFrame(raf);const world=document.querySelector('.trail-world');if(!world)return;
+const fases=uniq(S.top.filter(x=>x.m===MAT).map(x=>x.k)),fase=fases[CUR]||'',[cena,txt]=tema(MAT,fase),ps=PALS[MAT]||PALS['Matemática'],pal=ps[CUR%ps.length];
+const c=document.createElement('canvas');c.className='cenario';c.setAttribute('aria-hidden','true');world.prepend(c);const g=c.getContext('2d');
+const parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const quadro=ms=>{if(!c.isConnected)return;const W=world.clientWidth,H=world.scrollHeight;if(W&&(parado||ms-ultimo>80||c.width!==W)){ultimo=ms;if(c.width!==W||c.height!==H){c.width=W;c.height=H}
+const u=Math.max(2,Math.min(5,Math.round(W/170))),n=Math.max(1,Math.round(H/(150*u))),sh=Math.ceil(H/n),top=c.getBoundingClientRect().top,t=parado?4:ms/1000;
+for(let i=0;i<n;i++){const y=i*sh;if(!parado&&(top+y>innerHeight||top+y+sh<0))continue;g.save();g.beginPath();g.rect(0,y,W,sh);g.clip();g.translate(0,y);pintar(g,W,sh,u,t+i*1.7,pal,cena,txt,(i+CUR)%2===0);g.restore()}}
+if(!parado)raf=requestAnimationFrame(quadro)};
+raf=requestAnimationFrame(quadro)}
+const original=draw;draw=function(){original();if(pag==='Trilhas')montar()};
 if(pag==='Trilhas')draw();
 })();
 </script>
