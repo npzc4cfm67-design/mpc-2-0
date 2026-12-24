@@ -222,6 +222,42 @@
     .trail-node { animation:nodeArrive .55s both; }
     @keyframes nodeArrive { from{opacity:0;transform:translateY(12px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)} }
 
+
+    /* Universo interativo: animações distribuídas por toda a trilha */
+    .trail-world{position:relative;isolation:isolate;--world-accent:#38bdf8;--world-glow:#38bdf8}
+    .trail-world:before,.trail-world:after{content:"";position:absolute;pointer-events:none;border-radius:50%;filter:blur(3px);opacity:.2;z-index:0}
+    .trail-world:before{width:250px;height:250px;top:12%;left:-110px;background:radial-gradient(circle,var(--world-glow),transparent 70%);animation:worldDrift 11s ease-in-out infinite alternate}
+    .trail-world:after{width:280px;height:280px;right:-120px;bottom:10%;background:radial-gradient(circle,var(--world-glow),transparent 70%);animation:worldDrift 14s ease-in-out infinite alternate-reverse}
+    @keyframes worldDrift{from{transform:translate(0,-10px) scale(.85)}to{transform:translate(24px,22px) scale(1.18)}}
+    .trail-atmosphere{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+    .trail-ambient{position:absolute;display:grid;place-items:center;color:var(--world-accent);font-weight:900;opacity:.2;filter:drop-shadow(0 4px 8px currentColor);animation:ambientFloat var(--float-time,7s) ease-in-out infinite;animation-delay:var(--float-delay,0s)}
+    @keyframes ambientFloat{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translate(10px,-22px) rotate(9deg)}}
+    .trail-lab{position:relative;z-index:12;max-width:650px;margin:0 auto 26px;padding:16px;border:1px solid color-mix(in srgb,var(--world-accent) 38%,transparent);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--world-accent) 13%,#101827),rgba(9,16,30,.78));box-shadow:0 18px 42px rgba(0,0,0,.16);overflow:hidden}
+    body.theme-light .trail-lab{background:linear-gradient(135deg,color-mix(in srgb,var(--world-accent) 10%,white),rgba(255,255,255,.96));box-shadow:0 14px 34px rgba(30,50,80,.09)}
+    .trail-lab:after{content:"";position:absolute;width:170px;height:170px;right:-55px;top:-75px;border:1px solid color-mix(in srgb,var(--world-accent) 40%,transparent);border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--world-accent) 7%,transparent),0 0 0 38px color-mix(in srgb,var(--world-accent) 5%,transparent);pointer-events:none}
+    .trail-guide{display:flex;align-items:flex-start;gap:12px;position:relative;z-index:1}
+    .trail-guide-avatar{width:48px;height:48px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--world-accent) 18%,transparent);border:1px solid color-mix(in srgb,var(--world-accent) 45%,transparent);animation:guideBob 3.2s ease-in-out infinite}
+    @keyframes guideBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+    .trail-speech{position:relative;padding:11px 13px;border-radius:5px 16px 16px 16px;background:rgba(255,255,255,.08);border:1px solid rgba(148,163,184,.2);min-height:62px;flex:1}
+    body.theme-light .trail-speech{background:rgba(255,255,255,.86);border-color:#dbe4ef}
+    .trail-speech:before{content:"";position:absolute;left:-6px;top:12px;width:10px;height:10px;transform:rotate(45deg);background:inherit;border-left:inherit;border-bottom:inherit}
+    .trail-lab-action{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}
+    .trail-discovery{display:flex;align-items:center;gap:10px;min-width:0}
+    .trail-discovery-icon{font-size:27px;filter:drop-shadow(0 4px 8px color-mix(in srgb,var(--world-accent) 35%,transparent));animation:discoveryPop .45s cubic-bezier(.2,1.5,.4,1)}
+    @keyframes discoveryPop{from{transform:scale(.3) rotate(-25deg);opacity:0}to{transform:scale(1);opacity:1}}
+    .trail-discover-btn{flex:none;border-radius:13px;padding:9px 13px;background:var(--world-accent);color:#101827;font-size:11px;font-weight:900;box-shadow:0 5px 0 color-mix(in srgb,var(--world-accent) 60%,#101827);transition:transform .15s,box-shadow .15s}
+    .trail-discover-btn:active{transform:translateY(3px);box-shadow:0 2px 0 color-mix(in srgb,var(--world-accent) 60%,#101827)}
+    .trail-stat-strip{position:relative;z-index:10;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 18px}
+    .trail-stat{display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:rgba(8,15,28,.52);border:1px solid rgba(148,163,184,.2);font-size:10px;font-weight:800}
+    body.theme-light .trail-stat{background:rgba(255,255,255,.85);border-color:#dbe4ef}
+    .trail-stat strong{font-size:15px;color:var(--world-accent);font-variant-numeric:tabular-nums}
+    .trail-node-wrap{transition:filter .2s}
+    .trail-node-wrap:hover{filter:drop-shadow(0 9px 15px color-mix(in srgb,var(--world-accent) 35%,transparent))}
+    .trail-node-number{font-size:23px;line-height:1;font-weight:1000;letter-spacing:-.06em;text-shadow:0 2px 0 rgba(0,0,0,.12)}
+    .trail-node-caption{box-shadow:0 7px 18px rgba(0,0,0,.18)}
+    .trail-finale .finale-crown{animation:finaleFloat 2.8s ease-in-out infinite}
+    @keyframes finaleFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(4deg)}}
+    @media(max-width:480px){.trail-lab{padding:13px}.trail-lab-action{align-items:stretch;flex-direction:column}.trail-discover-btn{width:100%}.trail-guide-avatar{width:42px;height:42px}}
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
@@ -382,6 +418,47 @@
         <div class="showcase-art"><span class="showcase-orbit"></span><span class="showcase-emoji">${emoji}</span>${extra}<span class="showcase-spark two">✦</span></div>
       </section>`;
     }
+
+    // Personagens-guia e descobertas interativas específicas de cada disciplina.
+    const DESCOBERTAS = {
+      'Matemática':{guia:'📐',nome:'Nina, exploradora dos padrões',falas:['Olhe para os lados: toda forma guarda uma relação. Quer descobrir uma?','A curva começa devagar e acelera. Vamos observar esse crescimento?','Desafio relâmpago: encontre um padrão e explique por que funciona.'],passos:[['📐','Teorema de Pitágoras','Imagine os quadrados construídos sobre os lados de um triângulo retângulo.'],['📈','Função exponencial','A curva começa devagar e acelera: crescimento multiplicativo em ação.'],['🧩','Caça ao padrão','Observe sequências, relações e regularidades antes de escolher uma fórmula.']]},
+      'Física':{guia:'🧑‍🔬',nome:'Isaac, parceiro de experiências',falas:['Preparado para observar o mundo como um laboratório?','Uma força pode mudar o movimento. Vamos investigar?','Faça uma previsão antes de revelar o próximo fenômeno.'],passos:[['🍎','A queda da maçã','A gravidade atrai os corpos. Imagine a maçã acelerando em direção ao chão.'],['🛹','Movimento e inércia','Sem força resultante, o estado de movimento não muda.'],['⚡','Energia em transformação','A energia muda de forma durante os fenômenos físicos.']]},
+      'Química':{guia:'⚗️',nome:'Lumi, cientista do laboratório',falas:['Bem-vindo ao laboratório! Aqui, cada bolha conta uma história.','Observe a transformação: o que mudou nessa reação?','Toque em nova descoberta e acompanhe outra experiência.'],passos:[['🫧','Reação borbulhante','Bolhas podem indicar a formação de um gás durante uma transformação química.'],['🧪','Indicador de pH','A cor de um indicador ajuda a investigar se uma solução é ácida ou básica.'],['⚛️','Dança das moléculas','Átomos se reorganizam nas reações; a matéria se conserva.']]},
+      'Biologia':{guia:'🧬',nome:'Bia, guardiã da vida',falas:['Há um universo inteiro dentro de uma célula. Vamos ampliar o olhar?','Cada organismo faz parte de uma rede de relações.','Vamos observar a vida em diferentes escalas!'],passos:[['🧬','DNA em movimento','A sequência de bases guarda instruções essenciais para os seres vivos.'],['🌱','Ecossistema conectado','Energia flui e matéria circula entre os seres vivos.'],['🔬','Vida em escala','Da célula ao organismo, estruturas trabalham em conjunto.']]},
+      'História':{guia:'🏺',nome:'Theo, viajante do tempo',falas:['Abra o pergaminho: o passado ajuda a entender o presente.','Nenhum acontecimento surge isolado. Vamos conectar causas e consequências?','Escolha uma pista e avance pela linha do tempo.'],passos:[['🏛️','Vestígios do passado','Fontes históricas ajudam a investigar diferentes experiências humanas.'],['⏳','Linha do tempo','Mudanças e permanências revelam como as sociedades se transformam.'],['📜','Ponto de vista','Compare relatos: quem produziu a fonte e com qual intenção?']]},
+      'Geografia':{guia:'🧭',nome:'Gaia, guia pelo planeta',falas:['O espaço está cheio de conexões. Vamos explorar?','Clima, relevo e sociedade se influenciam o tempo todo.','Vamos investigar uma nova escala geográfica?'],passos:[['🌎','Planeta dinâmico','Atmosfera, água e superfície terrestre interagem continuamente.'],['🧭','Orientação espacial','Mapas representam o espaço usando escala, legenda e orientação.'],['🏙️','Cidade em camadas','Fluxos, redes e desigualdades ajudam a explicar o espaço urbano.']]},
+      'Sociologia':{guia:'🗣️',nome:'Dandara, observadora social',falas:['A sociedade também pode ser investigada: observe as relações ao redor.','Por trás de hábitos cotidianos existem estruturas e instituições.','Vamos questionar uma ideia que parece natural?'],passos:[['👥','Teia social','Indivíduos e grupos constroem relações, normas e identidades.'],['🏙️','Instituições','Família, escola, Estado e trabalho organizam a vida coletiva.'],['💬','Olhar sociológico','Questione explicações individuais para fenômenos que também são sociais.']]},
+      'Filosofia':{guia:'📜',nome:'Sócrates, mestre das perguntas',falas:['Não trago respostas prontas: trago perguntas melhores.','Vamos caminhar pela ágora e investigar nossas certezas?','A próxima descoberta começa quando você pergunta “por quê?”.'],passos:[['🌊','A busca pela arché','Os primeiros filósofos investigaram o princípio fundamental da realidade.'],['🗣️','Diálogo socrático','Perguntas ajudam a examinar ideias e reconhecer contradições.'],['💡','Alegoria da caverna','Platão convida a refletir sobre aparência, conhecimento e realidade.']]},
+      'Linguagens':{guia:'📚',nome:'Lia, parceira de leitura',falas:['Palavras têm ritmo, intenção e contexto. Vamos ler nas entrelinhas?','Um texto muda conforme o público, o gênero e a situação.','Vamos descobrir o efeito de sentido de uma escolha linguística?'],passos:[['🔎','Detetive do texto','Pistas linguísticas revelam tema, intenção e ponto de vista.'],['🎭','Vozes e sentidos','Ironia, metáfora e escolhas de palavras criam efeitos.'],['✍️','Construção de sentido','Coesão e coerência conectam ideias para formar um todo.']]},
+      'Redação (aulas)':{guia:'✍️',nome:'Clara, mentora de escrita',falas:['Toda redação começa com uma ideia que merece ser organizada.','Vamos construir um argumento com causa, consequência e repertório.','Sua proposta precisa ser concreta: quem faz, o quê e como?'],passos:[['🧠','Banco de repertório','Conecte referências socioculturais ao problema discutido.'],['🧱','Arquitetura do argumento','Tópico frasal, fundamentação e conexão dão força ao parágrafo.'],['🎯','Intervenção completa','Agente, ação, meio, finalidade e detalhamento fecham a proposta.']]}
+    };
+    const indiceDescoberta = {};
+    function laboratorioTrilha(m){
+      const d=DESCOBERTAS[m]||DESCOBERTAS['Matemática'];const p=d.passos[0];
+      return `<section class="trail-lab" style="--world-accent:${cor(m)};--world-glow:${cor(m)}">
+        <div class="trail-guide"><div class="trail-guide-avatar" aria-hidden="true">${d.guia}</div><div class="min-w-0 flex-1">
+          <div class="text-[10px] font-black uppercase tracking-[.16em]" style="color:${cor(m)}">${d.nome}</div>
+          <div id="trail-guide-speech" class="trail-speech mt-1 text-xs sm:text-sm font-semibold leading-relaxed" aria-live="polite">${d.falas[0]}</div>
+        </div></div>
+        <div class="trail-lab-action"><div class="trail-discovery"><span id="trail-discovery-icon" class="trail-discovery-icon" aria-hidden="true">${p[0]}</span><div class="min-w-0">
+          <div id="trail-discovery-title" class="text-xs font-black text-white">${p[1]}</div><div id="trail-discovery-copy" class="text-[11px] leading-snug text-slate-300 mt-0.5">${p[2]}</div>
+        </div></div><button class="trail-discover-btn" type="button" onclick="avancarDescoberta('${esc(m)}')">NOVA DESCOBERTA <span aria-hidden="true">✦</span></button></div>
+      </section>`;
+    }
+    function avancarDescoberta(m){
+      const d=DESCOBERTAS[m]||DESCOBERTAS['Matemática'];const i=((indiceDescoberta[m]||0)+1)%d.passos.length;indiceDescoberta[m]=i;const p=d.passos[i];
+      const icon=document.getElementById('trail-discovery-icon'),title=document.getElementById('trail-discovery-title'),copy=document.getElementById('trail-discovery-copy'),speech=document.getElementById('trail-guide-speech');
+      if(!icon||!title||!copy||!speech)return;icon.textContent=p[0];icon.style.animation='none';void icon.offsetWidth;icon.style.animation='';title.textContent=p[1];copy.textContent=p[2];speech.textContent=d.falas[i];
+      if(speech.animate)speech.animate([{opacity:.25,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration:320,easing:'ease-out'});
+    }
+    function decoracoesTrilha(m){
+      const a={
+        'Matemática':['π','√','△','x²','∑','∞','📐','📈'],'Física':['🍎','↘','⚡','🪐','F=ma','〰','🛹','☄️'],'Química':['⚗️','🫧','H₂O','⚛️','🧪','CO₂','✧','◌'],
+        'Biologia':['🧬','🌿','🦠','🌱','🔬','🍃','DNA','✿'],'História':['🏺','📜','⌛','🏛️','⚔️','🗿','✒️','◈'],'Geografia':['🌍','🧭','☁️','🌋','〰','🗺️','🌊','✧'],
+        'Sociologia':['👥','💬','⚖️','🏙️','🤝','◉','▤','✧'],'Filosofia':['🏛️','📜','💡','φ','☯','🗣️','α','✧'],'Linguagens':['📚','✒️','“ ”','💬','✍️','¶','❝','✧'],'Redação (aulas)':['✍️','🧠','📝','C1','C2','C3','C4','C5']
+      };return (a[m]||a['Matemática']).map((v,i)=>`<span class="trail-ambient" style="left:${(i*13+5)%91}%;top:${(i*19+8)%91}%;font-size:${i%3===0?26:18}px;--float-time:${6+i%4}s;--float-delay:${i*.37}s">${v}</span>`).join('');
+    }
+
     const cor = m => getTema(m).cor;
     const AREAS = ['Linguagens', 'Humanas', 'Natureza', 'Matemática'];
     const CC = ['#0ea5e9', '#8b5cf6', '#10b981', '#f97316', '#ec4899'];
@@ -824,11 +901,12 @@
           </div>
 
           <!-- Canvas da Trilha Temática Animada -->
-          <div class="relative rounded-3xl border border-[#26334d] shadow-xl overflow-hidden bg-gradient-to-b ${tInfo.bg} ${tInfo.bgClass} py-8 px-4 min-h-[460px]">
-            <div class="absolute inset-0 overflow-hidden pointer-events-none">${particles}</div>
+          <div class="trail-world relative rounded-3xl border border-[#26334d] shadow-xl overflow-hidden bg-gradient-to-b ${tInfo.bg} ${tInfo.bgClass} py-8 px-4 min-h-[460px]" style="--world-accent:${tInfo.cor};--world-glow:${tInfo.cor}">
+            <div class="trail-atmosphere">${decoracoesTrilha(MAT)}</div>
+            <div class="absolute inset-0 overflow-hidden pointer-events-none z-[2]">${particles}</div>
 
             <!-- Faixa de Progresso da Fase -->
-            <div class="relative z-10 max-w-md mx-auto mb-6 rounded-2xl p-4 text-slate-950 shadow-lg flex items-center justify-between" style="background:${tInfo.cor}">
+            <div class="relative z-[5] max-w-md mx-auto mb-6 rounded-2xl p-4 text-slate-950 shadow-lg flex items-center justify-between" style="background:${tInfo.cor}">
               <div>
                 <div class="text-[10px] font-bold uppercase tracking-widest opacity-80">${esc(MAT)}</div>
                 <div class="font-black text-base leading-tight mt-0.5">${esc(cs[CUR])}</div>
@@ -840,8 +918,15 @@
 
             ${visualDaTrilha(MAT)}
 
+            <div class="trail-stat-strip" style="--world-accent:${tInfo.cor}">
+              <span class="trail-stat"><strong>${fase.filter(t => t.c).length}</strong> etapas dominadas</span>
+              <span class="trail-stat"><strong>${Math.round((fase.filter(t => t.c).length / Math.max(1,fase.length))*100)}%</strong> desta fase</span>
+              <span class="trail-stat"><strong>+50</strong> XP por avanço</span>
+            </div>
+            ${laboratorioTrilha(MAT)}
+
             <!-- Mapa de Nós + Curva SVG -->
-            <div class="relative z-10 mx-auto" style="width:360px;max-width:100%;height:${svgH}px">
+            <div class="relative z-[5] mx-auto" style="width:360px;max-width:100%;height:${svgH}px">
               <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 360 ${svgH}" preserveAspectRatio="xMidYMin meet">
                 <path d="${pathD}" fill="none" stroke="${tInfo.cor}" stroke-opacity="0.2" stroke-width="10" stroke-linecap="round"/>
                 <path d="${pathD}" fill="none" stroke="${tInfo.cor}" stroke-width="4" stroke-linecap="round" class="anim-dash"/>
@@ -855,7 +940,7 @@
                 const y = 16 + i * nodeGapY;
 
                 let bg = '#182235', textCol = '#cbd5e1', border = 'border-b-4 border-[#0b1120] ring-1 ring-[#334155]', extra = '';
-                let inner = `<span class="font-black text-lg">${i + 1}</span>`;
+                let inner = `<span class="trail-node-number">${String(i + 1).padStart(2,'0')}</span>`;
 
                 if (s === 'Concluído') {
                   bg = '#f59e0b'; textCol = '#0b1120'; border = 'border-b-4 border-amber-700';
@@ -872,14 +957,14 @@
                 }
 
                 return `
-                  <div class="absolute left-1/2 flex flex-col items-center w-36" style="top:${y}px;transform:translateX(calc(-50% + ${xOffset}px));--node-glow:${due ? 'rgba(244,63,94,0.5)' : tInfo.cor + '80'}">
+                  <div class="trail-node-wrap absolute left-1/2 flex flex-col items-center w-36" style="top:${y}px;transform:translateX(calc(-50% + ${xOffset}px));--node-glow:${due ? 'rgba(244,63,94,0.5)' : tInfo.cor + '80'}">
                     ${isAqui ? `<span class="mb-1 px-2.5 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider text-slate-950 shadow-sm" style="background:${tInfo.cor}">Próximo</span>` : ''}
                     <button onclick="openVerModal(${t.id})"
                       class="trail-node w-16 h-16 rounded-full flex items-center justify-center shadow-lg ${border} ${extra}"
                       style="background:${bg};color:${textCol}">
                       ${inner}
                     </button>
-                    <span class="mt-2 px-2.5 py-1 rounded-xl bg-[#0d1526]/90 backdrop-blur-sm border border-[#26334d] shadow-md text-[11px] font-bold text-slate-200 text-center leading-tight max-w-[140px]">
+                    <span class="trail-node-caption mt-2 px-2.5 py-1 rounded-xl bg-[#0d1526]/90 backdrop-blur-sm border border-[#26334d] shadow-md text-[11px] font-bold text-slate-200 text-center leading-tight max-w-[140px]">
                       ${esc(t.n)}
                     </span>
                   </div>
@@ -888,8 +973,8 @@
             </div>
 
             <!-- Troféu Final -->
-            <div class="relative z-10 flex flex-col items-center mt-4">
-              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20">
+            <div class="trail-finale relative z-[5] flex flex-col items-center mt-4">
+              <div class="finale-crown w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 flex items-center justify-center shadow-lg shadow-amber-500/20">
                 <svg class="w-9 h-9" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
               </div>
               <span class="text-xs font-extrabold text-slate-400 mt-2">Fim da Fase</span>
